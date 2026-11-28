@@ -147,7 +147,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 bg-white">
       <UtilityBar />
-      <div className="container-page flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3 lg:flex-nowrap lg:gap-x-8 lg:py-4">
+      <div className="container-page flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3 lg:flex-nowrap lg:gap-x-5 lg:py-4 xl:gap-x-8">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -161,14 +161,14 @@ export function SiteHeader() {
         <SearchBar
           key={pathname}
           defaultScope={pathname.startsWith("/suppliers") ? "suppliers" : "products"}
-          className="order-last basis-full lg:order-none lg:max-w-2xl lg:basis-auto lg:flex-1"
+          className="order-last min-w-0 basis-full lg:order-none lg:max-w-2xl lg:flex-1 lg:basis-0"
         />
-        <div className="ml-auto flex items-center gap-1 lg:gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1 lg:gap-2">
           <HeaderAction href="/buyer/saved-products" label="Saved" icon={Heart} count={savedCount} />
           <div className="max-sm:hidden">
             <HeaderAction href="/buyer/inquiries" label="Inquiries" icon={MessageSquare} count={openInquiries} />
           </div>
-          <ButtonLink href="/rfq" className="ml-2 max-lg:hidden">
+          <ButtonLink href="/rfq" className="ml-1 max-lg:hidden xl:ml-2">
             <FileText className="size-4" aria-hidden="true" />
             Post an RFQ
           </ButtonLink>
