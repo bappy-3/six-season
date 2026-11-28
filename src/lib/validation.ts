@@ -1,5 +1,8 @@
-/** Small, dependency-free validators. Each returns an error message or undefined. */
-export type Validator = (value: string) => string | undefined;
+/**
+ * Small, dependency-free validators. Each returns an error message or undefined.
+ * The second argument holds the whole form, for rules that compare two fields.
+ */
+export type Validator = (value: string, values?: Record<string, string>) => string | undefined;
 
 export const required =
   (message: string): Validator =>
@@ -34,19 +37,27 @@ export const phone: Validator = (value) =>
 /** Applies the validator only when something was entered. */
 export const optional =
   (validator: Validator): Validator =>
-  (value) =>
-    value.trim() ? validator(value) : undefined;
+  (value, values) =>
+    value.trim() ? validator(value, values) : undefined;
 
 /** Runs validators in order and returns the first message. */
 export const all =
   (...validators: Validator[]): Validator =>
-  (value) => {
+  (value, values) => {
     for (const validator of validators) {
-      const message = validator(value);
+      const message = validator(value, values);
       if (message) return message;
     }
     return undefined;
   };
+
+/** The value must not be smaller than another field's number. */
+export const notBelow =
+  (field: string): Validator =>
+  (value, values) =>
+    toNumber(value) >= toNumber(values?.[field] ?? "0")
+      ? undefined
+      : "The upper figure cannot be below the lower one.";
 
 export function toNumber(value: string): number {
   return Number(value.replace(/,/g, "").trim());

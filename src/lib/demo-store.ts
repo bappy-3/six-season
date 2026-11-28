@@ -14,6 +14,7 @@ import type {
   Inquiry,
   InquiryStatus,
   Product,
+  Quote,
   Rfq,
   RfqStatus,
   Supplier,
@@ -232,6 +233,19 @@ export const demoActions = {
 
   setRfqStatus(id: string, status: RfqStatus) {
     update((s) => ({ ...s, rfqs: s.rfqs.map((r) => (r.id === id ? { ...r, status } : r)) }));
+  },
+
+  /** Adds or replaces a supplier's quote on a request. */
+  addQuote(rfqId: string, quote: Omit<Quote, "receivedAt">) {
+    const receivedAt = new Date().toISOString();
+    update((s) => ({
+      ...s,
+      rfqs: s.rfqs.map((r) => {
+        if (r.id !== rfqId || r.status === "closed") return r;
+        const others = r.quotes.filter((q) => q.supplierId !== quote.supplierId);
+        return { ...r, status: "quoted", quotes: [...others, { ...quote, receivedAt }] };
+      }),
+    }));
   },
 
   addApplication(input: Omit<SupplierApplication, "id" | "status" | "submittedAt">): string {
