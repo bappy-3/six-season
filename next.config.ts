@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Stops `next dev` from writing an AGENTS.md file into the repository.
+  agentRules: false,
   images: {
     // All imagery is local in /public, so no remote patterns are needed.
     formats: ["image/avif", "image/webp"],
