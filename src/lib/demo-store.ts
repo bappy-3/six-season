@@ -182,7 +182,7 @@ export const demoActions = {
     }));
   },
 
-  addInquiry(input: Omit<Inquiry, "id" | "status" | "createdAt" | "messages"> & { message: string }): string {
+  addInquiry(input: Omit<Inquiry, "id" | "status" | "createdAt" | "messages" | "mine"> & { message: string }): string {
     ensureLoaded();
     const id = nextId("INQ", state.inquiries.map((i) => i.id), 2000);
     const createdAt = new Date().toISOString();
@@ -190,7 +190,14 @@ export const demoActions = {
     update((s) => ({
       ...s,
       inquiries: [
-        { ...rest, id, status: "new", createdAt, messages: [{ from: "buyer", body: message, sentAt: createdAt }] },
+        {
+          ...rest,
+          id,
+          status: "new",
+          createdAt,
+          mine: true,
+          messages: [{ from: "buyer", body: message, sentAt: createdAt }],
+        },
         ...s.inquiries,
       ],
     }));
@@ -213,12 +220,12 @@ export const demoActions = {
     }));
   },
 
-  addRfq(input: Omit<Rfq, "id" | "status" | "createdAt" | "quotes">): string {
+  addRfq(input: Omit<Rfq, "id" | "status" | "createdAt" | "quotes" | "mine">): string {
     ensureLoaded();
     const id = nextId("RFQ", state.rfqs.map((r) => r.id), 1100);
     update((s) => ({
       ...s,
-      rfqs: [{ ...input, id, status: "open", createdAt: new Date().toISOString(), quotes: [] }, ...s.rfqs],
+      rfqs: [{ ...input, id, status: "open", createdAt: new Date().toISOString(), quotes: [], mine: true }, ...s.rfqs],
     }));
     return id;
   },

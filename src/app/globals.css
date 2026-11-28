@@ -139,6 +139,17 @@
     color: inherit;
   }
 
+  /* Leave room for a fixed action bar so it never covers the end of the page. */
+  @media (width < 64rem) {
+    body:has([data-action-bar]) {
+      padding-bottom: 4.25rem;
+      background: var(--color-green-950);
+    }
+    body:has([data-action-bar]) main {
+      background: var(--color-white);
+    }
+  }
+
   /* Page behind an open modal dialog must not scroll. */
   html:has(dialog[open]) {
     overflow: hidden;

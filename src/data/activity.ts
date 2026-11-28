@@ -36,6 +36,7 @@ export const seedInquiries: Inquiry[] = [
     quantity: 5000,
     unit: "piece",
     buyer,
+    mine: true,
     status: "quoted",
     createdAt: "2026-11-18T09:12:00Z",
     messages: [
@@ -59,6 +60,7 @@ export const seedInquiries: Inquiry[] = [
     quantity: 600,
     unit: "set",
     buyer,
+    mine: true,
     status: "in-discussion",
     createdAt: "2026-11-12T14:05:00Z",
     messages: [
@@ -82,6 +84,7 @@ export const seedInquiries: Inquiry[] = [
     quantity: 8000,
     unit: "piece",
     buyer,
+    mine: true,
     status: "new",
     createdAt: "2026-11-27T11:30:00Z",
     messages: [
@@ -100,6 +103,7 @@ export const seedInquiries: Inquiry[] = [
     quantity: 450,
     unit: "piece",
     buyer,
+    mine: true,
     status: "closed",
     createdAt: "2026-10-06T08:00:00Z",
     messages: [
@@ -219,6 +223,7 @@ export const seedRfqs: Rfq[] = [
     customization: "Jacquard border logo.",
     deliveryDate: "2027-03-01",
     contact: buyerContact,
+    mine: true,
     status: "matching",
     createdAt: "2026-11-22T15:40:00Z",
     quotes: [],
@@ -235,6 +240,7 @@ export const seedRfqs: Rfq[] = [
     customization: "One-colour logo, kraft hang tag.",
     deliveryDate: "2027-02-15",
     contact: buyerContact,
+    mine: true,
     status: "quoted",
     createdAt: "2026-11-10T10:00:00Z",
     quotes: [
@@ -271,6 +277,7 @@ export const seedRfqs: Rfq[] = [
     customization: "Blind debossed logo, individual box.",
     deliveryDate: "2027-01-20",
     contact: buyerContact,
+    mine: true,
     status: "closed",
     createdAt: "2026-10-02T09:25:00Z",
     quotes: [

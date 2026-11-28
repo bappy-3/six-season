@@ -7,7 +7,6 @@ import { useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { demoBuyer } from "@/data/activity";
 import { categories } from "@/data/categories";
 import { cn } from "@/lib/cn";
 import { useDemoState, useHydrated } from "@/lib/demo-store";
@@ -141,7 +140,7 @@ export function SiteHeader() {
   const hydrated = useHydrated();
   const savedCount = hydrated ? savedIds.length : 0;
   const openInquiries = hydrated
-    ? inquiries.filter((i) => i.buyer.email === demoBuyer.email && i.status !== "closed").length
+    ? inquiries.filter((i) => i.mine && i.status !== "closed").length
     : 0;
 
   return (

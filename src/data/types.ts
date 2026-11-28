@@ -116,6 +116,8 @@ export interface Inquiry {
   status: InquiryStatus;
   createdAt: string;
   messages: Message[];
+  /** True for records belonging to the demonstration buyer account. */
+  mine?: boolean;
 }
 
 export type RfqStatus = "open" | "matching" | "quoted" | "closed";
@@ -143,6 +145,8 @@ export interface Rfq {
   status: RfqStatus;
   createdAt: string;
   quotes: Quote[];
+  /** True for records belonging to the demonstration buyer account. */
+  mine?: boolean;
 }
 
 export interface BuyerProfile {
