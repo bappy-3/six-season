@@ -43,6 +43,11 @@ export function useForm<T extends Values>(initial: T, rules: Rules<T>) {
     };
   }
 
+  /** The error a field would show now, without displaying it. */
+  function check(key: keyof T & string): string | undefined {
+    return rules[key]?.(values[key] ?? "");
+  }
+
   /** Props for a text input, select or textarea. */
   function bind(key: keyof T & string) {
     return {
@@ -57,5 +62,5 @@ export function useForm<T extends Values>(initial: T, rules: Rules<T>) {
     setErrors({});
   }
 
-  return [{ values, errors, set, bind, validate, handleSubmit, reset }, formRef] as const;
+  return [{ values, errors, set, bind, check, validate, handleSubmit, reset }, formRef] as const;
 }

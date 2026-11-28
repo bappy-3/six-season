@@ -1,7 +1,7 @@
 import { expect, test as base, type Page } from "@playwright/test";
 
 /** Pages scheduled for later phases. Entries are removed as the pages are built. */
-const pendingRoutes = ["/rfq", "/buyer", "/supplier", "/admin"];
+const pendingRoutes = ["/buyer", "/supplier", "/admin"];
 
 function isPending(url: string) {
   const { pathname } = new URL(url);
