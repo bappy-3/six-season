@@ -1,20 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { categories } from "@/data/categories";
-import { useDemoState, usePublicSuppliers } from "@/lib/demo-store";
+import { usePublicSuppliers } from "@/lib/demo-store";
+import { useCategories } from "@/lib/use-categories";
 import { Section } from "./section";
 
 export function CategoryDirectory() {
   const suppliers = usePublicSuppliers();
-  const { addedSubcategories } = useDemoState();
+  const categories = useCategories();
 
   return (
     <Section id="industries-title" title="Browse by industry" description="Go straight to a product group, or to the suppliers who work in it.">
       <ul className="grid border-t border-l border-grey-200 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((category) => {
           const supplierCount = suppliers.filter((s) => s.categories.includes(category.slug)).length;
-          const subcategories = [...category.subcategories, ...(addedSubcategories[category.slug] ?? [])];
           return (
             <li key={category.slug} className="flex flex-col border-r border-b border-grey-200 p-4 sm:p-5">
               <h3 className="text-md font-bold">
@@ -24,7 +23,7 @@ export function CategoryDirectory() {
               </h3>
               <p className="mt-1 text-sm text-grey-600">{category.summary}</p>
               <ul className="mt-3 grid grid-cols-2 gap-x-4">
-                {subcategories.map((sub) => (
+                {category.subcategories.map((sub) => (
                   <li key={sub}>
                     <Link
                       href={`/products?category=${category.slug}&sub=${encodeURIComponent(sub)}`}

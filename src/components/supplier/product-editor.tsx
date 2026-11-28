@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { useToast } from "@/components/ui/toast";
-import { categories, getCategory } from "@/data/categories";
+import { getCategory } from "@/data/categories";
 import { products as seedProducts } from "@/data/products";
 import type { Product, ProductStatus, Supplier } from "@/data/types";
 import { quantityUnits } from "@/data/units";
 import { cn } from "@/lib/cn";
 import { demoActions } from "@/lib/demo-store";
+import { useCategories } from "@/lib/use-categories";
 import { useForm } from "@/lib/use-form";
 import { all, minLength, notBelow, positiveDecimal, required, toNumber, wholeNumber } from "@/lib/validation";
 
@@ -60,6 +61,7 @@ function EditorForm({
   onClose: () => void;
 }) {
   const toast = useToast();
+  const categories = useCategories();
   const initial = {
     name: product?.name ?? "",
     category: (product?.category ?? supplier.categories[0] ?? "") as string,
@@ -94,7 +96,7 @@ function EditorForm({
   });
   const v = form.values;
 
-  const category = getCategory(v.category);
+  const category = categories.find((c) => c.slug === v.category);
   const chosen = v.images.split("|").filter(Boolean);
   const library = [
     ...new Set([
@@ -107,7 +109,7 @@ function EditorForm({
     if (!form.validate()) return;
     const data = {
       name: v.name.trim(),
-      category: category!.slug,
+      category: getCategory(v.category)!.slug,
       subcategory: v.subcategory,
       summary: v.summary.trim(),
       description: v.description.trim() || v.summary.trim(),
