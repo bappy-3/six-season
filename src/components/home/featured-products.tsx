@@ -82,7 +82,7 @@ export function FeaturedProducts() {
       <div id="featured-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-5">
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
           {visible.map((product) => (
-            <li key={product.id}>
+            <li key={product.id} className="md:max-lg:nth-[n+7]:hidden">
               <ProductCard product={product} supplier={suppliers.find((s) => s.id === product.supplierId)} />
             </li>
           ))}

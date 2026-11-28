@@ -12,10 +12,12 @@ interface SupplierCardProps {
   /** Published listings from this supplier, used for thumbnails. */
   products?: Product[];
   layout?: "card" | "row";
+  /** Set for cards visible on first paint so their images load eagerly. */
+  eager?: boolean;
   className?: string;
 }
 
-export function SupplierCard({ supplier, products = [], layout = "card", className }: SupplierCardProps) {
+export function SupplierCard({ supplier, products = [], layout = "card", eager, className }: SupplierCardProps) {
   const href = `/suppliers/${supplier.slug}`;
   const row = layout === "row";
   const facts = [
@@ -78,7 +80,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", classNa
         )}
       >
         {products.length > 0 ? (
-          <ul className="grid grid-cols-3 gap-2">
+          <ul className="grid w-full max-w-sm grid-cols-3 gap-2">
             {products.slice(0, 3).map((product) => (
               <li key={product.id}>
                 <Link
@@ -91,6 +93,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", classNa
                     alt={product.name}
                     fill
                     sizes="(min-width: 40rem) 8rem, 30vw"
+                    loading={eager ? "eager" : "lazy"}
                     className="object-cover transition-transform duration-300 hover:scale-105"
                   />
                 </Link>

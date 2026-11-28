@@ -109,6 +109,27 @@
     text-wrap: pretty;
   }
 
+  /* Visitor-entered names and addresses must wrap rather than widen the page. */
+  body {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  td a,
+  td button,
+  td span {
+    overflow-wrap: anywhere;
+  }
+
+  /* Figures stay whole. */
+  .tabular,
+  .tabular * {
+    overflow-wrap: normal;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-green-600);
     outline-offset: 2px;
@@ -116,6 +137,11 @@
 
   ::selection {
     background: var(--color-red-100);
+  }
+
+  /* The green focus ring would disappear on green surfaces. */
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--color-white);
   }
 
   button:not(:disabled),

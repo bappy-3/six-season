@@ -14,7 +14,11 @@ const archivo = Archivo({
 const description =
   "A demonstration B2B sourcing marketplace connecting Bangladeshi manufacturers with international buyers. All data shown is sample data.";
 
+// Vercel sets this automatically; it only affects the address of the link preview image.
+const siteHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteHost ? `https://${siteHost}` : "http://localhost:3000"),
   title: {
     default: "Made in Six Season | Bangladesh B2B sourcing and export marketplace",
     template: "%s | Made in Six Season",

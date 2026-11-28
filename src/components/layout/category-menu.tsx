@@ -84,7 +84,7 @@ export function CategoryMenu() {
                       <Link
                         href={`/products?category=${category.slug}&sub=${encodeURIComponent(sub)}`}
                         onClick={() => setOpen(false)}
-                        className="block py-0.5 text-sm text-grey-600 hover:text-green-700 hover:underline"
+                        className="block py-1 text-sm text-grey-600 hover:text-green-700 hover:underline"
                       >
                         {sub}
                       </Link>

@@ -268,7 +268,8 @@ export const demoActions = {
   addProduct(product: Omit<Product, "id" | "slug" | "views" | "listedOn">): string {
     ensureLoaded();
     const all = mergeProducts(state);
-    const id = nextId("prd", all.map((p) => p.id), 100);
+    // Deleted ids stay reserved, or a new listing would inherit the deletion.
+    const id = nextId("prd", [...all.map((p) => p.id), ...state.removedProductIds], 100);
     const base =
       product.name
         .toLowerCase()
@@ -327,7 +328,15 @@ export const demoActions = {
     update((s) => ({ ...s, buyer: { ...s.buyer, ...patch } }));
   },
 
+  /** Forgets everything stored in this browser, so the current sample data applies. */
   reset() {
-    update(() => initialState);
+    state = initialState;
+    loaded = true;
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Nothing was persisted if storage is blocked.
+    }
+    emit();
   },
 };
