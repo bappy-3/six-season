@@ -82,11 +82,11 @@ export default function AboutPage() {
 
       <Section id="checks-title" title="Planned supplier checks" description="Described to show the intended process. None has been carried out for the sample companies." tone="mist">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {verificationChecks.map(({ icon: Icon, title, text }) => (
+          {verificationChecks.map(({ icon: Icon, title, detail }) => (
             <li key={title} className="rounded-md border border-grey-200 bg-white p-4">
               <Icon className="size-6 text-green-700" aria-hidden="true" />
               <h3 className="mt-3 font-bold tracking-normal [font-stretch:100%]">{title}</h3>
-              <p className="mt-0.5 text-sm text-grey-600">{text}</p>
+              <p className="mt-0.5 text-sm text-grey-600">{detail}</p>
             </li>
           ))}
         </ul>
