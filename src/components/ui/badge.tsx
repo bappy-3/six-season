@@ -1,0 +1,25 @@
+import type { ComponentProps } from "react";
+import { cn } from "@/lib/cn";
+
+export type BadgeTone = "neutral" | "green" | "red" | "amber" | "dark";
+
+const tones: Record<BadgeTone, string> = {
+  neutral: "border-grey-200 bg-grey-50 text-grey-600",
+  green: "border-green-200 bg-green-50 text-green-800",
+  red: "border-red-200 bg-red-50 text-red-800",
+  amber: "border-amber-200 bg-amber-50 text-amber-800",
+  dark: "border-ink bg-ink text-white",
+};
+
+export function Badge({ tone = "neutral", className, ...props }: ComponentProps<"span"> & { tone?: BadgeTone }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-xs border px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0",
+        tones[tone],
+        className,
+      )}
+      {...props}
+    />
+  );
+}
