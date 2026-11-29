@@ -19,14 +19,14 @@ export function useForm<T extends Values>(initial: T, rules: Rules<T>) {
 
   function set(key: keyof T & string, value: string) {
     setValues((current) => ({ ...current, [key]: value }));
-    if (errors[key]) setErrors({ ...errors, [key]: rules[key]?.(value) });
+    if (errors[key]) setErrors({ ...errors, [key]: rules[key]?.(value, { ...values, [key]: value }) });
   }
 
   /** Validates the given fields (all ruled fields by default) and focuses the first problem. */
   function validate(keys: (keyof T & string)[] = Object.keys(rules)): boolean {
     const found: Errors<T> = {};
     for (const key of keys) {
-      const message = rules[key]?.(values[key] ?? "");
+      const message = rules[key]?.(values[key] ?? "", values);
       if (message) found[key] = message;
     }
     setErrors(found);
@@ -45,7 +45,7 @@ export function useForm<T extends Values>(initial: T, rules: Rules<T>) {
 
   /** The error a field would show now, without displaying it. */
   function check(key: keyof T & string): string | undefined {
-    return rules[key]?.(values[key] ?? "");
+    return rules[key]?.(values[key] ?? "", values);
   }
 
   /** Props for a text input, select or textarea. */
