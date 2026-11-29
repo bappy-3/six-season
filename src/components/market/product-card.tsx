@@ -43,11 +43,11 @@ function SupplierLine({ supplier }: { supplier: Supplier }) {
   );
 }
 
-function Price({ product, className }: { product: Product; className?: string }) {
+function Price({ product, stacked, className }: { product: Product; stacked?: boolean; className?: string }) {
   return (
     <p className={cn("tabular", className)}>
       <span className="text-md font-bold text-red-700 sm:text-lg">{formatPriceRange(product)}</span>{" "}
-      <span className="text-xs whitespace-nowrap text-grey-500">per {product.unit}, FOB</span>
+      <span className={cn("text-xs whitespace-nowrap text-grey-500", stacked && "block")}>per {product.unit}, FOB</span>
     </p>
   );
 }
@@ -137,7 +137,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
             {product.name}
           </Link>
         </h3>
-        <Price product={product} className="mt-1 max-lg:min-h-11" />
+        <Price product={product} stacked className="mt-1.5" />
         <dl className="mt-2 space-y-0.5 border-t border-grey-100 pt-2 text-sm">
           <div className="flex flex-wrap justify-between gap-x-2">
             <dt className="text-grey-500">Min. order</dt>
