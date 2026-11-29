@@ -4,10 +4,10 @@ import { useId } from "react";
 import { FilterGroup } from "@/components/ui/filter-group";
 import { Checkbox, Radio } from "@/components/ui/form";
 import { verificationLabels } from "@/components/market/status-badge";
-import { categories } from "@/data/categories";
 import { supplierLocations, type Product, type Supplier } from "@/data/types";
 import { formatNumber } from "@/lib/format";
 import { filterProducts, filterableStatuses, moqOptions, type ProductFilters } from "@/lib/product-filters";
+import { useCategories } from "@/lib/use-categories";
 
 interface Props {
   products: Product[];
@@ -23,6 +23,7 @@ const toggle = <T,>(list: T[], value: T) =>
 export function ProductFiltersPanel({ products, suppliers, filters, onChange }: Props) {
   // Radio groups need distinct names because the panel can be rendered twice.
   const name = useId();
+  const categories = useCategories();
   // Each count shows how many results choosing that option would give.
   const forCategory = filterProducts(products, suppliers, filters, "category");
   const forLocation = filterProducts(products, suppliers, filters, "locations");

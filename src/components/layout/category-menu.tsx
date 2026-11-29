@@ -4,12 +4,13 @@ import { ChevronDown, LayoutGrid } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { categories } from "@/data/categories";
 import { cn } from "@/lib/cn";
+import { useCategories } from "@/lib/use-categories";
 
 /** "All categories" disclosure panel in the desktop navigation. */
 export function CategoryMenu() {
   const [open, setOpen] = useState(false);
+  const categories = useCategories();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
 

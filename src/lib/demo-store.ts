@@ -313,6 +313,16 @@ export const demoActions = {
     }));
   },
 
+  removeSubcategory(category: CategorySlug, name: string) {
+    update((s) => ({
+      ...s,
+      addedSubcategories: {
+        ...s.addedSubcategories,
+        [category]: (s.addedSubcategories[category] ?? []).filter((x) => x !== name),
+      },
+    }));
+  },
+
   updateBuyer(patch: Partial<BuyerProfile>) {
     update((s) => ({ ...s, buyer: { ...s.buyer, ...patch } }));
   },
