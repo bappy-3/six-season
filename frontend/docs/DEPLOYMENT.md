@@ -1,22 +1,22 @@
 # Deploying to Vercel
 
-The project is a standard Next.js application. It needs **no environment variables, API
+The application is a standard Next.js project in the `frontend` folder. It needs **no environment variables, API
 keys, database or external service**.
 
 ## Before you start
 
-Merge the pull requests into `main` in order (1 to 8). Vercel deploys `main`.
+Merge the pull requests into `main` in order (1 to 9). Vercel deploys `main`.
 
 ## Option A: Vercel dashboard (recommended)
 
 1. Sign in at <https://vercel.com> with an account that can access the GitHub repository.
 2. **Add New → Project**, then import `softlligence/SixSeason`.
-3. Keep the detected settings:
+3. Set **Root Directory** to `frontend`, then keep the other detected settings:
 
    | Setting | Value |
    | ------- | ----- |
    | Framework preset | Next.js |
-   | Root directory | `./` |
+   | Root directory | `frontend` (must be changed from `./`) |
    | Build command | `next build` (default) |
    | Install command | `npm install` (default) |
    | Output directory | default |
@@ -27,7 +27,11 @@ Merge the pull requests into `main` in order (1 to 8). Vercel deploys `main`.
 
 ## Option B: Vercel CLI
 
+Run these from the `frontend` folder, and leave the project's Root Directory setting empty
+if you create the project this way.
+
 ```bash
+cd frontend
 npx vercel          # preview deployment; follow the prompts to link the project
 npx vercel --prod   # production deployment
 ```
@@ -53,6 +57,7 @@ npx vercel --prod   # production deployment
 
 | Symptom | Cause and fix |
 | ------- | ------------- |
+| Build cannot find `package.json` or Next.js | Root Directory is not set to `frontend`. |
 | Build fails fetching the font | The font is downloaded at build time. Redeploy. |
 | A reviewer sees old or odd data | Their browser holds earlier demo changes. Use **Reset demo data**. |
 | Client is asked to sign in | Deployment protection is on. Share the production address. |

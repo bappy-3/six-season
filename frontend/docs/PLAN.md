@@ -2,11 +2,12 @@
 
 Frontend-only demonstration of a Bangladesh B2B sourcing and export marketplace.
 No backend, database, authentication or environment variables. All records are sample data.
+The application lives in the repository's `frontend` folder.
 
 ## Delivery
 
 One branch and pull request per phase, stacked: each branch starts from the previous one.
-Merge in order (1 to 8).
+Merge in order (1 to 9).
 
 | Phase | Branch | Scope |
 | ----- | ------ | ----- |
@@ -18,6 +19,7 @@ Merge in order (1 to 8).
 | 6 | `phase-6-dashboards` | Buyer and supplier dashboards |
 | 7 | `phase-7-admin` | Admin dashboard and moderation |
 | 8 | `phase-8-polish` | Review, tests, accessibility, deployment notes |
+| 9 | `phase-9-frontend-folder` | Application moved into `frontend/` |
 
 ## Stack
 
