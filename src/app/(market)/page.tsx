@@ -1,19 +1,23 @@
-import { ButtonLink } from "@/components/ui/button";
+import { AudienceCta } from "@/components/home/audience-cta";
+import { CategoryDirectory } from "@/components/home/category-directory";
+import { FeaturedProducts } from "@/components/home/featured-products";
+import { Hero } from "@/components/home/hero";
+import { QuickRfq } from "@/components/home/quick-rfq";
+import { SupplierShowcase } from "@/components/home/supplier-showcase";
+import { TrustSection } from "@/components/home/trust-section";
+import { WhyBangladesh } from "@/components/home/why-bangladesh";
 
 export default function HomePage() {
   return (
-    <div className="container-page py-16">
-      <h1 className="max-w-3xl text-3xl font-extrabold sm:text-4xl">
-        Connecting Bangladeshi manufacturers to global markets
-      </h1>
-      <p className="mt-3 max-w-xl text-md text-grey-600">
-        From Bangladesh to the world. The homepage is built in the next phase; the design system is ready to review.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-2">
-        <ButtonLink href="/design-system" size="lg">
-          Open the design system
-        </ButtonLink>
-      </div>
-    </div>
+    <>
+      <Hero />
+      <FeaturedProducts />
+      <QuickRfq />
+      <SupplierShowcase />
+      <CategoryDirectory />
+      <WhyBangladesh />
+      <TrustSection />
+      <AudienceCta />
+    </>
   );
 }

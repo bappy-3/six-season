@@ -1,5 +1,13 @@
 import { expect, test as base, type Page } from "@playwright/test";
 
+/** Pages scheduled for later phases. Entries are removed as the pages are built. */
+const pendingRoutes = ["/products", "/suppliers", "/rfq", "/buyer", "/supplier", "/admin"];
+
+function isPending(url: string) {
+  const { pathname } = new URL(url);
+  return pendingRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+}
+
 /** Fails any test that throws on the page, logs a browser error or loads a failing resource. */
 export const test = base.extend<{ consoleGuard: void }>({
   consoleGuard: [
@@ -13,8 +21,7 @@ export const test = base.extend<{ consoleGuard: void }>({
         }
       });
       page.on("response", (response) => {
-        // Route prefetches (?_rsc=) for pages scheduled in later phases are expected to be missing.
-        if (response.status() >= 400 && !response.url().includes("_rsc=")) {
+        if (response.status() >= 400 && !(response.status() === 404 && isPending(response.url()))) {
           errors.push(`${response.status()} ${response.url()}`);
         }
       });
