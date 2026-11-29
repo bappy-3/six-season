@@ -95,6 +95,7 @@ export function SupplierDirectory() {
         </aside>
 
         <div className="min-w-0">
+          <h2 className="sr-only">Results</h2>
           <div className="flex flex-wrap items-center gap-2 rounded-md border border-grey-200 bg-grey-50 p-2">
             <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-grey-500" aria-hidden="true" />
@@ -156,12 +157,13 @@ export function SupplierDirectory() {
             </div>
           ) : (
             <ul aria-label="Suppliers" className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-1">
-              {visible.map((supplier) => (
+              {visible.map((supplier, i) => (
                 <li key={supplier.id}>
                   <SupplierCard
                     supplier={supplier}
                     products={products.filter((p) => p.supplierId === supplier.id)}
                     layout="row"
+                    eager={i < 2}
                   />
                 </li>
               ))}

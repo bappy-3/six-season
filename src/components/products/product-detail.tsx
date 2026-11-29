@@ -177,7 +177,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               <FileText className="size-4.5" aria-hidden="true" />
               Request quotation
             </ButtonLink>
-            <SaveButton productId={product.id} productName={product.name} variant="labelled" className="max-sm:w-full" />
+            <SaveButton productId={product.id} productName={product.name} variant="labelled" className="w-full" />
           </div>
         </div>
 

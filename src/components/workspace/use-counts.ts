@@ -1,7 +1,7 @@
 "use client";
 
 import { demoSupplierId } from "@/data/activity";
-import { useAllProducts, useAllSuppliers, useDemoState } from "@/lib/demo-store";
+import { useAllProducts, useAllSuppliers, useDemoState, usePublicProducts } from "@/lib/demo-store";
 import { leadsFor } from "@/lib/leads";
 
 export type CountKey =
@@ -19,10 +19,11 @@ export function useWorkspaceCounts(): Record<CountKey, number> {
   const { savedIds, inquiries, rfqs, applications } = useDemoState();
   const products = useAllProducts();
   const suppliers = useAllSuppliers();
+  const visible = usePublicProducts();
   const me = suppliers.find((s) => s.id === demoSupplierId);
 
   return {
-    saved: savedIds.length,
+    saved: visible.filter((p) => savedIds.includes(p.id)).length,
     buyerInquiries: inquiries.filter((i) => i.mine && i.status !== "closed").length,
     buyerRfqs: rfqs.filter((r) => r.mine && r.status !== "closed").length,
     supplierNew: inquiries.filter((i) => i.supplierId === demoSupplierId && i.status === "new").length,

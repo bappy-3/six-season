@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <ol
+      <div
         role="status"
         aria-live="polite"
         className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:left-auto sm:w-88"
@@ -51,7 +51,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => {
           const Icon = toast.tone === "info" ? Info : CircleCheck;
           return (
-            <li
+            <div
               key={toast.id}
               className="pointer-events-auto flex items-start gap-3 rounded-md border border-grey-700 bg-ink p-3 pr-2 text-white shadow-float"
             >
@@ -76,10 +76,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
-            </li>
+            </div>
           );
         })}
-      </ol>
+      </div>
     </ToastContext.Provider>
   );
 }

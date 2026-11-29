@@ -4,13 +4,11 @@ import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { useToast } from "@/components/ui/toast";
 import { demoActions } from "@/lib/demo-store";
 
 /** Restores the sample data after a presentation. */
 export function ResetDemoButton({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
-  const toast = useToast();
 
   return (
     <>
@@ -30,8 +28,8 @@ export function ResetDemoButton({ className }: { className?: string }) {
             <Button
               onClick={() => {
                 demoActions.reset();
-                setOpen(false);
-                toast({ title: "Demo data reset" });
+                // Reload so open forms and filters also return to their starting values.
+                window.location.reload();
               }}
             >
               Reset demo data

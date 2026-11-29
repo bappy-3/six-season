@@ -38,6 +38,15 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
+  // Declared first so it records the focused control before the dialog takes focus.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  }, [open]);
+
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -62,7 +71,8 @@ export function Dialog({
     >
       {open ? (
         <div className={cn("flex flex-col", placement === "center" ? "max-h-[calc(100dvh-2rem)]" : "h-dvh")}>
-          <header className="flex items-start justify-between gap-4 border-b border-grey-200 px-5 py-4">
+          {/* Plain divs: a header element here would be announced as a page banner. */}
+          <div data-dialog-header className="flex items-start justify-between gap-4 border-b border-grey-200 px-5 py-4">
             <div className="min-w-0">
               <h2 id={titleId} className="text-lg font-bold">
                 {title}
@@ -77,12 +87,12 @@ export function Dialog({
             >
               <X className="size-5" aria-hidden="true" />
             </button>
-          </header>
+          </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">{children}</div>
           {footer ? (
-            <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-grey-200 bg-grey-25 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-grey-200 bg-grey-25 px-5 py-3">
               {footer}
-            </footer>
+            </div>
           ) : null}
         </div>
       ) : null}

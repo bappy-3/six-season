@@ -110,6 +110,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
 
   return (
     <div
+      data-surface="dark"
       className="flex min-h-full flex-col gap-4 bg-green-900 p-4 text-green-100"
       onClick={(event) => {
         if ((event.target as HTMLElement).closest("a")) onNavigate?.();
@@ -211,13 +212,16 @@ export function WorkspaceShell({ workspace, children }: { workspace: WorkspaceId
           <p className="ml-auto text-right text-sm font-bold text-green-800">{title}</p>
         </header>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-800 sm:px-6">
+        <section
+          aria-label="Demo notice"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-800 sm:px-6"
+        >
           <p className="min-w-0 flex-1">
             <strong>Demo workspace.</strong> Changes stay in this browser.
             <span className="max-md:hidden"> No sign-in is needed.</span>
           </p>
           <ResetDemoButton className="flex min-h-10 shrink-0 items-center gap-1.5 font-semibold hover:underline sm:min-h-8" />
-        </div>
+        </section>
 
         <main id="main" tabIndex={-1} className="w-full max-w-6xl flex-1 px-4 py-5 outline-none sm:px-6 lg:py-6">
           {children}
@@ -229,7 +233,7 @@ export function WorkspaceShell({ workspace, children }: { workspace: WorkspaceId
         onClose={() => setMenuOpen(false)}
         placement="left"
         title={title}
-        className="[&_header]:py-2 [&>div>div]:bg-green-900 [&>div>div]:p-0"
+        className="[&_[data-dialog-header]]:py-2 [&>div>div:nth-child(2)]:bg-green-900 [&>div>div:nth-child(2)]:p-0"
       >
         <Sidebar workspace={workspace} onNavigate={() => setMenuOpen(false)} />
       </Dialog>

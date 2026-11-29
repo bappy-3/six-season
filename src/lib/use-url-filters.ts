@@ -48,7 +48,7 @@ export function useUrlFilters<T extends { page: number }>(
     setState((current) => ({
       ...current,
       filters: next,
-      pending: written === current.seen ? current.pending : [...current.pending, written],
+      pending: written === current.seen ? [] : [...current.pending, written],
     }));
     const url = `${window.location.pathname}${search}`;
     if (push) window.history.pushState(null, "", url);

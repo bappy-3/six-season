@@ -22,8 +22,8 @@ Merge in order (1 to 8).
 ## Stack
 
 Next.js (App Router), React, TypeScript, Tailwind CSS v4, Lucide icons. UI primitives are
-written in the repository, so there is no component-library dependency. Playwright is used
-for end-to-end and responsive checks during development only.
+written in the repository, so there is no component-library dependency. Playwright and
+axe-core are used for browser and accessibility checks during development only.
 
 ## Design direction
 
@@ -87,3 +87,8 @@ store and can be reset from the interface.
 `frontend-design` was available and applied. `ui-ux-pro-max`, `impeccable` and
 `vercel-react-best-practices` were not installed; their areas (design system choices,
 critique and refinement, React performance practice) are covered by manual review.
+
+## Added beyond the brief's route list
+
+`/rfq` (public request flow), `/buyer/responses`, `/buyer/profile`, `/supplier/leads`,
+`/admin/categories`, and the unlinked `/design-system` reference page.

@@ -115,6 +115,7 @@ export function ProductListing() {
         </aside>
 
         <div className="min-w-0">
+          <h2 className="sr-only">Results</h2>
           <div className="flex flex-wrap items-center gap-2 rounded-md border border-grey-200 bg-grey-50 p-2">
             <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-grey-500" aria-hidden="true" />

@@ -77,7 +77,7 @@ export function StatTile({
         <span className="font-semibold text-grey-600">{label}</span>
         <Icon className="size-5 shrink-0 text-grey-400 group-hover:text-green-700" aria-hidden="true" />
       </span>
-      <span className="tabular mt-2 text-3xl font-extrabold [font-stretch:112%]">{value}</span>
+      <span className="tabular mt-2 text-2xl font-extrabold [font-stretch:112%] sm:text-3xl">{value}</span>
       {hint ? <span className="mt-1 text-sm text-grey-500">{hint}</span> : null}
     </Link>
   );

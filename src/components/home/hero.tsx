@@ -70,7 +70,7 @@ export function Hero() {
               <li key={category.slug}>
                 <Link
                   href={`/products?category=${category.slug}`}
-                  className="group relative flex aspect-5/4 h-full w-full flex-col justify-end overflow-hidden rounded-md bg-green-950 sm:aspect-4/5 lg:aspect-auto lg:min-h-48"
+                  className="group relative flex aspect-square h-full w-full flex-col justify-end overflow-hidden rounded-md bg-green-950 xs:aspect-5/4 sm:aspect-4/5 lg:aspect-auto lg:min-h-48"
                 >
                   <Image
                     src={category.image}

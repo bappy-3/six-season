@@ -31,20 +31,16 @@ export function SeasonMark({ className, inverse = false }: { className?: string;
 
 export function Logo({ inverse = false, className }: { inverse?: boolean; className?: string }) {
   return (
-    <Link
-      href="/"
-      className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", className)}
-      aria-label="Made in Six Season, home"
-    >
+    <Link href="/" className={cn("flex shrink-0 items-center gap-2.5 rounded-sm", className)}>
       <SeasonMark inverse={inverse} className="size-9 sm:size-10" />
-      <span className="flex flex-col leading-none" aria-hidden="true">
+      <span className="flex flex-col leading-none">
         <span
           className={cn(
             "text-[0.625rem] font-semibold tracking-[0.24em] sm:text-[0.6875rem]",
             inverse ? "text-green-200" : "text-green-700",
           )}
         >
-          MADE IN
+          MADE IN{" "}
         </span>
         <span
           className={cn(
@@ -55,6 +51,7 @@ export function Logo({ inverse = false, className }: { inverse?: boolean; classN
           SIX SEASON
         </span>
       </span>
+      <span className="sr-only">, home</span>
     </Link>
   );
 }

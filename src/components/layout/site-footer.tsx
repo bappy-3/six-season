@@ -33,7 +33,7 @@ function Column({ title, items }: { title: string; items: NavItem[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-green-900 text-green-100">
+    <footer data-surface="dark" className="bg-green-900 text-green-100">
       <div className="border-b border-white/15">
         <ul className="container-page grid grid-cols-3 gap-px py-5 md:grid-cols-6" aria-label="The six seasons of Bangladesh">
           {seasons.map((season) => (
@@ -51,8 +51,8 @@ export function SiteFooter() {
         </ul>
       </div>
 
-      <div className="container-page grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.8fr]">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <div className="container-page grid grid-cols-2 gap-x-5 gap-y-8 py-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.8fr] lg:gap-x-8">
+        <div className="col-span-2 lg:col-span-1">
           <Logo inverse />
           <p className="mt-4 max-w-xs text-white">Connecting Bangladeshi manufacturers to global markets.</p>
           <p className="mt-1 text-green-200">From Bangladesh to the world.</p>

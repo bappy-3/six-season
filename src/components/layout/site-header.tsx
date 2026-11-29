@@ -9,14 +9,14 @@ import { ButtonLink } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { categories } from "@/data/categories";
 import { cn } from "@/lib/cn";
-import { useDemoState, useHydrated } from "@/lib/demo-store";
+import { useDemoState, useHydrated, usePublicProducts } from "@/lib/demo-store";
 import { isActivePath, primaryNav, workspaceNav } from "@/lib/navigation";
 import { CategoryMenu } from "./category-menu";
 import { SearchBar } from "./search-bar";
 
 function UtilityBar() {
   return (
-    <div className="bg-green-950 text-green-100">
+    <div data-surface="dark" className="bg-green-950 text-green-100">
       <div className="container-page flex min-h-9 items-center justify-between gap-4 text-xs">
         <p className="flex items-center gap-1.5 py-1.5">
           <Info className="size-3.5 shrink-0 text-green-300" aria-hidden="true" />
@@ -138,7 +138,8 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { savedIds, inquiries } = useDemoState();
   const hydrated = useHydrated();
-  const savedCount = hydrated ? savedIds.length : 0;
+  const products = usePublicProducts();
+  const savedCount = hydrated ? products.filter((p) => savedIds.includes(p.id)).length : 0;
   const openInquiries = hydrated
     ? inquiries.filter((i) => i.mine && i.status !== "closed").length
     : 0;
@@ -146,7 +147,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 bg-white">
       <UtilityBar />
-      <div className="container-page flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3 lg:flex-nowrap lg:gap-x-5 lg:py-4 xl:gap-x-8">
+      <div className="container-page flex flex-wrap items-center gap-x-2 gap-y-2.5 py-3 xs:gap-x-4 lg:flex-nowrap lg:gap-x-5 lg:py-4 xl:gap-x-8">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}

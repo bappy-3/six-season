@@ -54,11 +54,12 @@ export function SavedProducts() {
               {saved.length} saved
             </p>
           </div>
+          <h2 className="sr-only">Shortlist</h2>
           {view === "cards" ? (
             <ul aria-label="Saved products" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
-              {saved.map((p) => (
+              {saved.map((p, i) => (
                 <li key={p.id}>
-                  <ProductCard product={p} supplier={supplierOf(p.supplierId)} />
+                  <ProductCard product={p} supplier={supplierOf(p.supplierId)} eager={i < 4} />
                 </li>
               ))}
             </ul>
