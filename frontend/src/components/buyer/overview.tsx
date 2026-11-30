@@ -1,11 +1,10 @@
 "use client";
 
-import { FileText, Heart, MessageSquare, Reply } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { DataTable } from "@/components/workspace/data-table";
-import { inquiryStatuses, PageHeader, Panel, rfqStatuses, StatGrid, StatTile, StatusBadge } from "@/components/workspace/ui";
+import { inquiryStatuses, PageHeader, Panel, rfqStatuses, StatusBadge } from "@/components/workspace/ui";
 import { useAllSuppliers, useDemoState, usePublicProducts } from "@/lib/demo-store";
 import { formatDate, formatPriceRange, formatQuantity } from "@/lib/format";
 import { supplierResponses } from "@/lib/responses";
@@ -20,7 +19,6 @@ export function BuyerOverview() {
   const myInquiries = inquiries.filter((i) => i.mine).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const myRfqs = rfqs.filter((r) => r.mine);
   const responses = supplierResponses(inquiries, rfqs, suppliers);
-  const quotes = myRfqs.reduce((sum, r) => sum + r.quotes.length, 0);
 
   return (
     <>
@@ -31,26 +29,7 @@ export function BuyerOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <StatGrid>
-        <StatTile label="Saved products" value={saved.length} hint="On your shortlist" href="/buyer/saved-products" icon={Heart} />
-        <StatTile
-          label="Open inquiries"
-          value={myInquiries.filter((i) => i.status !== "closed").length}
-          hint={`${myInquiries.length} in total`}
-          href="/buyer/inquiries"
-          icon={MessageSquare}
-        />
-        <StatTile
-          label="Active RFQs"
-          value={myRfqs.filter((r) => r.status !== "closed").length}
-          hint={`${quotes} ${quotes === 1 ? "quote" : "quotes"} received`}
-          href="/buyer/rfqs"
-          icon={FileText}
-        />
-        <StatTile label="Supplier responses" value={responses.length} hint="Messages and quotes" href="/buyer/responses" icon={Reply} />
-      </StatGrid>
-
-      <div className="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="Recent inquiries" action={{ label: "All inquiries", href: "/buyer/inquiries" }} flush>
             <DataTable

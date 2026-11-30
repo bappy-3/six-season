@@ -38,6 +38,34 @@ test("sidebar navigates within the buyer center", async ({ page, isMobile }) => 
   await expect(page.getByRole("list", { name: "Saved products" }).getByRole("article")).toHaveCount(3);
 });
 
+test.describe("dashboard top bar", () => {
+  test("reports the account figures and follows changes", async ({ page }) => {
+    await open(page, "/buyer");
+    const summary = page.getByRole("list", { name: "Account summary" });
+    await expect(summary.getByRole("link", { name: /^Open inquiries 3/ })).toBeVisible();
+    await expect(summary.getByRole("link", { name: /^Saved products 3/ })).toBeVisible();
+    await open(page, "/products/cotton-t-shirts");
+    await page.getByRole("button", { name: "Save product" }).click();
+    await open(page, "/buyer");
+    await summary.getByRole("link", { name: /^Saved products 4/ }).click();
+    await expect(page).toHaveURL(/\/buyer\/saved-products/);
+    await expectNoHorizontalOverflow(page);
+  });
+
+  test("lists what needs attention and opens the record", async ({ page }) => {
+    await open(page, "/supplier");
+    const bell = page.getByRole("button", { name: /^Needs your attention: 2/ });
+    await bell.click();
+    await page.keyboard.press("Escape");
+    await expect(bell).toHaveAttribute("aria-expanded", "false");
+    await expect(bell).toBeFocused();
+    await bell.click();
+    await page.getByRole("link", { name: /New inquiry from Fjordgarden Supply/ }).click();
+    await expect(page).toHaveURL(/\/supplier\/inquiries\?id=INQ-2044/);
+    await expect(bell).toHaveAttribute("aria-expanded", "false");
+  });
+});
+
 test.describe("buyer center", () => {
   test("compares and removes saved products", async ({ page }) => {
     await open(page, "/buyer/saved-products");

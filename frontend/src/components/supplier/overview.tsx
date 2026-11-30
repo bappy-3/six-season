@@ -1,12 +1,11 @@
 "use client";
 
-import { Eye, Inbox, Package, Target } from "lucide-react";
 import Link from "next/link";
 import { BarList } from "@/components/charts/bar-list";
 import { VerificationBadge } from "@/components/market/status-badge";
 import { ButtonLink } from "@/components/ui/button";
 import { DataTable } from "@/components/workspace/data-table";
-import { inquiryStatuses, PageHeader, Panel, StatGrid, StatTile, StatusBadge } from "@/components/workspace/ui";
+import { inquiryStatuses, PageHeader, Panel, StatusBadge } from "@/components/workspace/ui";
 import { useAllProducts, useDemoState } from "@/lib/demo-store";
 import { formatDate, formatQuantity } from "@/lib/format";
 import { leadsFor } from "@/lib/leads";
@@ -22,8 +21,6 @@ export function SupplierOverview() {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const leads = leadsFor(supplier, rfqs);
   const unquoted = leads.filter((r) => !r.quotes.some((q) => q.supplierId === supplier.id));
-  const published = products.filter((p) => p.status === "published");
-  const views = products.reduce((sum, p) => sum + p.views, 0);
 
   return (
     <>
@@ -34,26 +31,7 @@ export function SupplierOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <StatGrid>
-        <StatTile
-          label="Published listings"
-          value={published.length}
-          hint={`${products.length - published.length} not yet public`}
-          href="/supplier/products"
-          icon={Package}
-        />
-        <StatTile
-          label="New inquiries"
-          value={mine.filter((i) => i.status === "new").length}
-          hint={`${mine.length} in total`}
-          href="/supplier/inquiries"
-          icon={Inbox}
-        />
-        <StatTile label="Leads to quote" value={unquoted.length} hint={`${leads.length} matching ${leads.length === 1 ? "request" : "requests"}`} href="/supplier/leads" icon={Target} />
-        <StatTile label="Listing views" value={views.toLocaleString("en-US")} hint="Sample figure" href="/supplier/products" icon={Eye} />
-      </StatGrid>
-
-      <div className="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="Recent buyer inquiries" action={{ label: "All inquiries", href: "/supplier/inquiries" }} flush>
             <DataTable

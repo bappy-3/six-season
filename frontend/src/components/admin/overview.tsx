@@ -1,10 +1,9 @@
 "use client";
 
-import { CircleCheck, FileText, Package, Users } from "lucide-react";
 import Link from "next/link";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
-import { PageHeader, Panel, StatGrid, StatTile } from "@/components/workspace/ui";
+import { PageHeader, Panel } from "@/components/workspace/ui";
 import { demoActions, useAllProducts, useAllSuppliers, useDemoState } from "@/lib/demo-store";
 import { formatDate } from "@/lib/format";
 
@@ -89,26 +88,7 @@ export function AdminOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <StatGrid>
-        <StatTile
-          label="Supplier reviews"
-          value={pendingApplications.length + underReview.length}
-          hint={`${pendingApplications.length} new applications`}
-          href="/admin/suppliers"
-          icon={Users}
-        />
-        <StatTile label="Products to review" value={pendingProducts.length} hint="Awaiting publication" href="/admin/products" icon={Package} />
-        <StatTile label="Open RFQs" value={openRfqs.length} hint={`${rfqs.length} requests in total`} href="/admin/rfqs" icon={FileText} />
-        <StatTile
-          label="Published listings"
-          value={products.filter((p) => p.status === "published").length}
-          hint={`${suppliers.filter((s) => s.status !== "suspended").length} active suppliers`}
-          href="/admin/products?status=published"
-          icon={CircleCheck}
-        />
-      </StatGrid>
-
-      <div className="mt-4 grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Panel title="Review queue" flush>
           {queue.length === 0 ? (
             <p className="px-4 py-10 text-center text-grey-500">The queue is clear. Reset demo data to start again.</p>
