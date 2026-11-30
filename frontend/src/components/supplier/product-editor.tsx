@@ -167,12 +167,12 @@ function EditorForm({
               <Button variant="outline" onClick={() => save(product ? undefined : "draft")}>
                 Save draft
               </Button>
-              <Button variant="secondary" onClick={() => save("pending")}>
+              <Button onClick={() => save("pending")}>
                 Submit for review
               </Button>
             </>
           ) : (
-            <Button variant="secondary" onClick={() => save()}>
+            <Button onClick={() => save()}>
               Save changes
             </Button>
           )}
@@ -266,7 +266,7 @@ function EditorForm({
         </Field>
         <fieldset className="sm:col-span-6" aria-describedby={form.errors.images ? `${formId}-photos` : undefined}>
           <legend className="text-sm font-semibold text-grey-700">
-            Photos from the sample library (up to {MAX_PHOTOS})<span className="ml-0.5 text-red-700" aria-hidden="true">*</span>
+            Photos from the sample library (up to {MAX_PHOTOS})<span className="ml-0.5 text-danger-700" aria-hidden="true">*</span>
           </legend>
           <ul className="mt-1.5 grid max-h-56 grid-cols-3 gap-2 overflow-y-auto p-0.5 sm:grid-cols-6">
             {library.map((image, i) => {
@@ -303,7 +303,7 @@ function EditorForm({
             })}
           </ul>
           {form.errors.images ? (
-            <p id={`${formId}-photos`} className="mt-1 text-sm font-medium text-red-700">
+            <p id={`${formId}-photos`} className="mt-1 text-sm font-medium text-danger-700">
               {form.errors.images}
             </p>
           ) : null}

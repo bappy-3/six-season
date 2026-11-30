@@ -99,7 +99,7 @@ export function SupplierLeads() {
                             ? `Your quote: ${formatPrice(mine.unitPrice)} per ${rfq.unit}, ${mine.leadTimeDays} days.`
                             : `Buyer: ${rfq.contact.company}`}
                         </p>
-                        <Button variant={mine ? "outline" : "secondary"} onClick={() => setQuoting(rfq.id)}>
+                        <Button variant={mine ? "outline" : "primary"} onClick={() => setQuoting(rfq.id)}>
                           {mine ? "Revise quote" : "Send quotation"}
                           <span className="sr-only"> for {rfq.productName}</span>
                         </Button>
@@ -174,7 +174,7 @@ function QuoteDialog({
           <Button variant="outline" onClick={onClose}>
             Cancel
           </Button>
-          <Button type="submit" variant="secondary">
+          <Button type="submit">
             {existing ? "Save quote" : "Record quote"}
           </Button>
         </div>

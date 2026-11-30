@@ -126,13 +126,13 @@ export function ProductDetail({ slug }: { slug: string }) {
         <ProductGallery key={product.id} images={product.images} name={product.name} />
 
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold sm:text-3xl">{product.name}</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">{product.name}</h1>
           <p className="mt-2 text-md text-grey-600">{product.summary}</p>
 
           <div className="mt-4 rounded-md border border-grey-200">
             <div className="bg-grey-50 px-4 py-3">
               <p className="tabular">
-                <span className="text-2xl font-extrabold text-red-700">{formatPriceRange(product)}</span>{" "}
+                <span className="text-2xl font-bold text-ink">{formatPriceRange(product)}</span>{" "}
                 <span className="text-grey-600">per {product.unit}, indicative FOB</span>
               </p>
             </div>
@@ -190,7 +190,7 @@ export function ProductDetail({ slug }: { slug: string }) {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="flex min-h-11 items-center px-3.5 font-semibold whitespace-nowrap text-grey-700 hover:text-red-700"
+                className="flex min-h-11 items-center px-3.5 font-semibold whitespace-nowrap text-grey-700 hover:text-green-700"
               >
                 {s.label}
               </a>
@@ -225,7 +225,7 @@ export function ProductDetail({ slug }: { slug: string }) {
               { title: "Customisation available", items: product.customization },
             ].map((block) => (
               <div key={block.title}>
-                <h3 className="font-bold tracking-normal [font-stretch:100%]">{block.title}</h3>
+                <h3 className="font-bold tracking-normal">{block.title}</h3>
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-2">
@@ -265,9 +265,9 @@ export function ProductDetail({ slug }: { slug: string }) {
       </div>
 
         <aside aria-label="Order summary" className="max-xl:hidden">
-          <div className="sticky top-16 rounded-md border border-t-4 border-grey-200 border-t-red-700 p-4">
+          <div className="sticky top-16 rounded-md border border-t-4 border-grey-200 border-t-green-700 p-4">
             <p className="font-bold">{product.name}</p>
-            <p className="tabular mt-1 text-lg font-extrabold text-red-700">{formatPriceRange(product)}</p>
+            <p className="tabular mt-1 text-lg font-bold text-ink">{formatPriceRange(product)}</p>
             <p className="text-xs text-grey-500">per {product.unit}, indicative FOB</p>
             <dl className="mt-3 space-y-1 border-t border-grey-100 pt-3 text-sm">
               {keyFacts.slice(0, 3).map((fact) => (

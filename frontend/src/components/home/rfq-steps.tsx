@@ -10,14 +10,14 @@ const steps = [
 
 export function RfqSteps() {
   return (
-    <section aria-labelledby="rfq-title" data-surface="dark" className="bg-green-900 py-10 text-white lg:py-12">
+    <section aria-labelledby="rfq-title" data-surface="dark" className="bg-green-900 py-12 text-white sm:py-16 lg:py-20">
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="rfq-title" className="text-xl font-bold sm:text-2xl">
+            <h2 id="rfq-title" className="text-2xl font-semibold tracking-[-0.026em] sm:text-3xl">
               Tell suppliers what you need
             </h2>
-            <p className="mt-1.5 max-w-xl text-green-100">
+            <p className="mt-3 max-w-xl text-md text-green-100">
               One request for quotation reaches the suppliers who make your product. This demonstration keeps your
               request in the browser.
             </p>
@@ -26,15 +26,15 @@ export function RfqSteps() {
             Post a request for quotation
           </ButtonLink>
         </div>
-        <ol className="mt-7 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {steps.map((step, i) => (
-            <li key={step.title} className="flex gap-3 border-t border-white/25 pt-4">
-              <span className="tabular grid size-8 shrink-0 place-items-center rounded-full bg-white font-bold text-green-900">
+            <li key={step.title} className="border-t border-white/20 pt-6">
+              <span className="tabular grid size-10 place-items-center rounded-full border border-white/40 font-display text-md font-semibold text-white">
                 {i + 1}
               </span>
               <div>
-                <h3 className="font-bold tracking-normal [font-stretch:100%]">{step.title}</h3>
-                <p className="text-sm text-green-100">{step.detail}</p>
+                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-1 text-base text-green-200">{step.detail}</p>
               </div>
             </li>
           ))}

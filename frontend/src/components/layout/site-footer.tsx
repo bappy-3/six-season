@@ -6,12 +6,12 @@ import { ResetDemoButton } from "./reset-demo-button";
 
 /** The six seasons of the Bangla calendar. */
 const seasons = [
-  { bangla: "গ্রীষ্ম", name: "Grishmo", meaning: "Summer", colour: "bg-red-600" },
+  { bangla: "গ্রীষ্ম", name: "Grishmo", meaning: "Summer", colour: "bg-accent-500" },
   { bangla: "বর্ষা", name: "Borsha", meaning: "Monsoon", colour: "bg-green-300" },
   { bangla: "শরৎ", name: "Shorot", meaning: "Early autumn", colour: "bg-grey-200" },
   { bangla: "হেমন্ত", name: "Hemonto", meaning: "Late autumn", colour: "bg-amber-200" },
   { bangla: "শীত", name: "Sheet", meaning: "Winter", colour: "bg-green-100" },
-  { bangla: "বসন্ত", name: "Boshonto", meaning: "Spring", colour: "bg-red-200" },
+  { bangla: "বসন্ত", name: "Boshonto", meaning: "Spring", colour: "bg-accent-300" },
 ];
 
 function Column({ title, items }: { title: string; items: NavItem[] }) {
@@ -34,11 +34,11 @@ function Column({ title, items }: { title: string; items: NavItem[] }) {
 export function SiteFooter() {
   return (
     <footer data-surface="dark" className="bg-green-900 text-green-100">
-      <div className="border-b border-white/15">
-        <ul className="container-page grid grid-cols-3 gap-px py-5 md:grid-cols-6" aria-label="The six seasons of Bangladesh">
+      <div className="border-b border-white/10">
+        <ul className="container-page grid grid-cols-3 gap-x-3 py-8 md:grid-cols-6" aria-label="The six seasons of Bangladesh">
           {seasons.map((season) => (
             <li key={season.name} className="pr-3 pb-2">
-              <span className={`block h-1 w-full ${season.colour}`} aria-hidden="true" />
+              <span className={`block h-0.5 w-full ${season.colour}`} aria-hidden="true" />
               <span lang="bn" className="mt-2 block text-md font-semibold text-white">
                 {season.bangla}
               </span>
@@ -51,7 +51,7 @@ export function SiteFooter() {
         </ul>
       </div>
 
-      <div className="container-page grid grid-cols-2 gap-x-5 gap-y-8 py-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.8fr] lg:gap-x-8">
+      <div className="container-page grid grid-cols-2 gap-x-5 gap-y-10 py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_0.8fr] lg:gap-x-10 lg:py-16">
         <div className="col-span-2 lg:col-span-1">
           <Logo inverse />
           <p className="mt-4 max-w-xs text-white">Connecting Bangladeshi manufacturers to global markets.</p>
@@ -66,7 +66,7 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="border-t border-white/15 bg-green-950">
+      <div className="border-t border-white/10 bg-green-950">
         <div className="container-page flex flex-col gap-3 py-5 text-xs md:flex-row md:items-center md:justify-between">
           <p className="max-w-3xl">
             This is a frontend demonstration. Suppliers, products, prices, statistics and transactions are fictional

@@ -144,7 +144,7 @@ function ChoiceGroup({
     <fieldset aria-describedby={error ? errorId : undefined}>
       <legend className="text-sm font-semibold text-grey-700">
         {legend}
-        <span className="ml-0.5 text-red-700" aria-hidden="true">
+        <span className="ml-0.5 text-danger-700" aria-hidden="true">
           *
         </span>
       </legend>
@@ -166,7 +166,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error ? (
-        <p id={errorId} className="mt-1 text-sm font-medium text-red-700">
+        <p id={errorId} className="mt-1 text-sm font-medium text-danger-700">
           {error}
         </p>
       ) : null}
@@ -276,12 +276,12 @@ export function RegistrationWizard() {
     return (
       <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg border border-grey-200 p-6 outline-none sm:p-8">
         <CircleCheck className="size-12 text-green-700" aria-hidden="true" />
-        <h2 className="mt-3 text-2xl font-extrabold">Application recorded</h2>
+        <h2 className="mt-3 text-2xl font-bold">Application recorded</h2>
         <p className="mt-2 text-grey-700">
           Reference <strong className="tabular">{reference}</strong> for {v.companyName}. This is a demonstration:
           nothing was submitted, no account was created and no document left your device.
         </p>
-        <h3 className="mt-6 font-bold tracking-normal [font-stretch:100%]">What a live platform would do next</h3>
+        <h3 className="mt-6 font-bold tracking-normal">What a live platform would do next</h3>
         <ol className="mt-2 flex flex-col gap-2">
           {["Check the business and export documents", "Arrange a site or video visit", "Publish the profile once approved"].map(
             (item, i) => (
@@ -577,7 +577,7 @@ export function RegistrationWizard() {
               onChange={(e) => form.set("declaration", e.target.checked ? "yes" : "")}
             />
             {form.errors.declaration ? (
-              <p role="alert" className="mt-1 text-sm font-medium text-red-700">
+              <p role="alert" className="mt-1 text-sm font-medium text-danger-700">
                 {form.errors.declaration}
               </p>
             ) : null}

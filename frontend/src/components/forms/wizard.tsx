@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonVariant } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 export interface WizardStep {
@@ -57,7 +57,7 @@ function Stepper({
                 <span
                   className={cn(
                     "tabular grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-bold",
-                    active && "border-red-700 bg-red-700 text-white",
+                    active && "border-green-700 bg-green-700 text-white",
                     done && "border-green-700 bg-green-700 text-white",
                     !active && !done && "border-grey-300 bg-white text-grey-500",
                   )}
@@ -85,6 +85,8 @@ interface WizardProps {
   onBack: () => void;
   onNext: () => void;
   submitLabel: string;
+  /** Style of the final button. */
+  submitVariant?: ButtonVariant;
   formRef: React.Ref<HTMLFormElement>;
   /** Extra content under the progress list. */
   aside?: ReactNode;
@@ -102,6 +104,7 @@ export function Wizard({
   onBack,
   onNext,
   submitLabel,
+  submitVariant = "primary",
   formRef,
   aside,
   action,
@@ -151,7 +154,7 @@ export function Wizard({
           <Button variant="outline" size="lg" onClick={onBack} disabled={current === 0}>
             Back
           </Button>
-          <Button type="submit" size="lg" variant={last ? "primary" : "secondary"}>
+          <Button type="submit" size="lg" variant={last ? submitVariant : "primary"}>
             {last ? submitLabel : "Continue"}
           </Button>
         </div>
@@ -173,7 +176,7 @@ export function ReviewGroup({
   return (
     <section aria-label={title} className="rounded-md border border-grey-200">
       <div className="flex items-center justify-between gap-3 border-b border-grey-200 bg-grey-50 px-3 py-1.5">
-        <h3 className="font-bold tracking-normal [font-stretch:100%]">{title}</h3>
+        <h3 className="font-bold tracking-normal">{title}</h3>
         <Button variant="ghost" size="sm" onClick={onEdit}>
           Edit<span className="sr-only"> {title.toLowerCase()}</span>
         </Button>

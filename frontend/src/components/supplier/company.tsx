@@ -145,7 +145,7 @@ function CompanyForm({ supplier }: { supplier: Supplier }) {
               ))}
             </div>
             {form.errors.exportMarkets ? (
-              <p className="text-sm font-medium text-red-700">{form.errors.exportMarkets}</p>
+              <p className="text-sm font-medium text-danger-700">{form.errors.exportMarkets}</p>
             ) : null}
           </fieldset>
           <Field label="Usual reply time" className="sm:col-span-2">
@@ -166,7 +166,7 @@ function CompanyForm({ supplier }: { supplier: Supplier }) {
         </div>
       </Panel>
       <div>
-        <Button type="submit" size="lg" variant="secondary">
+        <Button type="submit" size="lg">
           Save profile
         </Button>
       </div>

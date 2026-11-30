@@ -124,7 +124,7 @@ export function SupplierProducts() {
                       Submit<span className="sr-only"> {p.name}</span>
                     </Button>
                   )}
-                  <Button variant="ghost" size="sm" onClick={() => setRemoving(p)} className="text-red-700">
+                  <Button variant="ghost" size="sm" onClick={() => setRemoving(p)} className="text-danger-700">
                     Delete<span className="sr-only"> {p.name}</span>
                   </Button>
                 </span>

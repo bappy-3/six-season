@@ -30,7 +30,7 @@ export function Pagination({
           className={cn(
             cell,
             "tabular",
-            n === page ? "border-red-700 bg-red-700 text-white" : "border-grey-300 bg-white hover:bg-grey-50",
+            n === page ? "border-accent-500 bg-accent-500 text-white" : "border-grey-300 bg-white hover:bg-grey-50",
           )}
         >
           {n}

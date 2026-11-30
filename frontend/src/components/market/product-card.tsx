@@ -1,4 +1,4 @@
-import { MapPin, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
@@ -23,17 +23,14 @@ function SupplierLine({ supplier }: { supplier: Supplier }) {
     <div className="min-w-0 text-sm">
       <Link
         href={`/suppliers/${supplier.slug}`}
-        className="block truncate py-1 font-medium text-grey-700 hover:text-green-700 hover:underline sm:py-0.5"
+        className="block truncate py-1 font-medium text-ink underline-offset-4 transition-colors hover:text-green-700 hover:underline sm:py-0.5"
       >
         {supplier.name}
       </Link>
-      <p className="flex flex-wrap items-center gap-x-3 text-xs text-grey-500">
-        <span className="flex items-center gap-1">
-          <MapPin className="size-3.5" aria-hidden="true" />
-          {supplier.location}
-        </span>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-grey-500">
+        <span>{supplier.location}</span>
         {supplier.status === "demo-verified" ? (
-          <span className="flex items-center gap-1 font-semibold text-green-700">
+          <span className="flex items-center gap-1 font-medium text-green-700">
             <ShieldCheck className="size-3.5" aria-hidden="true" />
             Verified (demo)
           </span>
@@ -43,11 +40,11 @@ function SupplierLine({ supplier }: { supplier: Supplier }) {
   );
 }
 
-function Price({ product, stacked, className }: { product: Product; stacked?: boolean; className?: string }) {
+function Price({ product, className }: { product: Product; className?: string }) {
   return (
     <p className={cn("tabular", className)}>
-      <span className="text-md font-bold text-red-700 sm:text-lg">{formatPriceRange(product)}</span>{" "}
-      <span className={cn("text-xs whitespace-nowrap text-grey-500", stacked && "block")}>per {product.unit}, FOB</span>
+      <span className="text-md font-semibold text-ink sm:text-lg">{formatPriceRange(product)}</span>{" "}
+      <span className="text-xs whitespace-nowrap text-grey-500">per {product.unit}, FOB</span>
     </p>
   );
 }
@@ -62,7 +59,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
     return (
       <article
         className={cn(
-          "grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-3 rounded-md border border-grey-200 bg-white p-3 transition-colors hover:border-grey-400 sm:grid-cols-[13rem_1fr] sm:gap-x-5 xl:grid-cols-[13rem_1fr_15rem]",
+          "grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-3 rounded-lg border border-grey-200 bg-white p-3 transition-[border-color,box-shadow] duration-200 hover:border-grey-300 hover:shadow-soft sm:grid-cols-[13rem_1fr] sm:gap-x-5 xl:grid-cols-[13rem_1fr_15rem]",
           className,
         )}
       >
@@ -79,7 +76,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
         </div>
         <div className="min-w-0">
           <h3 className="text-md font-bold sm:text-lg">
-            <Link href={href} className="hover:text-red-700">
+            <Link href={href} className="hover:text-green-700">
               {product.name}
             </Link>
           </h3>
@@ -112,54 +109,49 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
   }
 
   return (
-    <article
-      className={cn(
-        "group relative flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-grey-200 bg-white transition-[border-color,box-shadow] hover:border-grey-400 hover:shadow-lift",
-        className,
-      )}
-    >
+    <article className={cn("group relative flex h-full min-w-0 flex-col", className)}>
       <div className="relative">
-        <Link href={href} className="relative block aspect-4/3 overflow-hidden bg-grey-100" tabIndex={-1} aria-hidden="true">
+        <Link
+          href={href}
+          className="relative block aspect-square overflow-hidden rounded-md bg-grey-100"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
           <Image
             src={image}
             alt=""
             fill
-            sizes="(min-width: 80rem) 19rem, (min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw"
+            sizes="(min-width: 90rem) 21rem, (min-width: 64rem) 25vw, (min-width: 40rem) 33vw, 50vw"
             loading={loading}
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         </Link>
-        <SaveButton productId={product.id} productName={product.name} className="absolute top-2 right-2" />
+        <SaveButton productId={product.id} productName={product.name} className="absolute top-2.5 right-2.5" />
       </div>
-      <div className="flex flex-1 flex-col p-2.5 sm:p-3">
-        <h3 className="line-clamp-2 min-h-[2.75em] text-base leading-snug font-semibold tracking-normal [font-stretch:100%]">
-          <Link href={href} className="hover:text-red-700">
+      <div className="flex flex-1 flex-col pt-3.5">
+        <h3 className="line-clamp-2 text-base leading-snug font-medium tracking-[-0.005em] sm:text-md">
+          <Link href={href} className="transition-colors hover:text-green-700">
             {product.name}
           </Link>
         </h3>
-        <Price product={product} stacked className="mt-1.5" />
-        <dl className="mt-2 space-y-0.5 border-t border-grey-100 pt-2 text-sm">
-          <div className="flex flex-wrap justify-between gap-x-2">
-            <dt className="text-grey-500">Min. order</dt>
-            <dd className="tabular font-semibold">{formatQuantity(product.moq, product.unit)}</dd>
+        <Price product={product} className="mt-1.5" />
+        <dl className="mt-1 flex flex-wrap gap-x-4 text-sm">
+          <div className="flex gap-1.5">
+            <dt className="text-grey-500">MOQ</dt>
+            <dd className="tabular font-medium">{formatQuantity(product.moq, product.unit)}</dd>
           </div>
-          <div className="flex flex-wrap justify-between gap-x-2">
+          <div className="flex gap-1.5">
             <dt className="text-grey-500">Lead time</dt>
-            <dd className="tabular font-semibold">{formatLeadTime(product.leadTimeDays)}</dd>
+            <dd className="tabular font-medium">{formatLeadTime(product.leadTimeDays)}</dd>
           </div>
         </dl>
-        <div className="mt-auto pt-2.5">
+        <div className="mt-auto pt-3">
           {supplier ? (
-            <div className="border-t border-grey-100 pt-1.5">
+            <div>
               <SupplierLine supplier={supplier} />
             </div>
           ) : null}
-          <ButtonLink
-            href={quoteHref}
-            variant="outline"
-            size="sm"
-            className="mt-2.5 w-full hover:border-red-700 hover:bg-red-700 hover:text-white"
-          >
+          <ButtonLink href={quoteHref} variant="secondary" size="sm" className="mt-3 w-full hover:border-accent-500 hover:bg-accent-500 hover:text-white">
             Request quote
             <span className="sr-only"> for {product.name}</span>
           </ButtonLink>

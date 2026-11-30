@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
@@ -46,10 +45,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
             </h3>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-grey-500">
               <span>{supplier.type}</span>
-              <span className="flex items-center gap-1">
-                <MapPin className="size-3.5" aria-hidden="true" />
-                {supplier.location}
-              </span>
+              <span>{supplier.location}</span>
             </p>
             <VerificationBadge status={supplier.status} className="mt-1.5" />
           </div>

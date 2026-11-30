@@ -9,75 +9,88 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  /* Palash red: primary */
-  --color-red-50: #fdf2f2;
-  --color-red-100: #fbe2e4;
-  --color-red-200: #f3c1c5;
-  --color-red-600: #bb1c2a;
-  --color-red-700: #a3141f;
-  --color-red-800: #85101a;
-  --color-red-900: #640c14;
+  /* Forest green: brand and primary actions */
+  --color-green-50: #eef4f1;
+  --color-green-100: #dcebe4;
+  --color-green-200: #b8d6c9;
+  --color-green-300: #86bba7;
+  --color-green-600: #0a7358;
+  --color-green-700: #075b46;
+  --color-green-800: #064a39;
+  --color-green-900: #063b30;
+  --color-green-950: #042b23;
 
-  /* Delta green: secondary */
-  --color-green-50: #edf7f3;
-  --color-green-100: #d5ede3;
-  --color-green-200: #acd9c7;
-  --color-green-300: #74bda2;
-  --color-green-600: #077a5a;
-  --color-green-700: #006a4e;
-  --color-green-800: #05523d;
-  --color-green-900: #06382b;
-  --color-green-950: #04271e;
+  /*
+   * Flag red: the secondary brand colour, after the disc of the Bangladesh flag.
+   * It marks the quotation action, the current place, counts and chosen states.
+   * 500 carries white text, and reads as text on white and paper. Forest green
+   * stays the primary colour; large red surfaces are avoided.
+   */
+  --color-accent-50: #fdf1f2;
+  --color-accent-100: #fbdfe2;
+  --color-accent-200: #f5bcc2;
+  --color-accent-300: #ec8c96;
+  --color-accent-500: #d62839;
+  --color-accent-600: #bd1f30;
+  --color-accent-700: #9f1a29;
 
-  /* Mist grey: surfaces and text */
-  --color-grey-25: #fafbfb;
-  --color-grey-50: #f4f5f6;
-  --color-grey-100: #eceef0;
-  --color-grey-200: #e0e3e7;
-  --color-grey-300: #c8cdd3;
-  --color-grey-400: #8b949e;
-  --color-grey-500: #626b76;
-  --color-grey-600: #4b535d;
-  --color-grey-700: #343b44;
-  --color-ink: #191e24;
+  /* Errors and destructive actions: the same family, in its darker steps. */
+  --color-danger-50: var(--color-accent-50);
+  --color-danger-200: var(--color-accent-200);
+  --color-danger-700: var(--color-accent-700);
+  --color-danger-800: #85141f;
+
+  /* Warm white and charcoal: page, surfaces and text */
+  --color-grey-25: #fcfcfa;
+  --color-grey-50: #f8f8f5;
+  --color-grey-100: #f0f2ee;
+  --color-grey-200: #e8ebe7;
+  --color-grey-300: #d3d9d3;
+  --color-grey-400: #8a968f;
+  --color-grey-500: #5e6c65;
+  --color-grey-600: #4a5952;
+  --color-grey-700: #33433c;
+  --color-ink: #17251f;
 
   /* Jute amber: sample-data and review notices */
-  --color-amber-50: #fdf6e6;
-  --color-amber-200: #f0d9a6;
-  --color-amber-700: #8a5a0b;
-  --color-amber-800: #6f4808;
+  --color-amber-50: #fbf5e8;
+  --color-amber-200: #ecdcb4;
+  --color-amber-700: #855709;
+  --color-amber-800: #6b4607;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --text-xs: 0.75rem;
-  --text-xs--line-height: 1.45;
+  --text-xs--line-height: 1.5;
   --text-sm: 0.8125rem;
-  --text-sm--line-height: 1.5;
+  --text-sm--line-height: 1.55;
   --text-base: 0.875rem;
-  --text-base--line-height: 1.55;
+  --text-base--line-height: 1.6;
   --text-md: 1rem;
-  --text-md--line-height: 1.55;
-  --text-lg: 1.125rem;
+  --text-md--line-height: 1.6;
+  --text-lg: 1.1875rem;
   --text-lg--line-height: 1.4;
-  --text-xl: 1.375rem;
+  --text-xl: 1.4375rem;
   --text-xl--line-height: 1.3;
   --text-2xl: 1.75rem;
-  --text-2xl--line-height: 1.2;
+  --text-2xl--line-height: 1.22;
   --text-3xl: 2.25rem;
-  --text-3xl--line-height: 1.12;
-  --text-4xl: 2.875rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 3.25rem;
   --text-4xl--line-height: 1.06;
 
   --radius-*: initial;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 9999px;
 
   --shadow-*: initial;
-  --shadow-float: 0 10px 30px -8px rgb(25 30 36 / 0.22), 0 2px 6px rgb(25 30 36 / 0.08);
-  --shadow-lift: 0 4px 14px -6px rgb(25 30 36 / 0.18);
+  --shadow-soft: 0 1px 2px rgb(23 37 31 / 0.04), 0 8px 24px -12px rgb(23 37 31 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(23 37 31 / 0.04), 0 16px 32px -16px rgb(23 37 31 / 0.2);
+  --shadow-float: 0 24px 48px -20px rgb(23 37 31 / 0.28), 0 2px 8px rgb(23 37 31 / 0.08);
 
   --breakpoint-xs: 30rem;
 }
@@ -100,9 +113,14 @@
   h1,
   h2,
   h3 {
-    font-stretch: 110%;
-    letter-spacing: -0.008em;
+    font-family: var(--font-display);
+    letter-spacing: -0.018em;
     text-wrap: balance;
+  }
+
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.008em;
   }
 
   p {
@@ -130,13 +148,18 @@
     overflow-wrap: normal;
   }
 
+  /* One icon weight everywhere. This overrides the library's per-icon attribute. */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-green-600);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--color-red-100);
+    background: var(--color-accent-100);
   }
 
   /* The green focus ring would disappear on green surfaces. */
@@ -184,7 +207,7 @@
 
 @utility container-page {
   width: 100%;
-  max-width: 82rem;
+  max-width: 90rem;
   margin-inline: auto;
   padding-inline: 1rem;
   @media (min-width: 40rem) {
@@ -192,6 +215,9 @@
   }
   @media (min-width: 64rem) {
     padding-inline: 2rem;
+  }
+  @media (min-width: 80rem) {
+    padding-inline: 2.5rem;
   }
 }
 

@@ -17,16 +17,12 @@ export function SupplierMonogram({
     .slice(0, 2)
     .map((word) => word.charAt(0).toUpperCase())
     .join("");
-  const tone = inverse
-    ? "bg-white text-green-900"
-    : name.charCodeAt(0) % 2 === 0
-      ? "bg-green-800 text-white"
-      : "bg-red-800 text-white";
+  const tone = inverse ? "bg-white text-green-900" : "bg-green-800 text-white";
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-12 shrink-0 place-items-center rounded-sm text-md font-bold tracking-wide [font-stretch:112%]",
+        "grid size-12 shrink-0 place-items-center rounded-sm text-md font-bold tracking-wide",
         tone,
         className,
       )}

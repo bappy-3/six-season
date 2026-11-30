@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/home/section";
-import { verificationChecks } from "@/components/home/verification-checks";
 import { WhyBangladesh } from "@/components/home/why-bangladesh";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
 import { img } from "@/data/categories";
 import { photoCredits } from "@/data/photo-credits";
+import { verificationItems } from "@/data/verification";
 
 export const metadata: Metadata = {
   title: "About",
@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="container-page grid gap-8 py-8 lg:grid-cols-2 lg:items-center lg:py-12">
           <div>
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-            <h1 className="mt-3 text-3xl font-extrabold sm:text-4xl">From Bangladesh to the world</h1>
+            <h1 className="mt-3 text-3xl font-bold sm:text-4xl">From Bangladesh to the world</h1>
             <p className="mt-4 max-w-xl text-md text-grey-600">
               Made in Six Season is a sourcing and export marketplace concept that connects Bangladeshi manufacturers
               with international buyers. The name refers to Bangladesh&rsquo;s six seasons.
@@ -86,10 +86,9 @@ export default function AboutPage() {
 
       <Section id="checks-title" title="Planned supplier checks" description="Described to show the intended process. None has been carried out for the sample companies." tone="mist">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {verificationChecks.map(({ icon: Icon, title, detail }) => (
-            <li key={title} className="rounded-md border border-grey-200 bg-white p-4">
-              <Icon className="size-6 text-green-700" aria-hidden="true" />
-              <h3 className="mt-3 font-bold tracking-normal [font-stretch:100%]">{title}</h3>
+          {verificationItems.map(({ id, title, detail }) => (
+            <li key={id} className="rounded-md bg-white p-5">
+              <h3 className="font-semibold tracking-normal">{title}</h3>
               <p className="mt-0.5 text-sm text-grey-600">{detail}</p>
             </li>
           ))}

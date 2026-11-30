@@ -98,7 +98,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
               <div className="flex items-start gap-4">
                 <SupplierMonogram name={supplier.name} className="size-16 text-lg sm:size-20 sm:text-2xl" />
                 <div className="min-w-0">
-                  <h1 className="text-2xl font-extrabold sm:text-3xl">{supplier.name}</h1>
+                  <h1 className="text-2xl font-bold sm:text-3xl">{supplier.name}</h1>
                   <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-grey-600">
                     <span>{supplier.type}</span>
                     <span className="flex items-center gap-1">
@@ -132,7 +132,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
         <ul className="container-page scrollbar-none flex gap-1 overflow-x-auto">
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="flex min-h-11 items-center px-3 font-semibold whitespace-nowrap text-grey-700 hover:text-red-700">
+              <a href={`#${s.id}`} className="flex min-h-11 items-center px-3 font-semibold whitespace-nowrap text-grey-700 hover:text-green-700">
                 {s.label}
               </a>
             </li>
@@ -211,7 +211,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
             />
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               <div>
-                <h3 className="font-bold tracking-normal [font-stretch:100%]">Capabilities</h3>
+                <h3 className="font-bold tracking-normal">Capabilities</h3>
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {supplier.capabilities.map((c) => (
                     <li key={c} className="flex items-start gap-2">
@@ -222,7 +222,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold tracking-normal [font-stretch:100%]">Quality steps</h3>
+                <h3 className="font-bold tracking-normal">Quality steps</h3>
                 <ol className="mt-2 flex flex-col gap-2">
                   {supplier.qualityProcess.map((step, i) => (
                     <li key={step} className="flex items-start gap-2.5">
@@ -241,7 +241,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
             <div className="rounded-md border border-grey-200 p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-semibold">Share of output exported (sample figure)</p>
-                <p className="tabular text-xl font-extrabold text-green-800">{supplier.exportShare}%</p>
+                <p className="tabular text-xl font-bold text-green-800">{supplier.exportShare}%</p>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-grey-100" aria-hidden="true">
                 <div className="h-full bg-green-700" style={{ width: `${supplier.exportShare}%` }} />

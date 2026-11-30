@@ -41,12 +41,18 @@ export function SaveButton({
       title={saved ? "Remove from saved products" : "Save product"}
       className={cn(
         variant === "icon"
-          ? "grid size-10 place-items-center rounded-full border border-grey-200 bg-white text-grey-600 transition-colors hover:border-red-700 hover:text-red-700 sm:size-9"
-          : "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-grey-300 bg-white px-4 font-semibold transition-colors hover:border-grey-400 hover:bg-grey-50",
+          ? cn(
+              "grid size-10 place-items-center rounded-full transition-colors sm:size-9",
+              saved ? "bg-accent-500 text-white hover:bg-accent-700" : "bg-white/95 text-grey-700 hover:text-accent-600",
+            )
+          : cn(
+              "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border bg-white px-4 font-semibold transition-colors",
+              saved ? "border-accent-300 text-accent-700 hover:bg-accent-50" : "border-grey-300 hover:border-grey-400 hover:bg-grey-50",
+            ),
         className,
       )}
     >
-      <Heart className={cn("size-4.5", saved && "fill-red-700 text-red-700")} aria-hidden="true" />
+      <Heart className="size-4" aria-hidden="true" />
       {variant === "labelled" ? (saved ? "Saved" : "Save product") : null}
     </button>
   );

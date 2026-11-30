@@ -182,7 +182,7 @@ function RfqForm({
     return (
       <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg border border-grey-200 p-6 outline-none sm:p-8">
         <CircleCheck className="size-12 text-green-700" aria-hidden="true" />
-        <h2 className="mt-3 text-2xl font-extrabold">Request recorded</h2>
+        <h2 className="mt-3 text-2xl font-bold">Request recorded</h2>
         <p className="mt-2 text-grey-700">
           Your reference is <strong className="tabular">{sentId}</strong>. This is a demonstration: no supplier has
           received the request. It is saved in this browser so you can follow it in the buyer center and manage it in the
@@ -226,7 +226,7 @@ function RfqForm({
 
   const aside = (
     <div className="rounded-md border border-grey-200 bg-grey-50 p-4">
-      <h2 className="flex items-center gap-2 font-bold tracking-normal [font-stretch:100%]">
+      <h2 className="flex items-center gap-2 font-bold tracking-normal">
         <Factory className="size-4.5 text-green-700" aria-hidden="true" />
         Matching suppliers
       </h2>
@@ -267,6 +267,7 @@ function RfqForm({
         onBack={() => setStep(step - 1)}
         onNext={next}
         submitLabel="Send request"
+        submitVariant="accent"
         formRef={formRef}
         aside={aside}
         action={

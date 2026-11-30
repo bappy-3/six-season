@@ -102,7 +102,7 @@ Files in `public/images/places` come from Wikimedia Commons. Unlike the catalogu
 
 | File | Original title | Author | Licence |
 | --- | --- | --- | --- |
-| hero-port.webp | [Stacking Intermodal container in Port of Chittagong (11)](https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(11).jpg) | Moheen Reeyad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| hero-dusk.webp | [Chittagong Port](https://commons.wikimedia.org/wiki/File:Chittagong_Port.jpg) | Ashfaque Faruquee | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | dhaka.webp | [Dhaka 14th March (32624769393)](https://commons.wikimedia.org/wiki/File:Dhaka_14th_March_(32624769393).jpg) | ASaber91 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | gazipur.webp | [Working conditions of Garment workers in Bangladesh](https://commons.wikimedia.org/wiki/File:Working_conditions_of_Garment_workers_in_Bangladesh.jpg) | Fahad Faisal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | narayanganj.webp | [Cargo vessels and barges on the Shitalakshya River, Bangladesh 01](https://commons.wikimedia.org/wiki/File:Cargo_vessels_and_barges_on_the_Shitalakshya_River,_Bangladesh_01.jpg) | A S M Jobaer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

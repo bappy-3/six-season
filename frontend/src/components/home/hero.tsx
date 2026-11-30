@@ -16,60 +16,75 @@ const popular = [
 /** Three columns, as in a trade directory: categories, the headline, and a request form. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="border-b border-grey-200 bg-grey-50">
-      <div className="container-page grid gap-4 py-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-3 xl:grid-cols-[15rem_minmax(0,1fr)_18.5rem]">
+    <section aria-labelledby="hero-title" className="bg-grey-50">
+      <div className="container-page grid gap-6 py-4 sm:py-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_20rem]">
         {/* The headline comes first in the document and sits in the middle column on wide screens. */}
         <div
           data-surface="dark"
-          className="flex min-w-0 flex-col overflow-hidden rounded-md bg-green-900 text-white lg:col-start-2 lg:row-start-1"
+          className="@container relative isolate flex min-w-0 flex-col justify-end overflow-hidden rounded-lg bg-green-950 text-white lg:col-start-2 lg:row-start-1 xl:min-h-[36rem]"
         >
-          <div className="relative min-h-44 flex-1 sm:min-h-56">
+          {/* On small screens the photograph sits above the text; on wide screens it fills the panel. */}
+          <div className="absolute inset-x-0 top-0 -z-10 h-72 sm:h-96 lg:h-full">
             <Image
-              src={placeImage("hero-port")}
-              alt="Stacked shipping containers, cranes and a vessel at the Port of Chattogram"
+              src={placeImage("hero-dusk")}
+              alt="Cranes and cargo ships lit at dusk at the Port of Chattogram, with a boatman crossing the river"
               fill
               loading="eager"
               fetchPriority="high"
-              sizes="(min-width: 80rem) 44rem, (min-width: 64rem) 75vw, 100vw"
-              className="object-cover object-[50%_62%]"
+              sizes="(min-width: 90rem) 60rem, (min-width: 64rem) 80vw, 100vw"
+              className="object-cover object-[42%_0%]"
             />
-            <p className="absolute right-0 bottom-0 rounded-tl-sm bg-green-900 px-2.5 pt-1 text-xs text-green-100">
-              Port of Chattogram
-            </p>
+            {/* One shade, rising from the foot of the picture, carries the text. */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-green-950 from-2% via-green-950/55 via-32% to-transparent to-65% lg:from-black/85 lg:from-0% lg:via-black/60 lg:via-42% lg:to-74%"
+            />
           </div>
-          <div className="p-5 sm:p-6">
-            <h1 id="hero-title" className="text-3xl leading-[1.1] font-extrabold [font-stretch:116%] xl:text-[2.5rem]">
+          <div className="px-5 pt-56 pb-5 sm:px-8 sm:pt-72 sm:pb-6 lg:pt-56 xl:px-10">
+            {/* Sized from the panel's own width, so it holds two lines on desktop. */}
+            <h1
+              id="hero-title"
+              className="text-[clamp(2.125rem,6.1cqw,3.125rem)] leading-[1.1] font-bold tracking-[-0.03em]"
+            >
               Discover Quality Products from Bangladesh.
             </h1>
-            <p className="mt-3 max-w-xl text-md text-green-100">
+            <p className="mt-4 max-w-[35rem] text-md leading-relaxed text-white/90">
               Source directly from Bangladeshi manufacturers and suppliers. Explore products, connect with businesses,
               and build global trade opportunities.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <ButtonLink href="/products" size="lg" variant="inverse" className="max-sm:w-full">
+            <div className="mt-7 flex flex-wrap gap-3">
+              <ButtonLink href="/products" size="lg" variant="inverse" className="px-7 max-sm:w-full">
                 Browse products
               </ButtonLink>
               <ButtonLink
                 href="/suppliers"
                 size="lg"
                 variant="ghost"
-                className="border-white/50 text-white hover:bg-white/10 hover:text-white max-sm:w-full"
+                className="border-white/40 px-7 text-white hover:border-white hover:bg-white/10 hover:text-white max-sm:w-full"
               >
                 Find suppliers
               </ButtonLink>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-x-4 border-t border-white/15 pt-3 text-sm">
-              <h2 className="font-semibold tracking-normal text-green-200 [font-stretch:100%]">Popular searches</h2>
-              <ul className="flex flex-wrap gap-x-4">
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <h2 className="font-sans font-medium tracking-normal text-white/75">Popular searches</h2>
+              <ul className="flex flex-wrap gap-1.5">
                 {popular.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="block py-1 underline decoration-white/35 underline-offset-4 hover:decoration-white">
+                    <Link
+                      href={item.href}
+                      className="flex min-h-8 items-center rounded-sm bg-white/10 px-3 transition-colors hover:bg-white hover:text-green-950"
+                    >
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
+            {/* The caption closes the panel, as it would under a magazine photograph. */}
+            {/* The rule above the caption opens with a short stroke of flag red. */}
+            <p className="relative mt-4 border-t border-white/15 pt-3 text-xs text-white/75 before:absolute before:-top-0.5 before:left-0 before:h-0.75 before:w-14 before:bg-accent-500">
+              Port of Chattogram. Photograph by Ashfaque Faruquee.
+            </p>
           </div>
         </div>
 

@@ -126,7 +126,7 @@ export function AdminRfqs() {
               </div>
             ))}
           </dl>
-          <h3 className="mt-4 font-bold tracking-normal [font-stretch:100%]">Quotes ({rfq.quotes.length})</h3>
+          <h3 className="mt-4 font-bold tracking-normal">Quotes ({rfq.quotes.length})</h3>
           {rfq.quotes.length ? (
             <ul className="mt-1">
               {rfq.quotes.map((q) => (
@@ -141,7 +141,7 @@ export function AdminRfqs() {
           ) : (
             <p className="mt-1 text-grey-500">No quotes yet.</p>
           )}
-          <h3 className="mt-4 font-bold tracking-normal [font-stretch:100%]">Matching suppliers</h3>
+          <h3 className="mt-4 font-bold tracking-normal">Matching suppliers</h3>
           <ul className="mt-1">
             {suppliers
               .filter((s) => s.status !== "suspended" && s.categories.includes(rfq.category))

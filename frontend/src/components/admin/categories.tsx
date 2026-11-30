@@ -96,7 +96,7 @@ function CategoryCard({
                       toast({ title: "Product group removed", description: sub, tone: "info" });
                     }}
                     aria-label={`Remove ${sub}`}
-                    className="grid size-9 place-items-center rounded-sm text-grey-500 hover:bg-red-50 hover:text-red-700"
+                    className="grid size-9 place-items-center rounded-sm text-grey-500 hover:bg-danger-50 hover:text-danger-700"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -125,7 +125,7 @@ function CategoryCard({
           </Button>
         </div>
         {error ? (
-          <p id={`${inputId}-error`} className="mt-1 text-sm font-medium text-red-700">
+          <p id={`${inputId}-error`} className="mt-1 text-sm font-medium text-danger-700">
             {error}
           </p>
         ) : null}

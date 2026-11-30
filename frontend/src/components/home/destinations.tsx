@@ -26,7 +26,7 @@ function BangladeshMap({ active }: { active: SupplierLocation | null }) {
       aria-label="Map of Bangladesh marking the six supplier districts and the seaports at Chattogram and Mongla"
       className="mx-auto h-auto w-full max-w-sm"
     >
-      <path d={outline} className="fill-green-100 stroke-green-700" strokeWidth="1.25" strokeLinejoin="round" />
+      <path d={outline} className="fill-grey-100 stroke-grey-400" strokeWidth="1.25" strokeLinejoin="round" />
       <PortMark {...points.Mongla} />
       <PortMark {...chattogramPort} />
       <text
@@ -43,14 +43,14 @@ function BangladeshMap({ active }: { active: SupplierLocation | null }) {
         const on = active === name;
         return (
           <g key={name}>
-            {on ? <circle cx={pin.x} cy={pin.y} r="15" className="fill-red-700/20" /> : null}
-            <circle cx={pin.x} cy={pin.y} r={on ? 8 : 6} className="fill-red-700 stroke-white" strokeWidth="2" />
+            {on ? <circle cx={pin.x} cy={pin.y} r="15" className="fill-accent-500/25" /> : null}
+            <circle cx={pin.x} cy={pin.y} r={on ? 8 : 6} className="fill-accent-500 stroke-white" strokeWidth="2" />
             <text
               x={pin.x + label.dx}
               y={pin.y + label.dy}
               textAnchor={label.anchor}
               // The white halo keeps names readable where they cross the border.
-              className={cn("stroke-white [paint-order:stroke]", on ? "fill-red-800 text-[17px] font-extrabold" : "fill-ink text-[15px] font-semibold")}
+              className={cn("stroke-white [paint-order:stroke]", on ? "fill-accent-700 text-[17px] font-semibold" : "fill-ink text-[15px] font-semibold")}
               strokeWidth="3.5"
               strokeLinejoin="round"
             >
@@ -74,12 +74,12 @@ export function Destinations() {
       description="Where the sample suppliers are based. Sea freight leaves through Chattogram or Mongla; urgent cargo flies from Dhaka."
       tone="mist"
     >
-      <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
-        <figure className="flex flex-col justify-center rounded-md border border-grey-200 bg-white p-4">
+      <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
+        <figure className="flex flex-col justify-center rounded-lg bg-white p-5">
           <BangladeshMap active={active} />
           <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 border-t border-grey-100 pt-3 text-xs text-grey-600">
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-red-700" aria-hidden="true" />
+              <span className="size-2.5 rounded-full bg-accent-500" aria-hidden="true" />
               Supplier district
             </span>
             <span className="flex items-center gap-1.5">
@@ -88,7 +88,7 @@ export function Destinations() {
             </span>
           </figcaption>
         </figure>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:gap-x-6">
           {places.map((place) => {
             const count = suppliers.filter((s) => s.location === place.name).length;
             return (
@@ -99,20 +99,20 @@ export function Destinations() {
                   onPointerLeave={() => setActive(null)}
                   onFocus={() => setActive(place.name)}
                   onBlur={() => setActive(null)}
-                  className="group flex h-full flex-col overflow-hidden rounded-md border border-grey-200 bg-white transition-[border-color,box-shadow] hover:border-red-700 hover:shadow-lift"
+                  className="group flex h-full flex-col rounded-md"
                 >
-                  <span className="relative block aspect-3/2 min-h-0 w-full flex-1 bg-grey-100">
+                  <span className="relative block aspect-3/2 min-h-0 w-full flex-1 overflow-hidden rounded-md bg-grey-100">
                     <Image
                       src={place.image}
                       alt=""
                       fill
                       sizes="(min-width: 64rem) 16rem, (min-width: 48rem) 33vw, 50vw"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </span>
-                  <span className="block p-3">
-                    <span className="block text-md font-bold group-hover:text-red-700">{place.name}</span>
-                    <span className="block text-sm leading-snug text-grey-600">{place.knownFor}</span>
+                  <span className="block pt-3">
+                    <span className="block font-display text-lg font-semibold transition-colors group-hover:text-accent-700">{place.name}</span>
+                    <span className="block text-sm leading-snug text-grey-500">{place.knownFor}</span>
                     <span className="tabular mt-1 block text-sm font-semibold text-green-700">
                       {count} {count === 1 ? "supplier" : "suppliers"}
                     </span>
@@ -123,7 +123,7 @@ export function Destinations() {
           })}
         </ul>
       </div>
-      <p className="mt-3 text-xs text-grey-500">
+      <p className="mt-6 text-xs text-grey-500">
         Photographs are illustrative.{" "}
         <Link href="/about#photo-credits" className="py-1 font-semibold underline underline-offset-2 hover:text-ink">
           Photo credits
