@@ -97,7 +97,7 @@ export function ColumnChart({ data, unit, title }: { data: ColumnDatum[]; unit: 
                     {i === shownIndex ? (
                       <span
                         aria-hidden="true"
-                        className="tabular absolute text-xs font-bold"
+                        className="tabular absolute text-xs font-semibold"
                         style={{ bottom: `calc(${(d.value / max) * 100}% + 2px)` }}
                       >
                         {d.value}

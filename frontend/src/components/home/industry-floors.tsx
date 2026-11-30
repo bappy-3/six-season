@@ -30,7 +30,7 @@ export function IndustryFloors() {
           return (
             <li key={category.slug} className="flex min-w-0 flex-col">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="text-xl font-semibold">
+                <h3 className="type-heading">
                   <Link href={`/products?category=${category.slug}`} className="transition-colors hover:text-green-700">
                     {category.name}
                   </Link>

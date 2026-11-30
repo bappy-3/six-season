@@ -22,7 +22,7 @@ export function SupplierPanel({ supplier, className }: { supplier: Supplier; cla
       <div className="flex items-start gap-3">
         <SupplierMonogram name={supplier.name} />
         <div className="min-w-0">
-          <h2 className="text-md leading-snug font-bold">
+          <h2 className="type-title">
             <Link href={href} className="hover:text-green-700">
               {supplier.name}
             </Link>

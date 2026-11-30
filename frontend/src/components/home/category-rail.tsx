@@ -54,7 +54,7 @@ export function CategoryRail({ className }: { className?: string }) {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenSlug(null);
       }}
     >
-      <h2 className="mt-2 mb-3 text-lg font-semibold lg:mt-0 lg:mb-1 lg:flex lg:h-10 lg:items-center lg:px-4 lg:text-base">
+      <h2 className="mt-2 mb-3 type-subheading lg:mt-0 lg:mb-1 lg:flex lg:h-10 lg:items-center lg:px-4 lg:text-base">
         Categories
       </h2>
       <ul aria-label="Browse export categories" className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 lg:flex lg:flex-col lg:gap-1">

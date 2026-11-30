@@ -23,7 +23,7 @@ export function ResponseList({ responses }: { responses: SupplierResponse[] }) {
               <Icon className="mt-0.5 size-5 shrink-0 text-green-700" aria-hidden="true" />
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center justify-between gap-x-3">
-                  <span className="font-bold">{r.supplierName}</span>
+                  <span className="font-semibold">{r.supplierName}</span>
                   <span className="tabular text-xs text-grey-500">{formatDate(r.receivedAt)}</span>
                 </span>
                 <span className="mt-0.5 flex min-w-0 items-center gap-2">

@@ -74,7 +74,7 @@ export function CategoryMenu() {
                 <Link
                   href={`/products?category=${category.slug}`}
                   onClick={() => setOpen(false)}
-                  className="font-display text-md font-bold transition-colors hover:text-green-700"
+                  className="font-display text-md font-semibold transition-colors hover:text-green-700"
                 >
                   {category.name}
                 </Link>

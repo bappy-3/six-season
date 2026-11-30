@@ -43,7 +43,7 @@ export default function AboutPage() {
         <div className="container-page grid gap-8 py-8 lg:grid-cols-2 lg:items-center lg:py-12">
           <div>
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-            <h1 className="mt-3 text-3xl font-bold sm:text-4xl">From Bangladesh to the world</h1>
+            <h1 className="mt-3 type-display">From Bangladesh to the world</h1>
             <p className="mt-4 max-w-xl text-md text-grey-600">
               Made in Six Season is a sourcing and export marketplace concept that connects Bangladeshi manufacturers
               with international buyers. The name refers to Bangladesh&rsquo;s six seasons.
@@ -75,7 +75,7 @@ export default function AboutPage() {
         <ul className="grid gap-6 md:grid-cols-3">
           {audiences.map((a) => (
             <li key={a.title} className="border-t-2 border-green-700 pt-4">
-              <h3 className="text-lg font-bold">{a.title}</h3>
+              <h3 className="type-subheading">{a.title}</h3>
               <p className="mt-1.5 text-grey-600">{a.text}</p>
             </li>
           ))}
@@ -88,7 +88,7 @@ export default function AboutPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {verificationItems.map(({ id, title, detail }) => (
             <li key={id} className="rounded-md bg-white p-5">
-              <h3 className="font-semibold tracking-normal">{title}</h3>
+              <h3 className="font-semibold">{title}</h3>
               <p className="mt-0.5 text-sm text-grey-600">{detail}</p>
             </li>
           ))}

@@ -121,7 +121,7 @@ function RfqRow({
 
   return (
     <article aria-label={rfq.productName} className="rounded-md border border-grey-200 bg-white">
-      <h2 className="tracking-normal">
+      <h2>
         <button
           type="button"
           onClick={onToggle}
@@ -130,7 +130,7 @@ function RfqRow({
           className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 p-4 text-left hover:bg-grey-25"
         >
           <span className="min-w-0 flex-1 basis-60">
-            <span className="block text-md font-bold">{rfq.productName}</span>
+            <span className="block text-md font-semibold">{rfq.productName}</span>
             <span className="tabular block text-sm font-normal text-grey-500">
               {rfq.id}, posted {formatDate(rfq.createdAt)}
             </span>
@@ -155,7 +155,7 @@ function RfqRow({
           </dl>
         </div>
         <div className="border-t border-grey-200">
-          <h3 className="px-4 pt-3 pb-1 font-bold tracking-normal">Quotes</h3>
+          <h3 className="px-4 pt-3 pb-1 font-semibold">Quotes</h3>
           <DataTable
             caption={`Quotes for ${rfq.productName}`}
             rows={rfq.quotes}

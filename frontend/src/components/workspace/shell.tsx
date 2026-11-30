@@ -30,7 +30,7 @@ function DrawerAccount({ workspace }: { workspace: WorkspaceId }) {
     <div className="flex items-center gap-3 rounded-md bg-white/10 p-3">
       <SupplierMonogram name={identity.name} inverse className="size-10" />
       <div className="min-w-0">
-        <p className="truncate font-bold text-white">{identity.name}</p>
+        <p className="truncate font-semibold text-white">{identity.name}</p>
         <p className="truncate text-xs text-green-100">{identity.detail}</p>
       </div>
     </div>
@@ -53,7 +53,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
     >
       <Logo inverse />
       <div>
-        <p className={cn("text-md font-bold text-white", onNavigate && "mb-2")}>{title}</p>
+        <p className={cn("text-md font-semibold text-white", onNavigate && "mb-2")}>{title}</p>
         {onNavigate ? <DrawerAccount workspace={workspace} /> : null}
       </div>
       <nav aria-label={title}>
@@ -78,7 +78,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
                   {value > 0 ? (
                     <span
                       className={cn(
-                        "tabular grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs font-bold",
+                        "tabular grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs font-semibold",
                         active ? "bg-accent-500 text-white" : "bg-white/15 text-white",
                       )}
                     >

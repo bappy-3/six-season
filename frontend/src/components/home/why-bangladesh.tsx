@@ -47,7 +47,7 @@ export function WhyBangladesh() {
             <div className="relative aspect-3/2 overflow-hidden rounded-md bg-grey-100">
               <Image src={img(s.image)} alt="" fill sizes="(min-width: 48rem) 33vw, 100vw" className="object-cover" />
             </div>
-            <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+            <h3 className="mt-3 type-subheading">{s.title}</h3>
             <p className="mt-1 text-grey-600">{s.text}</p>
             <Link href={s.href} className="mt-auto self-start pt-2 pb-1 font-semibold text-green-700 hover:text-green-900 hover:underline">
               {s.link}
@@ -69,7 +69,7 @@ export function WhyBangladesh() {
             />
             <Icon className="mt-0.5 size-6 shrink-0 text-accent-600" aria-hidden="true" />
             <div>
-              <h3 className="font-semibold tracking-normal">{title}</h3>
+              <h3 className="font-semibold">{title}</h3>
               <p className="text-sm text-grey-600">{text}</p>
             </div>
           </li>

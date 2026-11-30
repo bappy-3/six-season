@@ -35,7 +35,7 @@ export function DhakaClock() {
     <p className="flex shrink-0 items-center gap-2">
       <Clock className="size-4.5 text-grey-400" aria-hidden="true" />
       <span className="leading-tight">
-        <span className="tabular block text-sm font-bold whitespace-nowrap">
+        <span className="tabular block text-sm font-semibold whitespace-nowrap">
           Dhaka {day.format(now)} {time.format(now)}
         </span>
         <span className="block text-xs whitespace-nowrap text-grey-500">{difference(now)}</span>

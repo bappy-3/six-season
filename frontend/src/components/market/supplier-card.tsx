@@ -38,7 +38,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
         <header className="flex items-start gap-3">
           <SupplierMonogram name={supplier.name} />
           <div className="min-w-0 flex-1">
-            <h3 className="text-md leading-snug font-bold">
+            <h3 className="type-title">
               <Link href={href} className="hover:text-green-700">
                 {supplier.name}
               </Link>

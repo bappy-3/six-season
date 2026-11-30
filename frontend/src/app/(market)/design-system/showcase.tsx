@@ -25,11 +25,15 @@ const swatches = [
 ];
 
 const typeScale = [
-  { token: "4xl / 46", className: "text-4xl font-bold", sample: "Source from Bangladesh" },
-  { token: "2xl / 28", className: "text-2xl font-bold", sample: "Featured products" },
-  { token: "lg / 18", className: "text-lg font-bold", sample: "Jute Shopping Bags" },
-  { token: "base / 14", className: "text-base", sample: "Laminated natural jute totes with cotton-wrapped handles." },
-  { token: "xs / 12", className: "text-xs text-grey-500", sample: "Indicative price, FOB Chattogram" },
+  { token: "type-display", className: "type-display", sample: "From Bangladesh to the world" },
+  { token: "type-section", className: "type-section", sample: "Featured products" },
+  { token: "type-page", className: "type-page", sample: "Requests for quotation" },
+  { token: "type-heading", className: "type-heading", sample: "Company overview" },
+  { token: "type-subheading", className: "type-subheading", sample: "Materials and customisation" },
+  { token: "type-title", className: "type-title", sample: "Jute Shopping Bags" },
+  { token: "type-lead", className: "type-lead", sample: "Compare terms and ask suppliers to quote." },
+  { token: "body / 14", className: "text-base", sample: "Natural jute totes with cotton-wrapped handles." },
+  { token: "meta / 12", className: "text-xs text-grey-500", sample: "Posted 27 Nov 2026" },
 ];
 
 const buttonVariants: ButtonVariant[] = ["primary", "accent", "secondary", "outline", "ghost", "danger"];
@@ -38,7 +42,7 @@ const spacing = [1, 2, 3, 4, 6, 8, 12, 16];
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-grey-200 py-8">
-      <h2 className="text-xl font-bold">{title}</h2>
+      <h2 className="type-heading">{title}</h2>
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -55,7 +59,7 @@ export function Showcase() {
   return (
     <div className="container-page py-8">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Design system" }]} />
-      <h1 className="mt-3 text-3xl font-bold">Design system</h1>
+      <h1 className="mt-3 type-page">Design system</h1>
       <p className="mt-2 max-w-2xl text-grey-600">
         The shared tokens and components used across the marketplace and the buyer, supplier and admin workspaces.
       </p>

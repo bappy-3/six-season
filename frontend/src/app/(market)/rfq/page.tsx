@@ -13,7 +13,7 @@ export default function RfqPage() {
   return (
     <div className="container-page py-5 lg:py-6">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Request for quotation" }]} />
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Request for quotation</h1>
+      <h1 className="mt-2 type-page">Request for quotation</h1>
       <p className="mt-1 mb-6 max-w-2xl text-grey-600">
         Tell suppliers what you need once, then compare their price, lead time and terms.
       </p>

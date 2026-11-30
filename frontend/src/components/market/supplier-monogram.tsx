@@ -22,7 +22,7 @@ export function SupplierMonogram({
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-12 shrink-0 place-items-center rounded-sm text-md font-bold tracking-wide",
+        "grid size-12 shrink-0 place-items-center rounded-sm text-md font-semibold tracking-wide",
         tone,
         className,
       )}

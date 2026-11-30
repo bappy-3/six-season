@@ -57,7 +57,7 @@ function HeaderAction({
       <Icon className="size-5" aria-hidden="true" />
       {label}
       {count > 0 ? (
-        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-500 px-1 text-[0.6875rem] font-bold text-white">
+        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-500 px-1 text-[0.6875rem] font-semibold text-white">
           {count}
           <span className="sr-only"> items</span>
         </span>

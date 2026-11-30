@@ -98,7 +98,7 @@ export function AdminOverview() {
                 <li key={item.key} className="flex flex-wrap items-center gap-3 border-b border-grey-100 px-4 py-3 last:border-0">
                   <div className="min-w-0 flex-1 basis-56">
                     <p className="text-xs font-semibold text-grey-500">{item.kind}</p>
-                    <Link href={item.href} className="font-bold hover:text-green-700 hover:underline">
+                    <Link href={item.href} className="font-semibold hover:text-green-700 hover:underline">
                       {item.title}
                     </Link>
                     <p className="text-sm text-grey-500">{item.detail}</p>
