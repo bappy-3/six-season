@@ -138,19 +138,19 @@ export function Wizard({
           event.preventDefault();
           onNext();
         }}
-        className="min-w-0 rounded-lg border border-grey-200 bg-white"
+        className="min-w-0 overflow-hidden rounded-lg bg-canvas"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-grey-200 px-4 py-4 sm:px-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 px-4 pt-5 sm:px-8 sm:pt-7">
           <div>
             <h2 ref={heading} tabIndex={-1} className="scroll-mt-4 type-heading outline-none">
               {step.title}
             </h2>
-            <p className="mt-0.5 text-grey-600">{step.description}</p>
+            <p className="mt-1 text-grey-500">{step.description}</p>
           </div>
           {action}
         </div>
-        <div className="px-4 py-5 sm:px-6">{children}</div>
-        <div className="flex items-center justify-between gap-3 border-t border-grey-200 bg-grey-25 px-4 py-3 sm:px-6">
+        <div className="px-4 py-6 sm:px-8">{children}</div>
+        <div className="flex items-center justify-between gap-3 border-t border-line px-4 py-4 sm:px-8">
           <Button variant="outline" size="lg" onClick={onBack} disabled={current === 0}>
             Back
           </Button>
@@ -174,8 +174,8 @@ export function ReviewGroup({
   rows: [string, string][];
 }) {
   return (
-    <section aria-label={title} className="rounded-md border border-grey-200">
-      <div className="flex items-center justify-between gap-3 border-b border-grey-200 bg-grey-50 px-3 py-1.5">
+    <section aria-label={title} className="overflow-hidden rounded-md bg-white">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
         <h3 className="font-semibold">{title}</h3>
         <Button variant="ghost" size="sm" onClick={onEdit}>
           Edit<span className="sr-only"> {title.toLowerCase()}</span>
@@ -183,7 +183,7 @@ export function ReviewGroup({
       </div>
       <dl className="divide-y divide-grey-100">
         {rows.map(([label, value]) => (
-          <div key={label} className="grid gap-x-4 px-3 py-2 sm:grid-cols-[12rem_1fr]">
+          <div key={label} className="grid gap-x-4 px-4 py-2.5 sm:grid-cols-[12rem_1fr]">
             <dt className="text-grey-500">{label}</dt>
             <dd className="min-w-0 break-words whitespace-pre-line">{value || "Not provided"}</dd>
           </div>

@@ -4,12 +4,12 @@ import { LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/market/product-card";
 import { verificationLabels } from "@/components/market/status-badge";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FilterChip } from "@/components/ui/filter-chip";
 import { Input, Select } from "@/components/ui/form";
+import { PageHeader } from "@/components/ui/page-header";
 import { Pagination } from "@/components/ui/pagination";
 import { getCategory } from "@/data/categories";
 import { cn } from "@/lib/cn";
@@ -78,35 +78,30 @@ export function ProductListing() {
   }
 
   return (
-    <div className="container-page py-5 lg:py-6">
-      <Breadcrumbs
-        items={[
-          { label: "Home", href: "/" },
-          ...(category ? [{ label: "Products", href: "/products" }] : []),
-          ...(category && filters.sub
-            ? [{ label: category.name, href: `/products?category=${category.slug}` }]
-            : []),
-          { label: title },
-        ]}
-      />
-      <div ref={top} className="mt-2 flex scroll-mt-4 flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="type-page">{title}</h1>
-          <p className="mt-1 max-w-2xl text-grey-600">
-            {category?.summary ?? "Sample listings from Bangladeshi suppliers. Prices are indicative FOB figures."}
-          </p>
-        </div>
-        <ButtonLink href="/rfq" variant="outline">
-          Can’t find it? Post an RFQ
-        </ButtonLink>
+    <div className="container-page py-6 pb-16 lg:py-8 lg:pb-20">
+      <div ref={top} className="scroll-mt-4">
+        <PageHeader
+          crumbs={[
+            { label: "Home", href: "/" },
+            ...(category ? [{ label: "Products", href: "/products" }] : []),
+            ...(category && filters.sub ? [{ label: category.name, href: `/products?category=${category.slug}` }] : []),
+            { label: title },
+          ]}
+          title={title}
+          description={category?.summary ?? "Sample listings from Bangladeshi suppliers. Prices are indicative FOB figures."}
+        >
+          <ButtonLink href="/rfq" variant="outline">
+            Can’t find it? Post an RFQ
+          </ButtonLink>
+        </PageHeader>
       </div>
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="max-lg:hidden">
-          <div className="mb-3 flex items-center justify-between border-b-2 border-ink pb-2">
-            <h2 className="type-title">Filters</h2>
+          <div className="mb-3 flex h-control-md items-center justify-between">
+            <h2 className="type-subheading">Filters</h2>
             {chips.length ? (
-              <button type="button" onClick={() => update(cleared)} className="text-sm font-semibold text-green-700 hover:underline">
+              <button type="button" onClick={() => update(cleared)} className="py-1 text-sm font-semibold text-green-800 underline decoration-green-200 decoration-2 underline-offset-6 transition-colors hover:decoration-accent-500">
                 Clear all
               </button>
             ) : null}
@@ -116,7 +111,7 @@ export function ProductListing() {
 
         <div className="min-w-0">
           <h2 className="sr-only">Results</h2>
-          <div className="flex flex-wrap items-center gap-2 rounded-md border border-grey-200 bg-grey-50 p-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-grey-500" aria-hidden="true" />
               <Input
@@ -128,7 +123,7 @@ export function ProductListing() {
                 className="pl-9"
               />
             </div>
-            <Button variant="outline" onClick={() => setDrawerOpen(true)} className="h-11 max-sm:flex-1 sm:h-10 lg:hidden" aria-haspopup="dialog">
+            <Button variant="outline" onClick={() => setDrawerOpen(true)} className="max-sm:flex-1 lg:hidden" aria-haspopup="dialog">
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               Filters
               {filterCount > 0 ? (
@@ -149,7 +144,7 @@ export function ProductListing() {
                 </option>
               ))}
             </Select>
-            <div role="group" aria-label="Layout" className="flex rounded-sm border border-grey-300 bg-white p-0.5">
+            <div role="group" aria-label="Layout" className="flex h-control-md items-center rounded-sm border border-line-strong p-1">
               {(
                 [
                   ["grid", LayoutGrid, "Grid view"],
@@ -164,8 +159,8 @@ export function ProductListing() {
                   title={label}
                   onClick={() => update({ view, page })}
                   className={cn(
-                    "grid size-9.5 place-items-center rounded-xs sm:size-8.5",
-                    filters.view === view ? "bg-ink text-white" : "text-grey-600 hover:bg-grey-100",
+                    "grid size-8.5 place-items-center rounded-xs transition-colors",
+                    filters.view === view ? "bg-green-50 text-green-800" : "text-grey-500 hover:bg-grey-100 hover:text-ink",
                   )}
                 >
                   <Icon className="size-4" aria-hidden="true" />
@@ -174,8 +169,8 @@ export function ProductListing() {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <p role="status" className="tabular mr-1 text-grey-600">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <p role="status" className="tabular mr-1 text-grey-500">
               {results.length === 0
                 ? "No products found"
                 : `Showing ${start + 1}–${start + visible.length} of ${results.length} ${results.length === 1 ? "product" : "products"}`}
@@ -203,8 +198,8 @@ export function ProductListing() {
               className={cn(
                 "mt-4",
                 filters.view === "grid"
-                  ? "grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4"
-                  : "flex flex-col gap-3",
+                  ? "grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4"
+                  : "flex flex-col divide-y divide-line",
               )}
             >
               {visible.map((product, i) => (

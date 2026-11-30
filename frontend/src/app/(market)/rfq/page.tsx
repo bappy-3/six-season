@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RfqFlow } from "@/components/forms/rfq-flow";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHeader } from "@/components/ui/page-header";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
 
 export const metadata: Metadata = {
@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 
 export default function RfqPage() {
   return (
-    <div className="container-page py-5 lg:py-6">
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Request for quotation" }]} />
-      <h1 className="mt-2 type-page">Request for quotation</h1>
-      <p className="mt-1 mb-6 max-w-2xl text-grey-600">
-        Tell suppliers what you need once, then compare their price, lead time and terms.
-      </p>
+    <div className="container-page py-6 pb-16 lg:py-8 lg:pb-20">
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Request for quotation" }]}
+        title="Request for quotation"
+        description="Tell suppliers what you need once, then compare their price, lead time and terms."
+      />
       <Suspense fallback={<PageSkeleton label="Loading request form" />}>
         <RfqFlow />
       </Suspense>

@@ -12,12 +12,12 @@ const icons: Record<CheckState, { icon: typeof Clock; className: string }> = {
 export function VerificationChecklist({ status }: { status: VerificationStatus }) {
   const states = checkStates(status);
   return (
-    <ul className="divide-y divide-grey-200 rounded-md border border-grey-200">
+    <ul className="divide-y divide-line border-y border-line">
       {verificationItems.map((item, i) => {
         const state = states[i] ?? "not-submitted";
         const { icon: Icon, className } = icons[state];
         return (
-          <li key={item.id} className="flex flex-wrap items-start gap-3 p-3 sm:flex-nowrap sm:p-4">
+          <li key={item.id} className="flex flex-wrap items-start gap-3 py-4 sm:flex-nowrap">
             <Icon className={cn("mt-0.5 size-5 shrink-0", className)} aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{item.title}</p>

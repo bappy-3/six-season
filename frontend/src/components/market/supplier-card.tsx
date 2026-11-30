@@ -29,12 +29,12 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
   return (
     <article
       className={cn(
-        "flex h-full min-w-0 flex-col rounded-md border border-grey-200 bg-white transition-[border-color,box-shadow] hover:border-grey-400 hover:shadow-lift",
+        "flex h-full min-w-0 flex-col rounded-lg bg-canvas",
         row && "xl:grid xl:grid-cols-[1fr_22rem]",
         className,
       )}
     >
-      <div className="flex flex-col p-4">
+      <div className="flex flex-col p-5">
         <header className="flex items-start gap-3">
           <SupplierMonogram name={supplier.name} />
           <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
         </p>
         <dl
           className={cn(
-            "mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-grey-100 pt-3 text-sm",
+            "mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm",
             row && "sm:grid-cols-4",
           )}
         >
@@ -71,8 +71,8 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
       </div>
       <div
         className={cn(
-          "mt-auto flex flex-col gap-3 p-4 pt-0",
-          row && "xl:mt-0 xl:justify-between xl:border-l xl:border-grey-100 xl:pt-4",
+          "mt-auto flex flex-col gap-3 p-5 pt-0",
+          row && "xl:mt-0 xl:justify-between xl:pt-5",
         )}
       >
         {products.length > 0 ? (
@@ -81,7 +81,7 @@ export function SupplierCard({ supplier, products = [], layout = "card", eager, 
               <li key={product.id}>
                 <Link
                   href={`/products/${product.slug}`}
-                  className="relative block aspect-square overflow-hidden rounded-sm bg-grey-100"
+                  className="relative block aspect-square overflow-hidden rounded-md bg-grey-100"
                   title={product.name}
                 >
                   <Image
