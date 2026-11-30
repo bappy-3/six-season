@@ -1,11 +1,9 @@
-"use client";
-
-import { FileText, Factory } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
-import { categories } from "@/data/categories";
-import { usePublicProducts, usePublicSuppliers } from "@/lib/demo-store";
+import { placeImage } from "@/data/places";
+import { CategoryRail } from "./category-rail";
+import { SourcingDesk } from "./sourcing-desk";
 
 const popular = [
   { label: "Jute bags", href: "/products?q=jute%20bags" },
@@ -15,95 +13,68 @@ const popular = [
   { label: "Spices", href: "/products?q=spices" },
 ];
 
+/** Three columns, as in a trade directory: categories, the headline, and a request form. */
 export function Hero() {
-  const products = usePublicProducts();
-  const suppliers = usePublicSuppliers();
-  const facts = [
-    { value: String(categories.length), label: "export categories" },
-    { value: String(products.length), label: "sample listings" },
-    { value: String(suppliers.length), label: "sample suppliers" },
-    { value: "2", label: "seaports: Chattogram and Mongla" },
-  ];
-
   return (
     <section aria-labelledby="hero-title" className="border-b border-grey-200 bg-grey-50">
-      <div className="container-page grid gap-8 py-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:gap-10 lg:py-10">
-        <div className="flex flex-col justify-center">
-          <h1 id="hero-title" className="text-3xl leading-[1.08] font-extrabold sm:text-4xl">
-            Source from Bangladesh&rsquo;s manufacturers
-          </h1>
-          <p className="mt-4 max-w-md text-md text-grey-600">
-            Connecting Bangladeshi manufacturers to global markets. Compare minimum order quantities, indicative FOB
-            prices and lead times, then ask suppliers to quote.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/rfq" size="lg" className="max-sm:w-full">
-              <FileText className="size-4.5" aria-hidden="true" />
-              Post a request for quotation
-            </ButtonLink>
-            <ButtonLink href="/suppliers" variant="outline" size="lg" className="max-sm:w-full">
-              <Factory className="size-4.5" aria-hidden="true" />
-              Find suppliers
-            </ButtonLink>
+      <div className="container-page grid gap-4 py-4 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-3 xl:grid-cols-[15rem_minmax(0,1fr)_18.5rem]">
+        {/* The headline comes first in the document and sits in the middle column on wide screens. */}
+        <div
+          data-surface="dark"
+          className="flex min-w-0 flex-col overflow-hidden rounded-md bg-green-900 text-white lg:col-start-2 lg:row-start-1"
+        >
+          <div className="relative min-h-44 flex-1 sm:min-h-56">
+            <Image
+              src={placeImage("hero-port")}
+              alt="Stacked shipping containers, cranes and a vessel at the Port of Chattogram"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 80rem) 44rem, (min-width: 64rem) 75vw, 100vw"
+              className="object-cover object-[50%_62%]"
+            />
+            <p className="absolute right-0 bottom-0 rounded-tl-sm bg-green-900 px-2.5 pt-1 text-xs text-green-100">
+              Port of Chattogram
+            </p>
           </div>
-          <div className="mt-6">
-            <h2 className="text-sm font-semibold tracking-normal text-grey-700 [font-stretch:100%]">Popular searches</h2>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {popular.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="flex min-h-10 items-center rounded-sm border border-grey-200 bg-white px-3 text-sm font-medium text-grey-700 transition-colors hover:border-green-700 hover:text-green-800 sm:min-h-8"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <div className="p-5 sm:p-6">
+            <h1 id="hero-title" className="text-3xl leading-[1.1] font-extrabold [font-stretch:116%] xl:text-[2.5rem]">
+              Discover Quality Products from Bangladesh.
+            </h1>
+            <p className="mt-3 max-w-xl text-md text-green-100">
+              Source directly from Bangladeshi manufacturers and suppliers. Explore products, connect with businesses,
+              and build global trade opportunities.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <ButtonLink href="/products" size="lg" variant="inverse" className="max-sm:w-full">
+                Browse products
+              </ButtonLink>
+              <ButtonLink
+                href="/suppliers"
+                size="lg"
+                variant="ghost"
+                className="border-white/50 text-white hover:bg-white/10 hover:text-white max-sm:w-full"
+              >
+                Find suppliers
+              </ButtonLink>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 border-t border-white/15 pt-3 text-sm">
+              <h2 className="font-semibold tracking-normal text-green-200 [font-stretch:100%]">Popular searches</h2>
+              <ul className="flex flex-wrap gap-x-4">
+                {popular.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="block py-1 underline decoration-white/35 underline-offset-4 hover:decoration-white">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3" aria-label="Browse export categories">
-          {categories.map((category, index) => {
-            const count = products.filter((p) => p.category === category.slug).length;
-            return (
-              <li key={category.slug}>
-                <Link
-                  href={`/products?category=${category.slug}`}
-                  className="group relative flex aspect-square h-full w-full flex-col justify-end overflow-hidden rounded-md bg-green-950 xs:aspect-5/4 sm:aspect-4/5 lg:aspect-auto lg:min-h-48"
-                >
-                  <Image
-                    src={category.image}
-                    alt=""
-                    fill
-                    loading="eager"
-                    fetchPriority={index < 3 ? "high" : "auto"}
-                    sizes="(min-width: 64rem) 15rem, (min-width: 40rem) 33vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {/* A solid caption bar keeps the label legible over any photograph. */}
-                  <span className="relative block border-t-4 border-red-700 bg-white/95 px-3 py-2 transition-colors group-hover:bg-white">
-                    <span className="block leading-tight font-bold group-hover:text-red-700">{category.name}</span>
-                    <span className="tabular block text-xs text-grey-500">
-                      {count} {count === 1 ? "listing" : "listings"}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      <div className="border-t border-grey-200 bg-white">
-        <dl className="container-page grid grid-cols-2 gap-x-6 gap-y-4 py-4 lg:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex items-baseline gap-2.5">
-              <dt className="order-2 text-sm text-grey-600">{fact.label}</dt>
-              <dd className="tabular order-1 text-2xl font-extrabold text-green-800 [font-stretch:112%]">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <CategoryRail className="lg:col-start-1 lg:row-start-1" />
+        <SourcingDesk className="lg:col-span-2 xl:col-span-1 xl:col-start-3 xl:row-start-1" />
       </div>
     </section>
   );

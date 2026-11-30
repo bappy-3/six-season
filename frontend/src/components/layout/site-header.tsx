@@ -160,8 +160,9 @@ export function SiteHeader() {
         <Logo />
         <SearchBar
           key={pathname}
+          size="lg"
           defaultScope={pathname.startsWith("/suppliers") ? "suppliers" : "products"}
-          className="order-last min-w-0 basis-full lg:order-none lg:max-w-2xl lg:flex-1 lg:basis-0"
+          className="order-last min-w-0 basis-full lg:order-none lg:max-w-3xl lg:flex-1 lg:basis-0"
         />
         <div className="ml-auto flex shrink-0 items-center gap-1 lg:gap-2">
           <HeaderAction href="/buyer/saved-products" label="Saved" icon={Heart} count={savedCount} />

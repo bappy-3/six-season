@@ -3,13 +3,14 @@ import { expect, expectNoHorizontalOverflow, open, test } from "./fixtures";
 test.describe("homepage", () => {
   test("shows the main sections without overflow", async ({ page }) => {
     await open(page, "/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Source from Bangladesh");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Discover Quality Products from Bangladesh.");
     for (const name of [
-      "Products from sample suppliers",
+      "Featured products",
+      "Source by industry",
+      "Verified suppliers",
       "Tell suppliers what you need",
-      "Meet the suppliers",
-      "Browse by industry",
-      "From Bangladesh to the world",
+      "Popular sourcing destinations",
+      "Why choose Made in Six Season?",
       "How supplier verification would work",
     ]) {
       await expect(page.getByRole("heading", { name })).toBeAttached();
@@ -60,6 +61,37 @@ test.describe("homepage", () => {
     await page.getByLabel("Quantity").fill("2500");
     await page.getByRole("button", { name: "Continue request" }).click();
     await expect(page).toHaveURL(/\/rfq\?name=Jute\+wine\+bags&unit=piece&quantity=2500/);
+  });
+
+  test("category panels open from their button and close with Escape", async ({ page, isMobile }) => {
+    test.skip(isMobile, "category panels are a desktop feature");
+    await open(page, "/");
+    const toggle = page.getByRole("button", { name: "Product groups in Leather Products" });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const panel = page.locator("#rail-leather-products");
+    await expect(panel.getByRole("link", { name: "Footwear" })).toHaveAttribute(
+      "href",
+      "/products?category=leather-products&sub=Footwear",
+    );
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(toggle).toBeFocused();
+  });
+
+  test("the request box carries the destination into the request", async ({ page }) => {
+    await open(page, "/");
+    await page.getByLabel("Product you are looking for").fill("Jute wine bags");
+    await page.getByLabel("Destination country").selectOption("Japan");
+    await page.getByRole("button", { name: "Continue request" }).click();
+    await expect(page).toHaveURL(/destination=Japan/);
+  });
+
+  test("destinations lead to suppliers in that district", async ({ page }) => {
+    await open(page, "/");
+    await page.getByRole("main").getByRole("link", { name: /^Sylhet/ }).click();
+    await expect(page).toHaveURL(/\/suppliers\?location=Sylhet/);
+    await expect(page.getByRole("main").getByRole("link", { name: "Grishmo Agro Exports" })).toBeVisible();
   });
 
   test("header search goes to the chosen directory", async ({ page, isMobile }) => {

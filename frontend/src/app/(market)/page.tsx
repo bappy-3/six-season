@@ -1,22 +1,22 @@
 import { AudienceCta } from "@/components/home/audience-cta";
-import { CategoryDirectory } from "@/components/home/category-directory";
+import { Destinations } from "@/components/home/destinations";
 import { FeaturedProducts } from "@/components/home/featured-products";
 import { Hero } from "@/components/home/hero";
-import { QuickRfq } from "@/components/home/quick-rfq";
+import { IndustryFloors } from "@/components/home/industry-floors";
+import { RfqSteps } from "@/components/home/rfq-steps";
 import { SupplierShowcase } from "@/components/home/supplier-showcase";
-import { TrustSection } from "@/components/home/trust-section";
-import { WhyBangladesh } from "@/components/home/why-bangladesh";
+import { WhyChoose } from "@/components/home/why-choose";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <FeaturedProducts />
-      <QuickRfq />
+      <IndustryFloors />
       <SupplierShowcase />
-      <CategoryDirectory />
-      <WhyBangladesh />
-      <TrustSection />
+      <RfqSteps />
+      <Destinations />
+      <WhyChoose />
       <AudienceCta />
     </>
   );

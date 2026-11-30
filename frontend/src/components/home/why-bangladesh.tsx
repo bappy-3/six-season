@@ -38,9 +38,8 @@ export function WhyBangladesh() {
   return (
     <Section
       id="bangladesh-title"
-      title="From Bangladesh to the world"
+      title="What buyers source from Bangladesh"
       description="Manufacturing strengths international buyers come for, and the way goods reach them."
-      link={{ label: "About the platform", href: "/about" }}
     >
       <ul className="grid gap-5 md:grid-cols-3">
         {strengths.map((s) => (

@@ -1,80 +1,21 @@
 "use client";
 
-import {
-  ArrowLeft,
-  BadgeCheck,
-  BarChart3,
-  Building2,
-  FileText,
-  Heart,
-  Inbox,
-  LayoutDashboard,
-  Menu,
-  MessageSquare,
-  Package,
-  Reply,
-  Target,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
-import { ResetDemoButton } from "@/components/layout/reset-demo-button";
 import { SkipLink } from "@/components/layout/skip-link";
 import { SupplierMonogram } from "@/components/market/supplier-monogram";
 import { Dialog } from "@/components/ui/dialog";
 import { cn } from "@/lib/cn";
-import { useDemoState, useHydrated } from "@/lib/demo-store";
-import { useWorkspaceCounts, type CountKey } from "./use-counts";
-import { demoSupplierId } from "@/data/activity";
-import { suppliers } from "@/data/suppliers";
+import { useHydrated } from "@/lib/demo-store";
+import { isCurrentItem, workspaces, type WorkspaceId } from "./config";
+import { WorkspaceTopBar } from "./top-bar";
+import { useWorkspaceCounts } from "./use-counts";
+import { useWorkspaceSummary } from "./use-summary";
 
-export type WorkspaceId = "buyer" | "supplier" | "admin";
-
-interface Item {
-  label: string;
-  href: string;
-  icon: LucideIcon;
-  count?: CountKey;
-}
-
-const workspaces: Record<WorkspaceId, { title: string; items: Item[] }> = {
-  buyer: {
-    title: "Buyer center",
-    items: [
-      { label: "Overview", href: "/buyer", icon: LayoutDashboard },
-      { label: "Saved products", href: "/buyer/saved-products", icon: Heart, count: "saved" },
-      { label: "Inquiries", href: "/buyer/inquiries", icon: MessageSquare, count: "buyerInquiries" },
-      { label: "RFQs", href: "/buyer/rfqs", icon: FileText, count: "buyerRfqs" },
-      { label: "Supplier responses", href: "/buyer/responses", icon: Reply },
-      { label: "Company profile", href: "/buyer/profile", icon: Building2 },
-    ],
-  },
-  supplier: {
-    title: "Supplier center",
-    items: [
-      { label: "Overview", href: "/supplier", icon: LayoutDashboard },
-      { label: "Products", href: "/supplier/products", icon: Package },
-      { label: "Buyer inquiries", href: "/supplier/inquiries", icon: Inbox, count: "supplierNew" },
-      { label: "Leads", href: "/supplier/leads", icon: Target, count: "supplierLeads" },
-      { label: "Company profile", href: "/supplier/company", icon: Building2 },
-      { label: "Verification", href: "/supplier/verification", icon: BadgeCheck },
-    ],
-  },
-  admin: {
-    title: "Admin demo",
-    items: [
-      { label: "Overview", href: "/admin", icon: LayoutDashboard },
-      { label: "Suppliers", href: "/admin/suppliers", icon: Users, count: "adminSuppliers" },
-      { label: "Products", href: "/admin/products", icon: Package, count: "adminProducts" },
-      { label: "RFQs", href: "/admin/rfqs", icon: FileText, count: "adminRfqs" },
-      { label: "Categories", href: "/admin/categories", icon: Target },
-      { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
-    ],
-  },
-};
+export type { WorkspaceId };
 
 const switcher: { id: WorkspaceId; label: string; href: string }[] = [
   { id: "buyer", label: "Buyer", href: "/buyer" },
@@ -82,15 +23,9 @@ const switcher: { id: WorkspaceId; label: string; href: string }[] = [
   { id: "admin", label: "Admin", href: "/admin" },
 ];
 
-function Identity({ workspace }: { workspace: WorkspaceId }) {
-  const { buyer, supplierPatches } = useDemoState();
-  const base = suppliers.find((s) => s.id === demoSupplierId)!;
-  const supplier = { ...base, ...supplierPatches[demoSupplierId] };
-  const identity = {
-    buyer: { name: buyer.company, detail: buyer.name },
-    supplier: { name: supplier.name, detail: supplier.contact.name },
-    admin: { name: "Marketplace team", detail: "Demo administrator" },
-  }[workspace];
+/** The signed-in account. The drawer shows it because small screens have no room in the top bar. */
+function DrawerAccount({ workspace }: { workspace: WorkspaceId }) {
+  const { identity } = useWorkspaceSummary(workspace);
   return (
     <div className="flex items-center gap-3 rounded-md bg-white/10 p-3">
       <SupplierMonogram name={identity.name} inverse className="size-10" />
@@ -118,13 +53,13 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
     >
       <Logo inverse />
       <div>
-        <p className="mb-2 text-md font-bold text-white">{title}</p>
-        <Identity workspace={workspace} />
+        <p className={cn("text-md font-bold text-white", onNavigate && "mb-2")}>{title}</p>
+        {onNavigate ? <DrawerAccount workspace={workspace} /> : null}
       </div>
       <nav aria-label={title}>
         <ul className="flex flex-col gap-0.5">
           {items.map(({ label, href, icon: Icon, count }) => {
-            const active = href === `/${workspace}` ? pathname === href : pathname.startsWith(href);
+            const active = isCurrentItem(workspace, href, pathname);
             const value = count && hydrated ? counts[count] : 0;
             return (
               <li key={href}>
@@ -198,30 +133,7 @@ export function WorkspaceShell({ workspace, children }: { workspace: WorkspaceId
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-grey-200 bg-white px-4 py-2.5 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-haspopup="dialog"
-            aria-label="Open menu"
-            className="-ml-2 grid size-11 place-items-center rounded-sm hover:bg-grey-100"
-          >
-            <Menu className="size-6" aria-hidden="true" />
-          </button>
-          <Logo />
-          <p className="ml-auto text-right text-sm font-bold text-green-800">{title}</p>
-        </header>
-
-        <section
-          aria-label="Demo notice"
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-1.5 text-xs text-amber-800 sm:px-6"
-        >
-          <p className="min-w-0 flex-1">
-            <strong>Demo workspace.</strong> Changes stay in this browser.
-            <span className="max-md:hidden"> No sign-in is needed.</span>
-          </p>
-          <ResetDemoButton className="flex min-h-10 shrink-0 items-center gap-1.5 font-semibold hover:underline sm:min-h-8" />
-        </section>
+        <WorkspaceTopBar workspace={workspace} onOpenMenu={() => setMenuOpen(true)} />
 
         <main id="main" tabIndex={-1} className="w-full max-w-6xl flex-1 px-4 py-5 outline-none sm:px-6 lg:py-6">
           {children}

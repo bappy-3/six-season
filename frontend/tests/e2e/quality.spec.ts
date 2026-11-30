@@ -3,6 +3,8 @@ import type { Page } from "@playwright/test";
 import { expect, expectNoHorizontalOverflow, open, test } from "./fixtures";
 import { routes } from "./routes";
 
+const creditLink = /^https:\/\/(commons\.wikimedia\.org|creativecommons\.org)\//;
+
 test.describe("accessibility", () => {
   for (const path of routes) {
     test(`${path} has no automatically detectable violations`, async ({ page }) => {
@@ -42,6 +44,8 @@ test.describe("site integrity", () => {
         anchors.map((a) => ({ href: a.getAttribute("href")!, text: (a.textContent ?? "").trim() })),
       );
       for (const { href, text } of links) {
+        // Photo credits must link to the source and licence. They are not requested from here.
+        if (path === "/about" && creditLink.test(href)) continue;
         if (!href.startsWith("/") && !href.startsWith("#")) broken.push(`${path}: unexpected link "${href}"`);
         if (href === "#" || href === "") broken.push(`${path}: dead link "${text}"`);
         if (href.startsWith("#")) {
@@ -124,6 +128,16 @@ test.describe("accessibility of open states", () => {
   test("navigation menu", async ({ page, isMobile }) => {
     await open(page, "/");
     await page.getByRole("button", { name: isMobile ? "Open menu" : "All categories" }).click();
+    await audit(page);
+  });
+
+  test("dashboard notifications and category panel", async ({ page, isMobile }) => {
+    await open(page, "/admin");
+    await page.getByRole("button", { name: /^Needs your attention/ }).click();
+    await audit(page);
+    if (isMobile) return;
+    await open(page, "/");
+    await page.getByRole("button", { name: "Product groups in Jute & Handicrafts" }).click();
     await audit(page);
   });
 

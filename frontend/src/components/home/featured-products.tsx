@@ -52,7 +52,12 @@ export function FeaturedProducts() {
   }
 
   return (
-    <Section id="featured-title" title="Products from sample suppliers" link={link}>
+    <Section
+      id="featured-title"
+      title="Featured products"
+      description="Sample listings from fictional suppliers, with indicative prices."
+      link={link}
+    >
       <div
         ref={list}
         role="tablist"
