@@ -42,7 +42,7 @@ export function InquiryWorkspace({ side }: { side: Side }) {
 
   return (
     <>
-      <div className={cn("mb-3", reading && "max-lg:hidden")}>
+      <div className={cn("mb-5", reading && "max-lg:hidden")}>
         <Segmented<Filter>
           label="Filter by status"
           value={filter}
@@ -75,10 +75,10 @@ export function InquiryWorkspace({ side }: { side: Side }) {
           </ButtonLink>
         </EmptyState>
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-[19rem_minmax(0,1fr)]">
-          <ul aria-label="Inquiries" className={cn("overflow-hidden rounded-md border border-grey-200 bg-white", reading && "max-lg:hidden")}>
+        <div className="grid items-start gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
+          <ul aria-label="Inquiries" className={cn("surface overflow-hidden", reading && "max-lg:hidden")}>
             {shown.map((inquiry) => (
-              <li key={inquiry.id} className="border-b border-grey-100 last:border-0">
+              <li key={inquiry.id} className="border-b border-line last:border-0">
                 <button
                   type="button"
                   aria-current={inquiry.id === active.id ? "true" : undefined}
@@ -88,15 +88,15 @@ export function InquiryWorkspace({ side }: { side: Side }) {
                     window.scrollTo({ top: 0 });
                   }}
                   className={cn(
-                    "block w-full border-l-3 px-3 py-3 text-left hover:bg-grey-50",
-                    inquiry.id === active.id ? "border-l-accent-500 lg:bg-grey-50" : "border-l-transparent",
+                    "block w-full border-l-3 px-4 py-4 text-left transition-colors hover:bg-canvas",
+                    inquiry.id === active.id ? "border-l-accent-500 lg:bg-canvas" : "border-l-transparent",
                   )}
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className="min-w-0 truncate text-sm font-semibold text-grey-600">{counterpart(inquiry)}</span>
+                    <span className="min-w-0 truncate text-sm text-grey-500">{counterpart(inquiry)}</span>
                     <span className="tabular shrink-0 text-xs text-grey-500">{formatDate(inquiry.createdAt)}</span>
                   </span>
-                  <span className="mt-0.5 block truncate font-semibold">{inquiry.subject}</span>
+                  <span className="mt-1 block truncate font-semibold">{inquiry.subject}</span>
                   <span className="mt-1.5 flex items-center justify-between gap-2">
                     <StatusBadge status={inquiryStatuses[inquiry.status]} />
                     <span className="tabular text-xs text-grey-500">{inquiry.id}</span>
@@ -168,8 +168,8 @@ function Conversation({
   }
 
   return (
-    <article aria-label={inquiry.subject} className="rounded-md border border-grey-200 bg-white">
-      <header className="border-b border-grey-200 p-4">
+    <article aria-label={inquiry.subject} className="surface overflow-hidden">
+      <header className="p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="type-subheading">{inquiry.subject}</h2>
@@ -212,8 +212,8 @@ function Conversation({
           )}
         </div>
         {product ? (
-          <Link href={`/products/${product.slug}`} className="mt-3 flex items-center gap-3 rounded-sm border border-grey-200 p-2 hover:border-grey-400">
-            <Image src={product.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 rounded-xs object-cover" />
+          <Link href={`/products/${product.slug}`} className="mt-4 flex items-center gap-3 rounded-md bg-canvas p-2.5 transition-colors hover:bg-green-50">
+            <Image src={product.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 rounded-sm object-cover" />
             <span className="min-w-0">
               <span className="block truncate font-semibold">{product.name}</span>
               {inquiry.quantity ? (
@@ -226,7 +226,7 @@ function Conversation({
         ) : null}
       </header>
 
-      <ol aria-label="Messages" className="flex flex-col gap-3 bg-grey-25 p-4">
+      <ol aria-label="Messages" className="flex flex-col gap-4 border-t border-line p-5 sm:p-6">
         {inquiry.messages.map((message, i) => {
           const own = message.from === side;
           const author =
@@ -238,8 +238,8 @@ function Conversation({
               </p>
               <p
                 className={cn(
-                  "mt-0.5 rounded-md border p-3 whitespace-pre-line",
-                  own ? "border-green-200 bg-green-50" : "border-grey-200 bg-white",
+                  "mt-1 rounded-md px-4 py-3 whitespace-pre-line",
+                  own ? "bg-green-50" : "bg-canvas",
                 )}
               >
                 {message.body}
@@ -250,9 +250,9 @@ function Conversation({
       </ol>
 
       {closed ? (
-        <p className="border-t border-grey-200 p-4 text-grey-500">This inquiry is closed. Reopen it to reply.</p>
+        <p className="border-t border-line p-5 text-grey-500 sm:p-6">This inquiry is closed. Reopen it to reply.</p>
       ) : (
-        <form onSubmit={send} noValidate className="border-t border-grey-200 p-4">
+        <form onSubmit={send} noValidate className="border-t border-line p-5 sm:p-6">
           <Field label="Your reply" error={error}>
             {(c) => <Textarea {...c} rows={3} value={reply} onChange={(e) => setReply(e.target.value)} />}
           </Field>

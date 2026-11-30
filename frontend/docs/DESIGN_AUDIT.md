@@ -18,12 +18,12 @@ source was searched for repeated and conflicting styles.
 | Public | `/about` | `app/(market)/about` | 4 | [x] |
 | Public | `/rfq` | `forms/rfq-flow`, `forms/wizard` | 4 | [x] |
 | Reference | `/design-system` | `app/(market)/design-system` | 4 | [x] |
-| Buyer | `/buyer` | `buyer/overview` | 5 | [ ] |
-| Buyer | `/buyer/saved-products` | `buyer/saved-products` | 5 | [ ] |
-| Buyer | `/buyer/inquiries` | `workspace/inquiry-workspace` | 5 | [ ] |
-| Buyer | `/buyer/rfqs` | `buyer/rfqs` | 5 | [ ] |
-| Buyer | `/buyer/responses` | `buyer/responses` | 5 | [ ] |
-| Buyer | `/buyer/profile` | `buyer/profile` | 5 | [ ] |
+| Buyer | `/buyer` | `buyer/overview` | 5 | [x] |
+| Buyer | `/buyer/saved-products` | `buyer/saved-products` | 5 | [x] |
+| Buyer | `/buyer/inquiries` | `workspace/inquiry-workspace` | 5 | [x] |
+| Buyer | `/buyer/rfqs` | `buyer/rfqs` | 5 | [x] |
+| Buyer | `/buyer/responses` | `buyer/responses` | 5 | [x] |
+| Buyer | `/buyer/profile` | `buyer/profile` | 5 | [x] |
 | Supplier | `/supplier` | `supplier/overview` | 6 | [ ] |
 | Supplier | `/supplier/products` | `supplier/products`, `supplier/product-editor` | 6 | [ ] |
 | Supplier | `/supplier/inquiries` | `workspace/inquiry-workspace` | 6 | [ ] |

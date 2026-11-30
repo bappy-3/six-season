@@ -29,8 +29,8 @@ export function BuyerOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="flex min-w-0 flex-col gap-4">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
           <Panel title="Recent inquiries" action={{ label: "All inquiries", href: "/buyer/inquiries" }} flush>
             <DataTable
               caption="Recent inquiries"
@@ -86,17 +86,17 @@ export function BuyerOverview() {
           </Panel>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-5">
           <Panel title="Latest supplier responses" action={{ label: "All responses", href: "/buyer/responses" }} flush>
             <ResponseList responses={responses.slice(0, 4)} />
           </Panel>
           <Panel title="Shortlist" action={{ label: "Saved products", href: "/buyer/saved-products" }}>
             {saved.length ? (
-              <ul className="flex flex-col gap-3">
+              <ul className="flex flex-col gap-4">
                 {saved.slice(0, 4).map((p) => (
                   <li key={p.id}>
                     <Link href={`/products/${p.slug}`} className="group flex items-center gap-3">
-                      <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 rounded-xs object-cover" />
+                      <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 rounded-sm object-cover" />
                       <span className="min-w-0">
                         <span className="block truncate font-semibold group-hover:text-green-700">{p.name}</span>
                         <span className="tabular block text-sm text-grey-500">{formatPriceRange(p)}</span>

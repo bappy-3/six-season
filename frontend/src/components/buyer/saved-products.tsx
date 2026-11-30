@@ -39,7 +39,7 @@ export function SavedProducts() {
         </EmptyState>
       ) : (
         <>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <Segmented<View>
               label="View"
               value={view}
@@ -49,13 +49,13 @@ export function SavedProducts() {
                 { value: "compare", label: "Compare terms" },
               ]}
             />
-            <p role="status" className="tabular text-grey-600">
+            <p role="status" className="tabular text-grey-500">
               {saved.length} saved
             </p>
           </div>
           <h2 className="sr-only">Shortlist</h2>
           {view === "cards" ? (
-            <ul aria-label="Saved products" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
+            <ul aria-label="Saved products" className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
               {saved.map((p, i) => (
                 <li key={p.id}>
                   <ProductCard product={p} supplier={supplierOf(p.supplierId)} eager={i < 4} />
@@ -63,7 +63,7 @@ export function SavedProducts() {
               ))}
             </ul>
           ) : (
-            <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+            <div className="surface overflow-hidden py-1">
               <DataTable
                 caption="Comparison of saved products"
                 rows={saved}
@@ -99,7 +99,7 @@ export function SavedProducts() {
                     align: "right",
                     cell: (p) => (
                       <span className="inline-flex gap-1.5">
-                        <ButtonLink href={`/rfq?product=${p.slug}`} size="sm">
+                        <ButtonLink href={`/rfq?product=${p.slug}`} variant="accent" size="sm">
                           Quote
                         </ButtonLink>
                         <Button variant="ghost" size="sm" onClick={() => demoActions.toggleSaved(p.id)}>
