@@ -24,7 +24,7 @@ export function SeasonMark({ className, inverse = false }: { className?: string;
       {segments.map((d) => (
         <path key={d} d={d} className={inverse ? "fill-white" : "fill-green-700"} />
       ))}
-      <circle cx={CENTER} cy={CENTER} r="9" className={inverse ? "fill-red-600" : "fill-red-700"} />
+      <circle cx={CENTER} cy={CENTER} r="9" className={inverse ? "fill-accent-500" : "fill-accent-600"} />
     </svg>
   );
 }
@@ -44,7 +44,7 @@ export function Logo({ inverse = false, className }: { inverse?: boolean; classN
         </span>
         <span
           className={cn(
-            "mt-1 text-[1.0625rem] font-extrabold tracking-tight [font-stretch:116%] sm:text-xl",
+            "mt-1 font-display text-[1.0625rem] font-extrabold tracking-tight sm:text-xl",
             inverse ? "text-white" : "text-ink",
           )}
         >

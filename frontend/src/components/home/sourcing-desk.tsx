@@ -1,6 +1,6 @@
 "use client";
 
-import { Factory, FileText } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -11,8 +11,8 @@ import { quantityUnits } from "@/data/units";
 import { cn } from "@/lib/cn";
 
 const accounts = [
-  { href: "/buyer", icon: FileText, title: "Track your requests", detail: "Quotes and replies in the buyer center" },
-  { href: "/supplier/register", icon: Factory, title: "Register as a supplier", detail: "List your factory and products" },
+  { href: "/buyer", title: "Track your requests", detail: "Quotes and replies in the buyer center" },
+  { href: "/supplier/register", title: "Register as a supplier", detail: "List your factory and products" },
 ];
 
 /** Quick request for quotation beside the hero, with the two account entry points. */
@@ -42,11 +42,11 @@ export function SourcingDesk({ className }: { className?: string }) {
   }
 
   return (
-    <div className={cn("flex flex-col gap-3 lg:max-xl:grid lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]", className)}>
-      <form onSubmit={submit} noValidate className="flex-1 rounded-md border border-t-4 border-grey-200 border-t-red-700 bg-white p-4">
-        <h2 className="text-lg font-bold">Request a quotation</h2>
-        <p className="mt-0.5 text-sm text-grey-600">Say what you need and let suppliers price it.</p>
-        <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2.5">
+    <div className={cn("flex min-w-0 flex-col gap-3 lg:max-xl:grid lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]", className)}>
+      <form onSubmit={submit} noValidate className="rounded-lg bg-white p-5 sm:p-6">
+        <h2 className="text-lg font-semibold">Request a quotation</h2>
+        <p className="mt-1 text-sm text-grey-500">Say what you need and let suppliers price it.</p>
+        <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-3.5">
           <Field label="Product you are looking for" required error={errors.name} className="col-span-2">
             {(c) => (
               <Input {...c} name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Laminated jute bags" />
@@ -88,22 +88,26 @@ export function SourcingDesk({ className }: { className?: string }) {
             )}
           </Field>
         </div>
-        <Button type="submit" className="mt-3 w-full">
+        <Button type="submit" size="lg" className="mt-5 w-full">
           Continue request
         </Button>
       </form>
 
-      <ul className="flex flex-col justify-center rounded-md border border-grey-200 bg-white">
-        {accounts.map(({ href, icon: Icon, title, detail }) => (
-          <li key={href} className="border-b border-grey-100 last:border-0 lg:max-xl:flex-1">
-            <Link href={href} className="group flex h-full items-center gap-3 px-4 py-3 hover:bg-grey-50">
-              <span className="grid size-9 shrink-0 place-items-center rounded-sm bg-green-50 text-green-700">
-                <Icon className="size-4.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block font-bold group-hover:text-green-700">{title}</span>
+      <ul className="flex flex-col justify-end lg:max-xl:justify-center xl:mt-auto">
+        {accounts.map(({ href, title, detail }) => (
+          <li key={href} className="border-t border-grey-200 first:border-t-0">
+            <Link
+              href={href}
+              className="group flex min-h-16 items-center gap-3 rounded-sm px-5 py-2 transition-colors hover:bg-white sm:px-6"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold group-hover:text-green-700">{title}</span>
                 <span className="block text-xs text-grey-500">{detail}</span>
               </span>
+              <ChevronRight
+                className="size-4 shrink-0 text-grey-400 transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-green-700"
+                aria-hidden="true"
+              />
             </Link>
           </li>
         ))}

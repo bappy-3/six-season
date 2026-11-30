@@ -63,7 +63,7 @@ export function FeaturedProducts() {
         role="tablist"
         aria-label="Product category"
         onKeyDown={onKeyDown}
-        className="scrollbar-none -mx-4 flex gap-1 overflow-x-auto border-b border-grey-200 px-4 sm:mx-0 sm:px-0"
+        className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0.5"
       >
         {tabs.map((t) => (
           <button
@@ -76,16 +76,16 @@ export function FeaturedProducts() {
             tabIndex={tab === t.value ? 0 : -1}
             onClick={() => setTab(t.value)}
             className={cn(
-              "min-h-11 shrink-0 border-b-2 px-3.5 font-semibold whitespace-nowrap transition-colors",
-              tab === t.value ? "border-red-700 text-red-700" : "border-transparent text-grey-600 hover:text-ink",
+              "min-h-10 shrink-0 rounded-sm px-4 font-medium whitespace-nowrap transition-colors duration-200",
+              tab === t.value ? "bg-green-900 text-white" : "bg-grey-50 text-grey-700 hover:bg-green-50 hover:text-green-900",
             )}
           >
             {t.label}
           </button>
         ))}
       </div>
-      <div id="featured-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-5">
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+      <div id="featured-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-8">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-14">
           {visible.map((product) => (
             <li key={product.id} className="md:max-lg:nth-[n+7]:hidden">
               <ProductCard product={product} supplier={suppliers.find((s) => s.id === product.supplierId)} />

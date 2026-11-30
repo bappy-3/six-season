@@ -20,32 +20,32 @@ function ShowcaseCard({ supplier }: { supplier: Supplier }) {
   ] as const;
 
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-md border border-grey-200 bg-white transition-[border-color,box-shadow] hover:border-grey-400 hover:shadow-lift">
-      <div className="relative aspect-16/9 bg-grey-100">
+    <article className="group flex h-full min-w-0 flex-col">
+      <div className="relative aspect-4/3 overflow-hidden rounded-md bg-grey-100">
         <Image
           src={supplier.cover}
           alt=""
           fill
-          sizes="(min-width: 80rem) 19rem, (min-width: 40rem) 50vw, 100vw"
-          className="object-cover"
+          sizes="(min-width: 80rem) 21rem, (min-width: 40rem) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-start gap-3">
-          <SupplierMonogram name={supplier.name} className="relative -mt-10 size-14 border-2 border-white" />
-          <VerificationBadge status={supplier.status} className="ml-auto" />
+      <div className="flex flex-1 flex-col">
+        <div className="flex items-end justify-between gap-3 px-4">
+          <SupplierMonogram name={supplier.name} className="relative -mt-8 size-16 rounded-md text-lg ring-4 ring-white" />
+          <VerificationBadge status={supplier.status} className="mb-0.5" />
         </div>
-        <h3 className="mt-2 text-md leading-snug font-bold">
-          <Link href={href} className="hover:text-green-700">
+        <h3 className="mt-4 text-lg leading-snug font-semibold">
+          <Link href={href} className="transition-colors hover:text-green-700">
             {supplier.name}
           </Link>
         </h3>
         <p className="text-sm text-grey-500">
           {supplier.type} in {supplier.location}
         </p>
-        <p className="mt-2 text-sm">{supplier.mainProducts.slice(0, 3).join(", ")}</p>
-        <div className="mt-auto pt-3">
-          <dl className="grid grid-cols-3 gap-2 border-t border-grey-100 pt-3 text-sm">
+        <p className="mt-3 text-base">{supplier.mainProducts.slice(0, 3).join(", ")}</p>
+        <div className="mt-auto pt-4">
+          <dl className="grid grid-cols-3 gap-2 text-sm">
             {facts.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-xs text-grey-500">{label}</dt>
@@ -53,7 +53,7 @@ function ShowcaseCard({ supplier }: { supplier: Supplier }) {
               </div>
             ))}
           </dl>
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2">
             <ButtonLink href={href} variant="secondary" size="sm">
               View profile
             </ButtonLink>
@@ -82,7 +82,7 @@ export function SupplierShowcase() {
       description="Profiles show capacity, export share and quality steps. These companies are fictional and the verified status is illustrative."
       link={{ label: "View all suppliers", href: "/suppliers" }}
     >
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:gap-x-7 xl:grid-cols-4">
         {shown.map((supplier) => (
           <li key={supplier.id}>
             <ShowcaseCard supplier={supplier} />

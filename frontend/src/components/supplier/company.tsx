@@ -166,7 +166,7 @@ function CompanyForm({ supplier }: { supplier: Supplier }) {
         </div>
       </Panel>
       <div>
-        <Button type="submit" size="lg" variant="secondary">
+        <Button type="submit" size="lg">
           Save profile
         </Button>
       </div>

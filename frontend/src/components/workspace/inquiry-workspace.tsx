@@ -90,7 +90,7 @@ export function InquiryWorkspace({ side }: { side: Side }) {
                   }}
                   className={cn(
                     "block w-full border-l-3 px-3 py-3 text-left hover:bg-grey-50",
-                    inquiry.id === active.id ? "border-l-red-700 lg:bg-grey-50" : "border-l-transparent",
+                    inquiry.id === active.id ? "border-l-green-700 lg:bg-grey-50" : "border-l-transparent",
                   )}
                 >
                   <span className="flex items-center justify-between gap-2">
@@ -257,7 +257,7 @@ function Conversation({
           <Field label="Your reply" error={error}>
             {(c) => <Textarea {...c} rows={3} value={reply} onChange={(e) => setReply(e.target.value)} />}
           </Field>
-          <Button type="submit" variant="secondary" className="mt-3">
+          <Button type="submit" className="mt-3">
             <Send className="size-4" aria-hidden="true" />
             Send reply
           </Button>

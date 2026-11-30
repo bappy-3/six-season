@@ -121,7 +121,7 @@ function RfqRow({
 
   return (
     <article aria-label={rfq.productName} className="rounded-md border border-grey-200 bg-white">
-      <h2 className="tracking-normal [font-stretch:100%]">
+      <h2 className="tracking-normal">
         <button
           type="button"
           onClick={onToggle}
@@ -155,7 +155,7 @@ function RfqRow({
           </dl>
         </div>
         <div className="border-t border-grey-200">
-          <h3 className="px-4 pt-3 pb-1 font-bold tracking-normal [font-stretch:100%]">Quotes</h3>
+          <h3 className="px-4 pt-3 pb-1 font-bold tracking-normal">Quotes</h3>
           <DataTable
             caption={`Quotes for ${rfq.productName}`}
             rows={rfq.quotes}

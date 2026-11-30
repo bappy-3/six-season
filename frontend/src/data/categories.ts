@@ -8,14 +8,14 @@ export const categories: Category[] = [
     name: "Jute & Handicrafts",
     summary: "Jute bags, fabric and twine, plus handwoven baskets and accessories.",
     subcategories: ["Jute bags", "Jute fabric & twine", "Baskets", "Woven accessories"],
-    image: img("jute-tote-3"),
+    image: img("basket-willow-1"),
   },
   {
     slug: "apparel-textiles",
     name: "Apparel & Textiles",
     summary: "Knitwear, denim and woven fabric from garment and weaving units.",
     subcategories: ["Knitwear", "Denim", "Woven fabric", "Printed fabric"],
-    image: img("tshirt-1"),
+    image: img("tshirt-2"),
   },
   {
     slug: "leather-products",
@@ -43,7 +43,7 @@ export const categories: Category[] = [
     name: "Industrial Products",
     summary: "Thread, yarn, cordage and export packaging.",
     subcategories: ["Thread & yarn", "Rope & cord", "Packaging"],
-    image: img("thread-1"),
+    image: img("rope-1"),
   },
 ];
 

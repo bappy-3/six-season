@@ -20,7 +20,7 @@ export function IndustryFloors() {
       description="Go straight to a product group, compare a few listings, or see who makes them."
       tone="mist"
     >
-      <ul className="grid gap-3 lg:grid-cols-2 lg:gap-4">
+      <ul className="grid gap-y-12 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
         {categories.map((category) => {
           const supplierCount = suppliers.filter((s) => s.categories.includes(category.slug)).length;
           const shown = products
@@ -28,50 +28,50 @@ export function IndustryFloors() {
             .sort((a, b) => b.views - a.views)
             .slice(0, 3);
           return (
-            <li key={category.slug} className="flex min-w-0 flex-col rounded-md border border-grey-200 bg-white p-4">
+            <li key={category.slug} className="flex min-w-0 flex-col">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="text-lg font-bold">
-                  <Link href={`/products?category=${category.slug}`} className="hover:text-red-700">
+                <h3 className="text-xl font-semibold">
+                  <Link href={`/products?category=${category.slug}`} className="transition-colors hover:text-green-700">
                     {category.name}
                   </Link>
                 </h3>
                 <Link
                   href={`/suppliers?category=${category.slug}`}
-                  className="py-1 text-sm font-semibold text-green-700 hover:text-green-900 hover:underline"
+                  className="py-1 text-sm font-semibold text-green-800 underline-offset-4 hover:underline"
                 >
                   {supplierCount} {supplierCount === 1 ? "supplier" : "suppliers"}
                   <span className="sr-only"> in {category.name}</span>
                 </Link>
               </div>
-              <ul className="mt-1 flex flex-wrap gap-x-4">
+              <ul className="mt-2 flex flex-wrap gap-x-5">
                 {category.subcategories.map((sub) => (
                   <li key={sub}>
                     <Link
                       href={`/products?category=${category.slug}&sub=${encodeURIComponent(sub)}`}
-                      className="block py-1 text-sm text-grey-600 hover:text-green-700 hover:underline"
+                      className="block py-1 text-sm text-grey-500 underline-offset-4 transition-colors hover:text-green-700 hover:underline"
                     >
                       {sub}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <ul className="mt-auto grid grid-cols-3 gap-3 pt-3">
+              <ul className="mt-auto grid grid-cols-3 gap-3 pt-5 sm:gap-5">
                 {shown.map((product) => (
                   <li key={product.id} className="min-w-0">
                     <Link href={`/products/${product.slug}`} className="group block">
-                      <span className="relative block aspect-4/3 overflow-hidden rounded-sm bg-grey-100">
+                      <span className="relative block aspect-square overflow-hidden rounded-md bg-grey-100">
                         <Image
                           src={product.images[0] ?? ""}
                           alt=""
                           fill
-                          sizes="(min-width: 64rem) 12rem, 30vw"
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          sizes="(min-width: 64rem) 14rem, 30vw"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                         />
                       </span>
-                      <span className="mt-2 line-clamp-2 min-h-[2.75em] text-sm leading-snug font-semibold group-hover:text-red-700">
+                      <span className="mt-3 line-clamp-2 min-h-[2.75em] text-sm leading-snug font-medium xl:min-h-0 transition-colors group-hover:text-green-700 sm:text-base">
                         {product.name}
                       </span>
-                      <span className="tabular mt-1 block text-sm font-bold text-red-700">
+                      <span className="tabular mt-1 block text-sm font-semibold">
                         {formatPriceRange(product)}
                       </span>
                       <span className="tabular block text-xs text-grey-500">

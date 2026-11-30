@@ -25,17 +25,17 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#06382b",
+          background: "#063b30",
           color: "#ffffff",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           <svg width="120" height="120" viewBox="0 0 40 40">
             {[0, 60, 120, 180, 240, 300].map(segment)}
-            <circle cx="20" cy="20" r="9" fill="#bb1c2a" />
+            <circle cx="20" cy="20" r="9" fill="#b96852" />
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 28, letterSpacing: 10, color: "#acd9c7" }}>MADE IN</div>
+            <div style={{ fontSize: 28, letterSpacing: 10, color: "#b8d6c9" }}>MADE IN</div>
             <div style={{ fontSize: 64, fontWeight: 700 }}>SIX SEASON</div>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.15, maxWidth: 940 }}>
             Connecting Bangladeshi manufacturers to global markets
           </div>
-          <div style={{ fontSize: 30, color: "#d5ede3" }}>
+          <div style={{ fontSize: 30, color: "#dcebe4" }}>
             From Bangladesh to the world. Demonstration site with sample data.
           </div>
         </div>

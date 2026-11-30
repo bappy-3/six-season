@@ -167,12 +167,12 @@ function EditorForm({
               <Button variant="outline" onClick={() => save(product ? undefined : "draft")}>
                 Save draft
               </Button>
-              <Button variant="secondary" onClick={() => save("pending")}>
+              <Button onClick={() => save("pending")}>
                 Submit for review
               </Button>
             </>
           ) : (
-            <Button variant="secondary" onClick={() => save()}>
+            <Button onClick={() => save()}>
               Save changes
             </Button>
           )}

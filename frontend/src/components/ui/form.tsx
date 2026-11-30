@@ -5,7 +5,7 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export const controlStyles =
-  "w-full rounded-sm border border-grey-300 bg-white px-3 text-base text-ink transition-colors placeholder:text-grey-400 hover:border-grey-400 focus:border-green-700 focus:outline-2 focus:outline-offset-0 focus:outline-green-700/30 disabled:cursor-not-allowed disabled:bg-grey-50 disabled:text-grey-500 aria-invalid:border-red-700 aria-invalid:focus:outline-red-700/30";
+  "w-full rounded-sm border border-grey-300 bg-white px-3.5 text-base text-ink transition-[border-color,background-color] duration-200 placeholder:text-grey-500 hover:border-grey-400 focus:border-green-700 focus:outline-3 focus:outline-offset-0 focus:outline-green-700/15 disabled:cursor-not-allowed disabled:bg-grey-50 disabled:text-grey-500 aria-invalid:border-red-700 aria-invalid:focus:outline-red-700/30";
 
 export interface FieldControlProps {
   id: string;
@@ -31,7 +31,7 @@ export function Field({ label, hint, error, required, optional, className, child
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      <label htmlFor={id} className="text-sm font-semibold text-grey-700">
+      <label htmlFor={id} className="text-sm font-medium text-grey-600">
         {label}
         {required ? (
           <span className="ml-0.5 text-red-700" aria-hidden="true">
@@ -62,7 +62,7 @@ export function Field({ label, hint, error, required, optional, className, child
 }
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(controlStyles, "h-11 sm:h-10", className)} {...props} />;
+  return <input className={cn(controlStyles, "h-11", className)} {...props} />;
 }
 
 export function Textarea({ className, rows = 4, ...props }: ComponentProps<"textarea">) {
@@ -72,7 +72,7 @@ export function Textarea({ className, rows = 4, ...props }: ComponentProps<"text
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
     <span className={cn("relative block", className)}>
-      <select className={cn(controlStyles, "h-11 appearance-none pr-9 sm:h-10")} {...props}>
+      <select className={cn(controlStyles, "h-11 appearance-none pr-9")} {...props}>
         {children}
       </select>
       <ChevronDown

@@ -18,7 +18,7 @@ export function PageHeader({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-extrabold">{title}</h1>
+        <h1 className="text-2xl font-bold">{title}</h1>
         {description ? <p className="mt-1 max-w-2xl text-grey-600">{description}</p> : null}
       </div>
       {children ? <div className="flex flex-wrap gap-2">{children}</div> : null}
@@ -77,7 +77,7 @@ export function StatTile({
         <span className="font-semibold text-grey-600">{label}</span>
         <Icon className="size-5 shrink-0 text-grey-400 group-hover:text-green-700" aria-hidden="true" />
       </span>
-      <span className="tabular mt-2 text-2xl font-extrabold [font-stretch:112%] sm:text-3xl">{value}</span>
+      <span className="tabular mt-2 text-2xl font-bold sm:text-3xl">{value}</span>
       {hint ? <span className="mt-1 text-sm text-grey-500">{hint}</span> : null}
     </Link>
   );

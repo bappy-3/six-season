@@ -77,7 +77,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
                     <span
                       className={cn(
                         "tabular grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs font-bold",
-                        active ? "bg-red-700 text-white" : "bg-white/15 text-white",
+                        active ? "bg-accent-700 text-white" : "bg-white/15 text-white",
                       )}
                     >
                       {value}

@@ -47,34 +47,34 @@ export function CategoryMenu() {
         aria-controls="category-panel"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-11 items-center gap-2 px-4 font-semibold text-white transition-colors xl:w-60 [&>svg:last-child]:xl:ml-auto",
-          open ? "bg-green-900" : "bg-green-700 hover:bg-green-800",
+          "flex h-10 items-center gap-2.5 rounded-sm px-4 font-semibold transition-colors duration-200 xl:w-64 [&>svg:last-child]:xl:ml-auto",
+          open ? "bg-green-900 text-white" : "bg-green-50 text-green-900 hover:bg-green-100",
         )}
       >
-        <LayoutGrid className="size-4.5" aria-hidden="true" />
+        <LayoutGrid className="size-4" aria-hidden="true" />
         All categories
         <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
       </button>
       <div
         id="category-panel"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-b border-grey-200 bg-white shadow-float"
+        className="absolute inset-x-0 top-full z-40 border-t border-grey-200 bg-white shadow-float"
       >
-        <ul className="container-page grid grid-cols-3 gap-x-8 gap-y-6 py-6">
+        <ul className="container-page grid grid-cols-3 gap-x-10 gap-y-8 py-8">
           {categories.map((category) => (
             <li key={category.slug} className="flex gap-3">
               <Image
                 src={category.image}
                 alt=""
-                width={88}
-                height={66}
-                className="h-16.5 w-22 shrink-0 rounded-sm object-cover"
+                width={112}
+                height={84}
+                className="h-21 w-28 shrink-0 rounded-md object-cover"
               />
               <div className="min-w-0">
                 <Link
                   href={`/products?category=${category.slug}`}
                   onClick={() => setOpen(false)}
-                  className="font-bold hover:text-red-700"
+                  className="font-display text-md font-bold transition-colors hover:text-green-700"
                 >
                   {category.name}
                 </Link>

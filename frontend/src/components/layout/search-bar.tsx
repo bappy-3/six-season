@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, LayoutGrid, Package, Search } from "lucide-react";
+import { Building2, ChevronDown, LayoutGrid, Package, Search } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
@@ -29,13 +29,12 @@ interface Suggestion {
 const groupIcons = { products: Package, suppliers: Building2, categories: LayoutGrid };
 
 interface SearchBarProps {
-  size?: "md" | "lg";
   defaultScope?: SearchScope;
   className?: string;
 }
 
 /** Marketplace search with a scope selector and suggestions across all record types. */
-export function SearchBar({ size = "md", defaultScope = "products", className }: SearchBarProps) {
+export function SearchBar({ defaultScope = "products", className }: SearchBarProps) {
   const router = useRouter();
   const [scope, setScope] = useState<SearchScope>(defaultScope);
   const [query, setQuery] = useState("");
@@ -134,8 +133,8 @@ export function SearchBar({ size = "md", defaultScope = "products", className }:
     >
       <div
         className={cn(
-          "flex w-full items-stretch rounded-sm border-2 border-red-700 bg-white focus-within:outline-3 focus-within:outline-red-700/20",
-          size === "lg" ? "h-13" : "h-11",
+          "flex w-full items-stretch rounded-md border border-grey-300 bg-grey-50 p-1 transition-[border-color,background-color,box-shadow] duration-200 focus-within:border-green-700 focus-within:bg-white focus-within:shadow-soft focus-within:outline-3 focus-within:outline-green-700/15",
+          "h-12",
         )}
       >
         <label className="relative hidden shrink-0 border-r border-grey-200 sm:block">
@@ -146,7 +145,7 @@ export function SearchBar({ size = "md", defaultScope = "products", className }:
               setScope(e.target.value as SearchScope);
               setActive(-1);
             }}
-            className="h-full rounded-l-xs bg-grey-50 pr-8 pl-3 text-base font-semibold text-grey-700 outline-offset-[-2px]"
+            className="h-full appearance-none rounded-sm bg-transparent pr-9 pl-3.5 text-base font-medium text-grey-700 outline-offset-[-2px]"
           >
             {scopes.map((s) => (
               <option key={s.value} value={s.value}>
@@ -154,6 +153,7 @@ export function SearchBar({ size = "md", defaultScope = "products", className }:
               </option>
             ))}
           </select>
+          <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-grey-500" aria-hidden="true" />
         </label>
         <input
           ref={inputRef}
@@ -175,20 +175,20 @@ export function SearchBar({ size = "md", defaultScope = "products", className }:
           aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
           autoComplete="off"
           enterKeyHint="search"
-          className="min-w-0 flex-1 rounded-l-xs bg-transparent px-3 text-base text-ink outline-none placeholder:text-grey-400"
+          className="min-w-0 flex-1 rounded-sm bg-transparent px-3 text-base text-ink outline-none placeholder:text-grey-500"
         />
         <button
           type="submit"
-          className="flex shrink-0 items-center gap-2 bg-red-700 px-3.5 font-semibold text-white hover:bg-red-800 sm:px-5"
+          className="flex shrink-0 items-center gap-2 rounded-sm bg-green-700 px-3.5 font-semibold text-white transition-colors hover:bg-green-900 sm:px-6"
         >
-          <Search className="size-4.5" aria-hidden="true" />
+          <Search className="size-4" aria-hidden="true" />
           <span className="max-sm:sr-only">Search</span>
         </button>
       </div>
 
       <div
         className={cn(
-          "absolute inset-x-0 top-full z-40 mt-1 max-h-[min(26rem,60vh)] overflow-y-auto rounded-md border border-grey-200 bg-white py-1 text-left shadow-float",
+          "absolute inset-x-0 top-full z-40 mt-2 max-h-[min(26rem,60vh)] overflow-y-auto rounded-lg bg-white py-2 text-left shadow-float ring-1 ring-ink/5",
           !expanded && "hidden",
         )}
       >
@@ -217,7 +217,7 @@ export function SearchBar({ size = "md", defaultScope = "products", className }:
                     <Image src={s.image} alt="" width={40} height={40} className="size-10 rounded-xs object-cover" />
                   ) : (
                     <span className="grid size-10 place-items-center rounded-xs bg-grey-100 text-grey-500">
-                      <Icon className="size-4.5" aria-hidden="true" />
+                      <Icon className="size-4" aria-hidden="true" />
                     </span>
                   )}
                   <span className="min-w-0">

@@ -201,7 +201,7 @@ export function AdminSuppliers() {
                 <Button variant="danger" onClick={() => decide(application, "rejected")}>
                   Reject application
                 </Button>
-                <Button variant="secondary" onClick={() => decide(application, "approved")}>
+                <Button onClick={() => decide(application, "approved")}>
                   Approve application
                 </Button>
               </>

@@ -38,7 +38,6 @@ export function SupplierVerification() {
           <div className="mt-4 flex flex-wrap gap-2">
             {supplier.status === "demo-verified" || supplier.status === "unverified" ? (
               <Button
-                variant="secondary"
                 onClick={() => {
                   demoActions.updateSupplier(supplier.id, { status: "under-review" });
                   toast({

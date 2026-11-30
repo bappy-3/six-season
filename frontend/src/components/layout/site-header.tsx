@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Heart, Info, Menu, MessageSquare, Store } from "lucide-react";
+import { Heart, Menu, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,20 +16,17 @@ import { SearchBar } from "./search-bar";
 
 function UtilityBar() {
   return (
-    <div data-surface="dark" className="bg-green-950 text-green-100">
+    <div data-surface="dark" className="bg-green-950 text-green-200">
       <div className="container-page flex min-h-9 items-center justify-between gap-4 text-xs">
-        <p className="flex items-center gap-1.5 py-1.5">
-          <Info className="size-3.5 shrink-0 text-green-300" aria-hidden="true" />
-          <span>
-            <span className="font-semibold text-white">Demonstration site.</span> All companies, products and prices
-            are sample data.
-          </span>
+        <p className="py-1.5">
+          <span className="font-semibold text-white">Demonstration site.</span> All companies, products and prices are
+          sample data.
         </p>
         <nav aria-label="Workspaces" className="hidden md:block">
-          <ul className="flex items-center">
+          <ul className="-mr-3 flex items-center gap-1">
             {workspaceNav.map((item) => (
-              <li key={item.href} className="border-l border-white/20 first:border-l-0">
-                <Link href={item.href} className="block px-3 py-2 font-medium hover:text-white hover:underline">
+              <li key={item.href}>
+                <Link href={item.href} className="block rounded-xs px-3 py-2 font-medium transition-colors hover:text-white">
                   {item.label}
                 </Link>
               </li>
@@ -55,12 +52,12 @@ function HeaderAction({
   return (
     <Link
       href={href}
-      className="relative flex min-w-14 flex-col items-center gap-0.5 rounded-sm px-2 py-1.5 text-xs font-medium text-grey-600 hover:bg-grey-50 hover:text-ink"
+      className="relative flex min-w-15 flex-col items-center gap-1 rounded-sm px-2 py-1.5 text-xs font-medium text-grey-600 transition-colors hover:bg-grey-100 hover:text-green-800"
     >
       <Icon className="size-5" aria-hidden="true" />
       {label}
       {count > 0 ? (
-        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-red-700 px-1 text-[0.6875rem] font-bold text-white">
+        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-700 px-1 text-[0.6875rem] font-bold text-white">
           {count}
           <span className="sr-only"> items</span>
         </span>
@@ -73,7 +70,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
   const linkClass = (href: string) =>
     cn(
       "flex min-h-11 items-center rounded-sm px-3 font-semibold",
-      isActivePath(pathname, href) ? "bg-red-50 text-red-800" : "text-ink hover:bg-grey-50",
+      isActivePath(pathname, href) ? "bg-green-50 text-green-800" : "text-ink hover:bg-grey-50",
     );
   return (
     <Dialog open={open} onClose={onClose} placement="left" title="Menu">
@@ -87,7 +84,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
       >
         <ul>
           <li>
-            <Link href="/" className={cn(linkClass("/home"), pathname === "/" && "bg-red-50 text-red-800")}>
+            <Link href="/" className={cn(linkClass("/home"), pathname === "/" && "bg-green-50 text-green-800")}>
               Home
             </Link>
           </li>
@@ -147,7 +144,7 @@ export function SiteHeader() {
   return (
     <header className="relative z-30 bg-white">
       <UtilityBar />
-      <div className="container-page flex flex-wrap items-center gap-x-2 gap-y-2.5 py-3 xs:gap-x-4 lg:flex-nowrap lg:gap-x-5 lg:py-4 xl:gap-x-8">
+      <div className="container-page flex flex-wrap items-center gap-x-2 gap-y-3 py-3 xs:gap-x-4 lg:flex-nowrap lg:gap-x-6 lg:py-4 xl:gap-x-10">
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -160,7 +157,6 @@ export function SiteHeader() {
         <Logo />
         <SearchBar
           key={pathname}
-          size="lg"
           defaultScope={pathname.startsWith("/suppliers") ? "suppliers" : "products"}
           className="order-last min-w-0 basis-full lg:order-none lg:max-w-3xl lg:flex-1 lg:basis-0"
         />
@@ -169,14 +165,13 @@ export function SiteHeader() {
           <div className="max-sm:hidden">
             <HeaderAction href="/buyer/inquiries" label="Inquiries" icon={MessageSquare} count={openInquiries} />
           </div>
-          <ButtonLink href="/rfq" className="ml-1 max-lg:hidden xl:ml-2">
-            <FileText className="size-4" aria-hidden="true" />
+          <ButtonLink href="/rfq" size="lg" className="ml-1 max-lg:hidden xl:ml-3">
             Post an RFQ
           </ButtonLink>
         </div>
       </div>
-      <div className="relative border-y border-grey-200 max-lg:hidden">
-        <div className="container-page flex items-center gap-2">
+      <div className="relative border-b border-grey-200 max-lg:hidden">
+        <div className="container-page flex items-center gap-4">
           <CategoryMenu key={pathname} />
           <nav aria-label="Primary">
             <ul className="flex">
@@ -188,8 +183,12 @@ export function SiteHeader() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-11 items-center border-b-2 px-3.5 font-semibold transition-colors",
-                        active ? "border-red-700 text-red-700" : "border-transparent text-grey-700 hover:text-red-700",
+                        "relative flex h-12 items-center px-3.5 font-medium transition-colors duration-200",
+                        // The rule grows out from the centre on hover and stays for the current section.
+                        "after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-green-700 after:transition-transform after:duration-200",
+                        active
+                          ? "text-green-800 after:scale-x-100"
+                          : "text-grey-700 after:scale-x-0 hover:text-green-800 hover:after:scale-x-100",
                       )}
                     >
                       {item.label}
@@ -201,9 +200,8 @@ export function SiteHeader() {
           </nav>
           <Link
             href="/supplier/register"
-            className="ml-auto flex h-11 items-center gap-2 font-semibold text-green-700 hover:text-green-900 hover:underline"
+            className="ml-auto flex h-12 items-center font-semibold text-green-800 underline-offset-4 transition-colors hover:text-green-950 hover:underline"
           >
-            <Store className="size-4.5" aria-hidden="true" />
             Register as a supplier
           </Link>
         </div>

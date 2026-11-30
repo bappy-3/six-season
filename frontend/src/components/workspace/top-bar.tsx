@@ -44,7 +44,7 @@ function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
       aria-current={current ? "page" : undefined}
       className={cn(
         "group flex h-full min-w-0 items-start gap-3 border-b-3 px-4 py-3 sm:px-5",
-        current ? "border-red-700 bg-red-50/60" : "border-transparent hover:bg-grey-50",
+        current ? "border-green-700 bg-green-50" : "border-transparent hover:bg-grey-50",
       )}
     >
       <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-sm bg-green-50 text-green-700 max-xl:hidden">
@@ -54,7 +54,7 @@ function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
         <span className="block text-sm font-semibold text-grey-600">{label}</span>
         <span
           className={cn(
-            "tabular block font-extrabold [font-stretch:112%]",
+            "tabular block font-bold",
             numeric ? "text-2xl leading-8" : "text-md leading-8 text-green-800",
           )}
         >

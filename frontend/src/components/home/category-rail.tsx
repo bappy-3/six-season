@@ -48,16 +48,16 @@ export function CategoryRail({ className }: { className?: string }) {
   return (
     <div
       ref={root}
-      className={cn("relative lg:rounded-md lg:border lg:border-grey-200 lg:bg-white", className)}
+      className={cn("relative flex min-w-0 flex-col", className)}
       onPointerLeave={(event) => event.pointerType === "mouse" && hover(null)}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenSlug(null);
       }}
     >
-      <h2 className="mb-3 text-lg font-bold lg:mb-0 lg:border-b lg:border-grey-200 lg:px-3 lg:py-2.5 lg:text-md">
+      <h2 className="mt-2 mb-3 text-lg font-semibold lg:mt-0 lg:mb-1 lg:flex lg:h-10 lg:items-center lg:px-4 lg:text-base">
         Categories
       </h2>
-      <ul aria-label="Browse export categories" className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:block">
+      <ul aria-label="Browse export categories" className="grid grid-cols-3 gap-x-3 gap-y-4 sm:grid-cols-6 lg:flex lg:flex-col lg:gap-1">
         {categories.map((category) => {
           const listed = products.filter((p) => p.category === category.slug);
           const open = openSlug === category.slug;
@@ -65,27 +65,30 @@ export function CategoryRail({ className }: { className?: string }) {
             <li
               key={category.slug}
               onPointerEnter={(event) => event.pointerType === "mouse" && hover(category.slug)}
-              className={cn("lg:flex lg:items-center lg:border-b lg:border-grey-100 lg:last:border-0", open && "lg:bg-green-50")}
+              className={cn(
+                "rounded-md transition-colors duration-200 lg:flex lg:h-19 lg:items-center lg:hover:bg-white",
+                open && "lg:bg-white",
+              )}
             >
               <Link
                 href={`/products?category=${category.slug}`}
-                className="group flex h-full min-w-0 flex-1 flex-col overflow-hidden rounded-md border border-grey-200 bg-white lg:flex-row lg:items-center lg:gap-3 lg:rounded-none lg:border-0 lg:bg-transparent lg:py-2.5 lg:pl-3"
+                className="group flex h-full min-w-0 flex-1 flex-col gap-2 rounded-md lg:flex-row lg:items-center lg:gap-3 lg:pr-0 lg:pl-4"
               >
-                <span className="relative block aspect-4/3 w-full shrink-0 overflow-hidden bg-grey-100 lg:size-11 lg:rounded-sm">
+                <span className="relative block aspect-square w-full shrink-0 overflow-hidden rounded-md bg-grey-100 lg:size-12">
                   <Image
                     src={category.image}
                     alt=""
                     fill
                     loading="eager"
-                    sizes="(min-width: 64rem) 3rem, (min-width: 40rem) 16vw, 33vw"
-                    className="object-cover"
+                    sizes="(min-width: 64rem) 4rem, (min-width: 40rem) 16vw, 33vw"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </span>
-                <span className="min-w-0 px-2 py-1.5 lg:p-0">
-                  <span className="block text-sm leading-tight font-bold group-hover:text-red-700 lg:text-base">
+                <span className="min-w-0">
+                  <span className="block text-sm leading-5 font-medium transition-colors group-hover:text-green-700 lg:text-base">
                     {category.name}
                   </span>
-                  <span className="tabular mt-0.5 block text-xs text-grey-500">
+                  <span className="tabular block text-xs leading-5 text-grey-500">
                     {listed.length} {listed.length === 1 ? "listing" : "listings"}
                   </span>
                 </span>
@@ -100,7 +103,7 @@ export function CategoryRail({ className }: { className?: string }) {
                   clearTimeout(timer.current);
                   setOpenSlug(open ? null : category.slug);
                 }}
-                className="mr-1 grid size-9 shrink-0 place-items-center rounded-sm text-grey-500 hover:bg-white hover:text-ink max-lg:hidden"
+                className="mr-2.5 grid size-7 shrink-0 place-items-center rounded-sm text-grey-400 transition-colors hover:bg-green-50 hover:text-green-800 max-lg:hidden"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </button>
@@ -108,30 +111,30 @@ export function CategoryRail({ className }: { className?: string }) {
               <div
                 id={`rail-${category.slug}`}
                 hidden={!open}
-                className="absolute top-0 left-full z-20 min-h-full w-[34rem] rounded-r-md border border-grey-200 bg-white p-5 shadow-float max-lg:hidden"
+                className="absolute top-0 left-full z-20 ml-1 min-h-full w-[38rem] rounded-lg bg-white p-6 shadow-float ring-1 ring-ink/5 max-lg:hidden"
               >
-                <p className="text-lg font-bold">{category.name}</p>
+                <p className="font-display text-lg font-semibold">{category.name}</p>
                 <p className="mt-0.5 text-sm text-grey-600">{category.summary}</p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-6">
                   {category.subcategories.map((sub) => (
                     <li key={sub}>
                       <Link
                         href={`/products?category=${category.slug}&sub=${encodeURIComponent(sub)}`}
-                        className="block py-1.5 font-medium text-grey-700 hover:text-green-700 hover:underline"
+                        className="block py-1.5 font-medium text-grey-700 underline-offset-4 transition-colors hover:text-green-700 hover:underline"
                       >
                         {sub}
                       </Link>
                     </li>
                   ))}
                 </ul>
-                <ul className="mt-4 grid grid-cols-3 gap-3 border-t border-grey-100 pt-4">
+                <ul className="mt-5 grid grid-cols-3 gap-4 border-t border-grey-100 pt-5">
                   {listed.slice(0, 3).map((product) => (
                     <li key={product.id}>
                       <Link href={`/products/${product.slug}`} className="group block">
-                        <span className="relative block aspect-4/3 overflow-hidden rounded-sm bg-grey-100">
+                        <span className="relative block aspect-square overflow-hidden rounded-md bg-grey-100">
                           <Image src={product.images[0] ?? ""} alt="" fill sizes="10rem" className="object-cover" />
                         </span>
-                        <span className="mt-1.5 line-clamp-2 text-sm font-semibold group-hover:text-red-700">
+                        <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:text-green-700">
                           {product.name}
                         </span>
                         <span className="tabular block text-xs text-grey-500">{formatPriceRange(product)}</span>
@@ -144,6 +147,14 @@ export function CategoryRail({ className }: { className?: string }) {
           );
         })}
       </ul>
+      {/* Sits on the same baseline as the foot of the neighbouring columns. */}
+      <Link
+        href="/products"
+        className="mt-auto flex h-12 items-center justify-between rounded-md pr-4 pl-4 font-semibold text-green-800 transition-colors hover:bg-white max-lg:hidden"
+      >
+        All {products.length} listings
+        <ChevronRight className="size-4" aria-hidden="true" />
+      </Link>
     </div>
   );
 }

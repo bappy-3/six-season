@@ -4,12 +4,12 @@
  */
 export const photoCredits = [
   {
-    file: "hero-port.webp",
-    title: "Stacking Intermodal container in Port of Chittagong (11)",
-    author: "Moheen Reeyad",
+    file: "hero-dusk.webp",
+    title: "Chittagong Port",
+    author: "Ashfaque Faruquee",
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    source: "https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(11).jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Chittagong_Port.jpg",
   },
   {
     file: "dhaka.webp",

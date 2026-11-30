@@ -71,7 +71,7 @@ export function SupplierDirectory() {
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Suppliers" }]} />
       <div ref={top} className="mt-2 flex scroll-mt-4 flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold sm:text-3xl">Suppliers</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">Suppliers</h1>
           <p className="mt-1 max-w-2xl text-grey-600">
             Fictional sample manufacturers and trading companies across Bangladesh.
           </p>
@@ -86,7 +86,7 @@ export function SupplierDirectory() {
           <div className="mb-3 flex items-center justify-between border-b-2 border-ink pb-2">
             <h2 className="text-md font-bold">Filters</h2>
             {chips.length ? (
-              <button type="button" onClick={() => update(cleared)} className="text-sm font-semibold text-red-700 hover:underline">
+              <button type="button" onClick={() => update(cleared)} className="text-sm font-semibold text-green-700 hover:underline">
                 Clear all
               </button>
             ) : null}
@@ -112,7 +112,7 @@ export function SupplierDirectory() {
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               Filters
               {filterCount > 0 ? (
-                <span className="tabular grid size-5 place-items-center rounded-full bg-red-700 text-xs text-white">
+                <span className="tabular grid size-5 place-items-center rounded-full bg-green-700 text-xs text-white">
                   {filterCount}
                 </span>
               ) : null}
