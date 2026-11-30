@@ -47,7 +47,7 @@ export function CategoryMenu() {
         aria-controls="category-panel"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-11 items-center gap-2 px-4 font-semibold text-white transition-colors",
+          "flex h-11 items-center gap-2 px-4 font-semibold text-white transition-colors xl:w-60 [&>svg:last-child]:xl:ml-auto",
           open ? "bg-green-900" : "bg-green-700 hover:bg-green-800",
         )}
       >

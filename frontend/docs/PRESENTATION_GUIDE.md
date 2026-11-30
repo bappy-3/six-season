@@ -17,14 +17,14 @@ About 12 minutes. Present on a laptop or desktop at 1280 px or wider.
 
 | # | Show | Do | Point to make |
 | - | ---- | -- | ------------- |
-| 1 | Homepage | Open **All categories**, then switch a featured-product tab | Six export industries, information-dense but ordered |
+| 1 | Homepage | Open the arrow beside a category, switch a featured-product tab, then scroll to the sourcing map | Six export industries, information-dense but ordered, rooted in real places |
 | 2 | Search | Type `jute` in the header search | One search across products, suppliers and categories |
 | 3 | Products | Filter **Leather Products**, **Dhaka**, **Up to 500 units**; switch to list view | Buyers shortlist on the figures that matter |
 | 4 | Product page | Open **Leather Wallets**; step through photos, show price breaks; save it | Everything a buyer asks before contacting a factory |
 | 5 | Supplier profile | Open **Borsha Jute Works** | Capacity, export markets, quality steps, clear verification wording |
 | 6 | RFQ | **Post an RFQ**, type `Printed jute gift bags`, category Jute, **Fill sample details**, send | A guided request in under a minute |
 | 7 | Supplier center | **Leads** → **Send quotation** on the new request | The supplier sees demand and answers it |
-| 8 | Buyer center | **RFQs** → open the request | The quote appears for the buyer to compare |
+| 8 | Buyer center | Point to the top bar figures and bell, then **RFQs** → open the request | The quote appears for the buyer to compare |
 | 9 | Listing loop | Supplier center → **Add product** → submit for review | Suppliers manage their own catalogue |
 | 10 | Admin | **Products** → **Publish** it, then find it in the marketplace | The marketplace team controls quality |
 | 11 | Onboarding | **Register as a supplier** → **Fill all with sample data** → submit; show it in Admin → Suppliers | Six-step onboarding that feeds moderation |

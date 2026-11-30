@@ -95,3 +95,19 @@ All photographs in `public/images/catalog` were published under CC0 or marked pu
 | wallet-3.webp | [2015_09_24_Luxury_Leather_Africa_JPEG_RESIZED_0028](https://www.flickr.com/photos/132740829@N02/21692845261) | flickr | pdm |
 | yarn-ball-1.webp | [Untitled](https://www.rawpixel.com/image/5952003/free-public-domain-cc0-photo) | rawpixel | cc0 |
 | yarn-ball-2.webp | [Untitled](https://www.rawpixel.com/image/5951411/free-public-domain-cc0-photo) | rawpixel | cc0 |
+
+## Place photographs
+
+Files in `public/images/places` come from Wikimedia Commons. Unlike the catalogue photographs, most are licensed under Creative Commons Attribution licences, so their credit must stay visible: the About page shows it. Files were cropped, resized and converted to WebP; the adapted images remain under the same licence. The Gazipur tile uses a photograph of a Bangladeshi sewing floor whose exact district is not recorded.
+
+| File | Original title | Author | Licence |
+| --- | --- | --- | --- |
+| hero-port.webp | [Stacking Intermodal container in Port of Chittagong (11)](https://commons.wikimedia.org/wiki/File:Stacking_Intermodal_container_in_Port_of_Chittagong_(11).jpg) | Moheen Reeyad | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| dhaka.webp | [Dhaka 14th March (32624769393)](https://commons.wikimedia.org/wiki/File:Dhaka_14th_March_(32624769393).jpg) | ASaber91 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| gazipur.webp | [Working conditions of Garment workers in Bangladesh](https://commons.wikimedia.org/wiki/File:Working_conditions_of_Garment_workers_in_Bangladesh.jpg) | Fahad Faisal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| narayanganj.webp | [Cargo vessels and barges on the Shitalakshya River, Bangladesh 01](https://commons.wikimedia.org/wiki/File:Cargo_vessels_and_barges_on_the_Shitalakshya_River,_Bangladesh_01.jpg) | A S M Jobaer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| chattogram.webp | [PORT CTG TAZMEEM](https://commons.wikimedia.org/wiki/File:PORT_CTG_TAZMEEM.JPG) | Tazmeem at English Wikipedia | Public domain |
+| sylhet.webp | [Lakkatura Tea Garden (Sylhet) in 2021.06](https://commons.wikimedia.org/wiki/File:Lakkatura_Tea_Garden_(Sylhet)_in_2021.06.jpg) | CAPTAIN RAJU | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| khulna.webp | [Rupsha river in Khulna - panoramio](https://commons.wikimedia.org/wiki/File:Rupsha_river_in_Khulna_-_panoramio.jpg) | sumon talukder | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+
+The map outline in `src/data/bangladesh-map.ts` is from [Natural Earth](https://www.naturalearthdata.com/) (public domain).

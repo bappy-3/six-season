@@ -51,6 +51,7 @@ export function RfqFlow() {
       initialName={params.get("name") ?? ""}
       initialQuantity={params.get("quantity") ?? ""}
       initialUnit={params.get("unit") ?? ""}
+      initialDestination={params.get("destination") ?? ""}
     />
   );
 }
@@ -63,9 +64,19 @@ interface RfqFormProps {
   initialName: string;
   initialQuantity: string;
   initialUnit: string;
+  initialDestination: string;
 }
 
-function RfqForm({ buyer, product, preferred, suppliers, initialName, initialQuantity, initialUnit }: RfqFormProps) {
+function RfqForm({
+  buyer,
+  product,
+  preferred,
+  suppliers,
+  initialName,
+  initialQuantity,
+  initialUnit,
+  initialDestination,
+}: RfqFormProps) {
   const [step, setStep] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [sentId, setSentId] = useState<string>();
@@ -80,7 +91,9 @@ function RfqForm({ buyer, product, preferred, suppliers, initialName, initialQua
       customization: "",
       quantity: product ? String(product.moq) : initialQuantity.replace(/\D/g, ""),
       unit,
-      destination: buyer.country,
+      destination: (destinationCountries as readonly string[]).includes(initialDestination)
+        ? initialDestination
+        : buyer.country,
       targetPrice: "",
       deliveryDate: "",
       name: buyer.name,

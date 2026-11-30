@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/home/section";
-import { verificationChecks } from "@/components/home/trust-section";
+import { verificationChecks } from "@/components/home/verification-checks";
+import { WhyBangladesh } from "@/components/home/why-bangladesh";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink } from "@/components/ui/button";
 import { img } from "@/data/categories";
+import { photoCredits } from "@/data/photo-credits";
 
 export const metadata: Metadata = {
   title: "About",
@@ -80,6 +82,8 @@ export default function AboutPage() {
         </ul>
       </Section>
 
+      <WhyBangladesh />
+
       <Section id="checks-title" title="Planned supplier checks" description="Described to show the intended process. None has been carried out for the sample companies." tone="mist">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {verificationChecks.map(({ icon: Icon, title, detail }) => (
@@ -101,6 +105,31 @@ export default function AboutPage() {
             </div>
           ))}
         </dl>
+      </Section>
+
+      <Section
+        id="photo-credits"
+        title="Photo credits"
+        description="Photographs of Bangladesh from Wikimedia Commons, cropped and resized. They illustrate places and do not show the sample companies."
+        tone="mist"
+      >
+        <ul className="max-w-3xl divide-y divide-grey-200 border-y border-grey-200 text-sm">
+          {photoCredits.map((credit) => (
+            <li key={credit.file} className="py-2">
+              <a href={credit.source} className="font-semibold underline underline-offset-2 hover:text-green-700">
+                {credit.title}
+              </a>{" "}
+              by {credit.author},{" "}
+              {credit.licenceUrl ? (
+                <a href={credit.licenceUrl} className="underline underline-offset-2 hover:text-green-700">
+                  {credit.licence}
+                </a>
+              ) : (
+                credit.licence
+              )}
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );
