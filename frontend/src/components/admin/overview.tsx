@@ -88,16 +88,16 @@ export function AdminOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <Panel title="Review queue" flush>
           {queue.length === 0 ? (
-            <p className="px-4 py-10 text-center text-grey-500">The queue is clear. Reset demo data to start again.</p>
+            <p className="px-5 py-10 text-center text-grey-500">The queue is clear. Reset demo data to start again.</p>
           ) : (
             <ul aria-label="Review queue">
               {queue.map((item) => (
-                <li key={item.key} className="flex flex-wrap items-center gap-3 border-b border-grey-100 px-4 py-3 last:border-0">
+                <li key={item.key} className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3.5 last:border-0">
                   <div className="min-w-0 flex-1 basis-56">
-                    <p className="text-xs font-semibold text-grey-500">{item.kind}</p>
+                    <p className="text-xs text-grey-500">{item.kind}</p>
                     <Link href={item.href} className="font-semibold hover:text-green-700 hover:underline">
                       {item.title}
                     </Link>
@@ -123,8 +123,8 @@ export function AdminOverview() {
         <Panel title="Recent activity" flush>
           <ol>
             {activity.map((a) => (
-              <li key={a.key} className="border-b border-grey-100 last:border-0">
-                <Link href={a.href} className="block px-4 py-2.5 hover:bg-grey-50">
+              <li key={a.key} className="border-b border-line last:border-0">
+                <Link href={a.href} className="block px-5 py-3 transition-colors hover:bg-canvas">
                   <span className="block">{a.text}</span>
                   <span className="tabular block text-xs text-grey-500">{formatDate(a.at)}</span>
                 </Link>

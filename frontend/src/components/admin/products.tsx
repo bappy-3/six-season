@@ -69,7 +69,7 @@ export function AdminProducts() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+      <div className="surface overflow-hidden py-1">
         <DataTable
           caption="Listings"
           rows={shown.slice(0, limit)}
@@ -81,7 +81,7 @@ export function AdminProducts() {
               primary: true,
               cell: (p) => (
                 <span className="flex items-center gap-3">
-                  <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-xs object-cover" />
+                  <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-sm object-cover" />
                   <span className="min-w-0">
                     <Link href={`/products/${p.slug}`} className="font-semibold hover:text-green-700 hover:underline">
                       {p.name}

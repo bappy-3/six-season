@@ -38,7 +38,7 @@ export function ColumnChart({ data, unit, title }: { data: ColumnDatum[]; unit: 
         <table className="w-full text-left text-sm">
           <caption className="sr-only">{title}</caption>
           <thead>
-            <tr className="border-b border-grey-200 text-grey-500">
+            <tr className="border-b border-line text-grey-500">
               <th scope="col" className="py-1.5 font-medium">
                 Month
               </th>
@@ -49,7 +49,7 @@ export function ColumnChart({ data, unit, title }: { data: ColumnDatum[]; unit: 
           </thead>
           <tbody className="tabular">
             {data.map((d) => (
-              <tr key={d.label} className="border-b border-grey-100">
+              <tr key={d.label} className="border-b border-line">
                 <th scope="row" className="py-1.5 font-normal">
                   {d.label}
                 </th>
@@ -117,7 +117,7 @@ export function ColumnChart({ data, unit, title }: { data: ColumnDatum[]; unit: 
           </div>
         </div>
       )}
-      <div className="mt-3 flex min-h-8 items-center justify-between gap-3 border-t border-grey-100 pt-2 text-xs text-grey-500">
+      <div className="mt-3 flex min-h-8 items-center justify-between gap-3 border-t border-line pt-3 text-xs text-grey-500">
         <p className="tabular">
           {shown.label}: {shown.value} {unit}
         </p>

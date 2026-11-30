@@ -21,7 +21,7 @@ export function AdminCategories() {
   return (
     <>
       <PageHeader title="Categories" description="Product groups used across the marketplace. Add groups to organise new listings." />
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-5 md:grid-cols-2">
         {categories.map((category) => (
           <li key={category.slug}>
             <CategoryCard
@@ -66,9 +66,9 @@ function CategoryCard({
   }
 
   return (
-    <section aria-label={category.name} className="flex h-full flex-col rounded-md border border-grey-200 bg-white p-4">
+    <section aria-label={category.name} className="surface flex h-full flex-col p-5">
       <div className="flex items-center gap-3">
-        <Image src={category.image} alt="" width={64} height={48} className="h-12 w-16 rounded-xs object-cover" />
+        <Image src={category.image} alt="" width={64} height={48} className="h-12 w-16 rounded-sm object-cover" />
         <div className="min-w-0">
           <h2 className="type-title">{category.name}</h2>
           <p className="tabular text-sm text-grey-500">
@@ -79,12 +79,12 @@ function CategoryCard({
           </p>
         </div>
       </div>
-      <ul className="mt-3 flex-1">
+      <ul className="mt-4 flex-1">
         {category.subcategories.map((sub) => {
           const count = listings.filter((p) => p.subcategory === sub).length;
           const removable = added.includes(sub) && count === 0;
           return (
-            <li key={sub} className="flex min-h-10 items-center justify-between gap-3 border-b border-grey-100">
+            <li key={sub} className="flex min-h-control-md items-center justify-between gap-3 border-b border-line">
               <span className="min-w-0 truncate">{sub}</span>
               <span className="flex items-center gap-1">
                 <span className="tabular text-sm text-grey-500">{count}</span>
@@ -106,8 +106,8 @@ function CategoryCard({
           );
         })}
       </ul>
-      <form onSubmit={submit} noValidate className="mt-3">
-        <label htmlFor={inputId} className="text-sm font-semibold text-grey-700">
+      <form onSubmit={submit} noValidate className="mt-5">
+        <label htmlFor={inputId} className="text-sm font-medium text-grey-600">
           New product group
         </label>
         <div className="mt-1 flex gap-2">

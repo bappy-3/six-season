@@ -30,12 +30,12 @@ source was searched for repeated and conflicting styles.
 | Supplier | `/supplier/leads` | `supplier/leads` | 6 | [x] |
 | Supplier | `/supplier/company` | `supplier/company` | 6 | [x] |
 | Supplier | `/supplier/verification` | `supplier/verification` | 6 | [x] |
-| Admin | `/admin` | `admin/overview` | 7 | [ ] |
-| Admin | `/admin/suppliers` | `admin/suppliers` | 7 | [ ] |
-| Admin | `/admin/products` | `admin/products` | 7 | [ ] |
-| Admin | `/admin/rfqs` | `admin/rfqs` | 7 | [ ] |
-| Admin | `/admin/categories` | `admin/categories` | 7 | [ ] |
-| Admin | `/admin/analytics` | `admin/analytics`, `charts/*` | 7 | [ ] |
+| Admin | `/admin` | `admin/overview` | 7 | [x] |
+| Admin | `/admin/suppliers` | `admin/suppliers` | 7 | [x] |
+| Admin | `/admin/products` | `admin/products` | 7 | [x] |
+| Admin | `/admin/rfqs` | `admin/rfqs` | 7 | [x] |
+| Admin | `/admin/categories` | `admin/categories` | 7 | [x] |
+| Admin | `/admin/analytics` | `admin/analytics`, `charts/*` | 7 | [x] |
 | Onboarding | `/supplier/register` | `forms/registration-wizard` | 8 | [ ] |
 | System | not found | `app/not-found` | 8 | [ ] |
 | System | error | `app/error` | 8 | [ ] |
@@ -76,7 +76,7 @@ system pages instead.
 | 11 | Dashboards stack three bars (title, figures, demo notice) before content (fixed) | `workspace/top-bar` | 3 |
 | 12 | Filter panels are headed by a heavy black rule; toolbars sit in grey boxes (fixed) | listing and directory | 4 |
 | 13 | Product and supplier detail pages use boxed grids and coloured side bars (fixed) | detail pages | 4 |
-| 14 | Dashboard pages are walls of bordered panels with ruled headers | buyer, supplier, admin | 5–7 |
+| 14 | Dashboard pages are walls of bordered panels with ruled headers (fixed) | buyer, supplier, admin | 5–7 |
 | 15 | Error and not-found pages carry none of the identity | system pages | 8 |
 
 ## Phases
