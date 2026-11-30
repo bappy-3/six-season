@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, PackageSearch, Send } from "lucide-react";
+import { FileText, Send } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Logo, SeasonMark } from "@/components/brand/logo";
 import { ProductCard } from "@/components/market/product-card";
@@ -229,7 +229,6 @@ export function Showcase() {
 
       <Section title="Empty state">
         <EmptyState
-          icon={PackageSearch}
           title="No products match these filters"
           description="Remove a filter or widen the minimum order quantity to see more listings."
         >

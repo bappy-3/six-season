@@ -64,7 +64,7 @@ export function Dialog({
         if (event.target === event.currentTarget) onClose();
       }}
       className={cn(
-        "max-w-none overflow-hidden bg-white p-0 shadow-float backdrop:bg-ink/55",
+        "max-w-none overflow-hidden bg-white p-0 text-ink shadow-float backdrop:bg-ink/55",
         placements[placement],
         className,
       )}
@@ -72,9 +72,9 @@ export function Dialog({
       {open ? (
         <div className={cn("flex flex-col", placement === "center" ? "max-h-[calc(100dvh-2rem)]" : "h-dvh")}>
           {/* Plain divs: a header element here would be announced as a page banner. */}
-          <div data-dialog-header className="flex items-start justify-between gap-4 border-b border-grey-200 px-5 py-4">
+          <div data-dialog-header className="flex items-start justify-between gap-4 border-b border-line px-6 py-4">
             <div className="min-w-0">
-              <h2 id={titleId} className="type-subheading">
+              <h2 id={titleId} className="type-subheading text-ink">
                 {title}
               </h2>
               {description ? <p className="mt-0.5 text-sm text-grey-500">{description}</p> : null}
@@ -85,12 +85,12 @@ export function Dialog({
               className="-mt-1.5 -mr-2 grid size-10 shrink-0 place-items-center rounded-sm text-grey-500 hover:bg-grey-100 hover:text-ink"
               aria-label="Close"
             >
-              <X className="size-5" aria-hidden="true" />
+              <X className="size-icon-lg" aria-hidden="true" />
             </button>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">{children}</div>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-5">{children}</div>
           {footer ? (
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-grey-200 bg-grey-25 px-5 py-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line bg-canvas px-6 py-4">
               {footer}
             </div>
           ) : null}

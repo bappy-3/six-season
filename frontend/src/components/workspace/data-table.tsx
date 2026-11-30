@@ -24,18 +24,18 @@ export function DataTable<T>({
   rowKey: (row: T) => string;
   empty?: string;
 }) {
-  if (rows.length === 0) return <p className="px-4 py-8 text-center text-grey-500">{empty}</p>;
+  if (rows.length === 0) return <p className="px-5 py-10 text-center text-grey-500">{empty}</p>;
 
   return (
     <table className="w-full text-left max-md:block">
       <caption className="sr-only">{caption}</caption>
       <thead className="max-md:sr-only">
-        <tr className="border-b border-grey-200 bg-grey-25">
+        <tr className="border-b border-line">
           {columns.map((column) => (
             <th
               key={column.header}
               scope="col"
-              className={cn("px-4 py-2 text-sm font-semibold text-grey-500", column.align === "right" && "text-right")}
+              className={cn("px-5 py-2.5 text-xs font-medium text-grey-500", column.align === "right" && "text-right")}
             >
               {column.header}
             </th>
@@ -44,13 +44,16 @@ export function DataTable<T>({
       </thead>
       <tbody className="max-md:block">
         {rows.map((row) => (
-          <tr key={rowKey(row)} className="border-b border-grey-100 last:border-0 max-md:block max-md:px-4 max-md:py-3">
+          <tr
+            key={rowKey(row)}
+            className="border-b border-grey-100 transition-colors last:border-0 hover:bg-grey-25 max-md:block max-md:px-5 max-md:py-4"
+          >
             {columns.map((column) => (
               <td
                 key={column.header}
                 data-label={column.header}
                 className={cn(
-                  "px-4 py-3 align-middle",
+                  "px-5 py-3.5 align-middle",
                   column.align === "right" && "md:text-right",
                   column.primary
                     ? "max-md:block max-md:px-0 max-md:pt-0 max-md:pb-2"

@@ -21,9 +21,9 @@ const variants: Record<ButtonVariant, string> = {
 
 /* Small buttons grow to a 40px touch target on narrow screens. */
 const sizes: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-3 text-sm sm:min-h-9",
-  md: "min-h-11 px-4 text-base",
-  lg: "min-h-12 px-6 text-base",
+  sm: "min-h-10 px-3 text-sm sm:min-h-control-sm",
+  md: "min-h-control-md px-4 text-base",
+  lg: "min-h-control-lg px-6 text-base",
 };
 
 export function buttonStyles(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {

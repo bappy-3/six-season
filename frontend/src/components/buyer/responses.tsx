@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, MessageSquare, Reply } from "lucide-react";
+import { FileText, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -53,7 +53,7 @@ export function BuyerResponses() {
     <>
       <PageHeader title="Supplier responses" description="Replies to your inquiries and quotes on your requests, newest first." />
       {responses.length === 0 ? (
-        <EmptyState icon={Reply} title="No responses yet" description="Send an inquiry or post a request to hear from suppliers.">
+        <EmptyState title="No responses yet" description="Send an inquiry or post a request to hear from suppliers.">
           <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
         </EmptyState>
       ) : (

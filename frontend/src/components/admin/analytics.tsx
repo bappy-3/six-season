@@ -1,6 +1,5 @@
 "use client";
 
-import { FileText, Inbox, Package, Percent } from "lucide-react";
 import { BarList, type BarDatum } from "@/components/charts/bar-list";
 import { ColumnChart } from "@/components/charts/column-chart";
 import { inquiryStatuses, PageHeader, Panel, StatGrid, StatTile } from "@/components/workspace/ui";
@@ -43,10 +42,10 @@ export function AdminAnalytics() {
       <PageHeader title="Analytics" description="Counts from the sample records, plus an invented six-month history. None of it is real activity." />
 
       <StatGrid>
-        <StatTile label="Published listings" value={published.length} hint={`${products.length} including unpublished`} href="/admin/products?status=published" icon={Package} />
-        <StatTile label="Inquiries" value={inquiries.length} hint={`${inquiries.filter((i) => i.status === "new").length} not yet answered`} href="/admin" icon={Inbox} />
-        <StatTile label="Requests for quotation" value={rfqs.length} hint={`${quoted} with at least one quote`} href="/admin/rfqs" icon={FileText} />
-        <StatTile label="RFQs with a quote" value={`${quoteRate}%`} hint="Share of all requests" href="/admin/rfqs" icon={Percent} />
+        <StatTile label="Published listings" value={published.length} hint={`${products.length} including unpublished`} href="/admin/products?status=published" />
+        <StatTile label="Inquiries" value={inquiries.length} hint={`${inquiries.filter((i) => i.status === "new").length} not yet answered`} href="/admin" />
+        <StatTile label="Requests for quotation" value={rfqs.length} hint={`${quoted} with at least one quote`} href="/admin/rfqs" />
+        <StatTile label="RFQs with a quote" value={`${quoteRate}%`} hint="Share of all requests" href="/admin/rfqs" />
       </StatGrid>
 
       <h2 className="mt-6 mb-3 type-subheading">Six-month trend (invented sample history)</h2>

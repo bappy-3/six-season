@@ -1,6 +1,5 @@
 "use client";
 
-import { Clock } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
 /** Bangladesh Standard Time is UTC+6 all year. */
@@ -32,8 +31,7 @@ export function DhakaClock() {
   const now = new Date(minute * 60_000);
 
   return (
-    <p className="flex shrink-0 items-center gap-2">
-      <Clock className="size-4.5 text-grey-400" aria-hidden="true" />
+    <p className="shrink-0 text-right">
       <span className="leading-tight">
         <span className="tabular block text-sm font-semibold whitespace-nowrap">
           Dhaka {day.format(now)} {time.format(now)}

@@ -311,7 +311,7 @@ export function RegistrationWizard() {
 
   const aside = (
     <div className="flex gap-2.5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-      <ShieldAlert className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
+      <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <p>Demonstration only. Use sample values and do not enter real registration numbers or documents.</p>
     </div>
   );

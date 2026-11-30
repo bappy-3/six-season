@@ -1,23 +1,11 @@
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-export function EmptyState({
-  icon: Icon,
-  title,
-  description,
-  children,
-}: {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  children?: ReactNode;
-}) {
+export function EmptyState({ title, description, children }: { title: string; description: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-md border border-dashed border-grey-300 bg-grey-25 px-6 py-14 text-center">
-      <Icon className="size-8 text-grey-400" aria-hidden="true" />
-      <h2 className="mt-3 type-subheading">{title}</h2>
-      <p className="mt-1 max-w-md text-grey-500">{description}</p>
-      {children ? <div className="mt-5 flex flex-wrap justify-center gap-2">{children}</div> : null}
+    <div className="flex flex-col items-center rounded-lg bg-canvas px-6 py-16 text-center ring-1 ring-line ring-inset">
+      <h2 className="type-subheading">{title}</h2>
+      <p className="mt-2 max-w-md text-grey-500">{description}</p>
+      {children ? <div className="mt-6 flex flex-wrap justify-center gap-2">{children}</div> : null}
     </div>
   );
 }

@@ -62,7 +62,7 @@ export function Field({ label, hint, error, required, optional, className, child
 }
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(controlStyles, "h-11", className)} {...props} />;
+  return <input className={cn(controlStyles, "h-control-md", className)} {...props} />;
 }
 
 export function Textarea({ className, rows = 4, ...props }: ComponentProps<"textarea">) {
@@ -72,7 +72,7 @@ export function Textarea({ className, rows = 4, ...props }: ComponentProps<"text
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
     <span className={cn("relative block", className)}>
-      <select className={cn(controlStyles, "h-11 appearance-none pr-9")} {...props}>
+      <select className={cn(controlStyles, "h-control-md appearance-none pr-9")} {...props}>
         {children}
       </select>
       <ChevronDown
