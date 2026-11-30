@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { RegistrationWizard } from "@/components/forms/registration-wizard";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
   title: "Register as a supplier",
@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 export default function SupplierRegisterPage() {
   return (
-    <div className="container-page py-5 lg:py-6">
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Register as a supplier" }]} />
-      <h1 className="mt-2 type-page">Register your company</h1>
-      <p className="mt-1 mb-6 max-w-2xl text-grey-600">
-        Six short steps to build the profile international buyers see. This demonstration submits nothing.
-      </p>
+    <div className="container-page py-6 pb-16 lg:py-8 lg:pb-20">
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Register as a supplier" }]}
+        title="Register your company"
+        description="Six short steps to build the profile international buyers see. This demonstration submits nothing."
+      />
       <RegistrationWizard />
     </div>
   );

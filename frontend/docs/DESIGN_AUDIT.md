@@ -36,9 +36,9 @@ source was searched for repeated and conflicting styles.
 | Admin | `/admin/rfqs` | `admin/rfqs` | 7 | [x] |
 | Admin | `/admin/categories` | `admin/categories` | 7 | [x] |
 | Admin | `/admin/analytics` | `admin/analytics`, `charts/*` | 7 | [x] |
-| Onboarding | `/supplier/register` | `forms/registration-wizard` | 8 | [ ] |
-| System | not found | `app/not-found` | 8 | [ ] |
-| System | error | `app/error` | 8 | [ ] |
+| Onboarding | `/supplier/register` | `forms/registration-wizard` | 8 | [x] |
+| System | not found | `app/not-found` | 8 | [x] |
+| System | error | `app/error` | 8 | [x] |
 
 Overlays: product editor, send quotation, supplier application, request drawer, reset
 confirmation, notifications, mobile menus, toasts and form errors.
@@ -77,7 +77,7 @@ system pages instead.
 | 12 | Filter panels are headed by a heavy black rule; toolbars sit in grey boxes (fixed) | listing and directory | 4 |
 | 13 | Product and supplier detail pages use boxed grids and coloured side bars (fixed) | detail pages | 4 |
 | 14 | Dashboard pages are walls of bordered panels with ruled headers (fixed) | buyer, supplier, admin | 5–7 |
-| 15 | Error and not-found pages carry none of the identity | system pages | 8 |
+| 15 | Error and not-found pages carry none of the identity (fixed) | system pages | 8 |
 
 ## Phases
 

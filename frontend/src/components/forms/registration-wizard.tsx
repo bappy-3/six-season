@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, FileUp, ShieldAlert, WandSparkles, X } from "lucide-react";
+import { CircleCheck, FileUp, WandSparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/form";
@@ -142,7 +142,7 @@ function ChoiceGroup({
   const errorId = `${name}-error`;
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className="text-sm font-semibold text-grey-700">
+      <legend className="text-sm font-medium text-grey-600">
         {legend}
         <span className="ml-0.5 text-danger-700" aria-hidden="true">
           *
@@ -177,7 +177,7 @@ function ChoiceGroup({
 /** Pretends to attach a file. Only its name is kept; nothing is read or uploaded. */
 function DocumentPicker({ label, value, onChange }: { label: string; value: string; onChange: (name: string) => void }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-grey-300 p-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-white p-4">
       <div className="min-w-0">
         <p className="font-semibold">{label}</p>
         <p className="truncate text-sm text-grey-500">{value || "No file chosen. Optional in this demonstration."}</p>
@@ -188,7 +188,7 @@ function DocumentPicker({ label, value, onChange }: { label: string; value: stri
           Remove<span className="sr-only"> {label}</span>
         </Button>
       ) : (
-        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-sm border border-grey-300 bg-white px-3 text-sm font-semibold focus-within:outline-2 focus-within:outline-green-600 hover:bg-grey-50 sm:min-h-8">
+        <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-sm border border-line-strong bg-white px-3 text-sm font-semibold transition-colors focus-within:outline-2 focus-within:outline-green-600 hover:bg-grey-50 sm:min-h-control-sm">
           <FileUp className="size-4" aria-hidden="true" />
           Choose file<span className="sr-only"> for {label}</span>
           <input
@@ -274,19 +274,19 @@ export function RegistrationWizard() {
 
   if (reference) {
     return (
-      <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg border border-grey-200 p-6 outline-none sm:p-8">
-        <CircleCheck className="size-12 text-green-700" aria-hidden="true" />
+      <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg bg-canvas p-6 outline-none sm:p-10">
+        <CircleCheck className="size-10 text-green-700" aria-hidden="true" />
         <h2 className="mt-3 type-page">Application recorded</h2>
         <p className="mt-2 text-grey-700">
           Reference <strong className="tabular">{reference}</strong> for {v.companyName}. This is a demonstration:
           nothing was submitted, no account was created and no document left your device.
         </p>
-        <h3 className="mt-6 font-semibold">What a live platform would do next</h3>
-        <ol className="mt-2 flex flex-col gap-2">
+        <h3 className="mt-8 type-title">What a live platform would do next</h3>
+        <ol className="mt-3 flex flex-col gap-3">
           {["Check the business and export documents", "Arrange a site or video visit", "Publish the profile once approved"].map(
             (item, i) => (
               <li key={item} className="flex items-center gap-3">
-                <span className="tabular grid size-7 shrink-0 place-items-center rounded-full bg-green-700 text-sm font-semibold text-white">
+                <span className="tabular grid size-7 shrink-0 place-items-center rounded-full bg-green-100 text-sm font-semibold text-green-900">
                   {i + 1}
                 </span>
                 {item}
@@ -310,8 +310,7 @@ export function RegistrationWizard() {
   }
 
   const aside = (
-    <div className="flex gap-2.5 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-      <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+    <div className="rounded-lg bg-amber-50 p-5 text-sm text-amber-800">
       <p>Demonstration only. Use sample values and do not enter real registration numbers or documents.</p>
     </div>
   );
