@@ -85,7 +85,7 @@ function CompanyForm({ supplier }: { supplier: Supplier }) {
   });
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="flex max-w-3xl flex-col gap-4">
+    <form ref={formRef} onSubmit={submit} noValidate className="flex max-w-3xl flex-col gap-5">
       <Panel title="Introduction">
         <div className="grid gap-4">
           <Field label="Headline" required error={form.errors.tagline}>
@@ -127,7 +127,7 @@ function CompanyForm({ supplier }: { supplier: Supplier }) {
       <Panel title="Export and contact">
         <div className="grid gap-4 sm:grid-cols-2">
           <fieldset className="sm:col-span-2">
-            <legend className="text-sm font-semibold text-grey-700">Export markets</legend>
+            <legend className="text-sm font-medium text-grey-600">Export markets</legend>
             <div className="mt-1 grid grid-cols-2 gap-x-4 sm:grid-cols-3">
               {exportRegions.map((region, i) => (
                 <Checkbox

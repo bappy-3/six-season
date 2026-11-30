@@ -12,7 +12,7 @@ const icons: Record<CheckState, { icon: typeof Clock; className: string }> = {
 export function VerificationChecklist({ status }: { status: VerificationStatus }) {
   const states = checkStates(status);
   return (
-    <ul className="divide-y divide-line border-y border-line">
+    <ul className="divide-y divide-line border-t border-line">
       {verificationItems.map((item, i) => {
         const state = states[i] ?? "not-submitted";
         const { icon: Icon, className } = icons[state];

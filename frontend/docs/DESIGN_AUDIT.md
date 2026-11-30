@@ -24,12 +24,12 @@ source was searched for repeated and conflicting styles.
 | Buyer | `/buyer/rfqs` | `buyer/rfqs` | 5 | [x] |
 | Buyer | `/buyer/responses` | `buyer/responses` | 5 | [x] |
 | Buyer | `/buyer/profile` | `buyer/profile` | 5 | [x] |
-| Supplier | `/supplier` | `supplier/overview` | 6 | [ ] |
-| Supplier | `/supplier/products` | `supplier/products`, `supplier/product-editor` | 6 | [ ] |
-| Supplier | `/supplier/inquiries` | `workspace/inquiry-workspace` | 6 | [ ] |
-| Supplier | `/supplier/leads` | `supplier/leads` | 6 | [ ] |
-| Supplier | `/supplier/company` | `supplier/company` | 6 | [ ] |
-| Supplier | `/supplier/verification` | `supplier/verification` | 6 | [ ] |
+| Supplier | `/supplier` | `supplier/overview` | 6 | [x] |
+| Supplier | `/supplier/products` | `supplier/products`, `supplier/product-editor` | 6 | [x] |
+| Supplier | `/supplier/inquiries` | `workspace/inquiry-workspace` | 6 | [x] |
+| Supplier | `/supplier/leads` | `supplier/leads` | 6 | [x] |
+| Supplier | `/supplier/company` | `supplier/company` | 6 | [x] |
+| Supplier | `/supplier/verification` | `supplier/verification` | 6 | [x] |
 | Admin | `/admin` | `admin/overview` | 7 | [ ] |
 | Admin | `/admin/suppliers` | `admin/suppliers` | 7 | [ ] |
 | Admin | `/admin/products` | `admin/products` | 7 | [ ] |

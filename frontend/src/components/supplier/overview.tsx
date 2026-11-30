@@ -31,8 +31,8 @@ export function SupplierOverview() {
         </ButtonLink>
       </PageHeader>
 
-      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="flex min-w-0 flex-col gap-4">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
           <Panel title="Recent buyer inquiries" action={{ label: "All inquiries", href: "/supplier/inquiries" }} flush>
             <DataTable
               caption="Recent buyer inquiries"
@@ -82,10 +82,10 @@ export function SupplierOverview() {
           </Panel>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-5">
           <Panel title="Verification" action={{ label: "Details", href: "/supplier/verification" }}>
             <VerificationBadge status={supplier.status} />
-            <p className="mt-2 text-sm text-grey-600">Illustrative status. No real checks have been carried out.</p>
+            <p className="mt-3 text-sm text-grey-500">Illustrative status. No real checks have been carried out.</p>
           </Panel>
           <Panel title="Views by listing (sample)">
             <BarList

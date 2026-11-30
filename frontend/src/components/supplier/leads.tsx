@@ -40,7 +40,7 @@ export function SupplierLeads() {
         </EmptyState>
       ) : (
         <>
-          <div className="mb-3">
+          <div className="mb-5">
             <Segmented<Filter>
               label="Filter leads"
               value={filter}
@@ -53,23 +53,23 @@ export function SupplierLeads() {
             />
           </div>
           {shown.length === 0 ? (
-            <p className="rounded-md border border-dashed border-grey-300 bg-white p-8 text-center text-grey-500">
+            <p className="surface p-10 text-center text-grey-500">
               Nothing in this group.
             </p>
           ) : (
-            <ul aria-label="Leads" className="flex flex-col gap-3">
+            <ul aria-label="Leads" className="flex flex-col gap-4">
               {shown.map((rfq) => {
                 const mine = quoteOf(rfq);
                 return (
                   <li key={rfq.id}>
-                    <article aria-label={rfq.productName} className="rounded-md border border-grey-200 bg-white p-4">
+                    <article aria-label={rfq.productName} className="surface p-5 sm:p-6">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 basis-72">
                           <h2 className="type-subheading">{rfq.productName}</h2>
                           <p className="tabular text-sm text-grey-500">
                             {rfq.id}, {categoryName(rfq.category)}, posted {formatDate(rfq.createdAt)}
                           </p>
-                          <p className="mt-2 max-w-2xl">{rfq.specifications}</p>
+                          <p className="mt-3 max-w-2xl">{rfq.specifications}</p>
                         </div>
                         {mine ? (
                           <Badge tone="green">
@@ -80,7 +80,7 @@ export function SupplierLeads() {
                           <Badge tone="amber">Awaiting your quote</Badge>
                         )}
                       </div>
-                      <dl className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-grey-100 pt-3 sm:grid-cols-4">
+                      <dl className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-4">
                         {[
                           ["Quantity", formatQuantity(rfq.quantity, rfq.unit)],
                           ["Destination", rfq.destination],
@@ -93,8 +93,8 @@ export function SupplierLeads() {
                           </div>
                         ))}
                       </dl>
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-grey-600">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-sm text-grey-500">
                           {mine
                             ? `Your quote: ${formatPrice(mine.unitPrice)} per ${rfq.unit}, ${mine.leadTimeDays} days.`
                             : `Buyer: ${rfq.contact.company}`}
