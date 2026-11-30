@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Tailwind's default palette is cleared so that only brand colours
- * can be used in the interface.
+ * Design tokens: the single source for colour, type, size, shape and depth.
+ * Tailwind's default palette is cleared so that only brand colours can be used.
+ * The rules for using them are in docs/DESIGN_SYSTEM.md.
  */
 @theme {
   --color-*: initial;
@@ -92,7 +93,32 @@
   --shadow-lift: 0 2px 4px rgb(23 37 31 / 0.04), 0 16px 32px -16px rgb(23 37 31 / 0.2);
   --shadow-float: 0 24px 48px -20px rgb(23 37 31 / 0.28), 0 2px 8px rgb(23 37 31 / 0.08);
 
+  /* Meaningful names for the neutrals used by surfaces and rules. */
+  --color-canvas: var(--color-grey-50);
+  --color-surface: var(--color-white);
+  --color-line: var(--color-grey-200);
+  --color-line-strong: var(--color-grey-300);
+
+  /* Control heights: inside cards and tables, standard, and primary actions. */
+  --spacing-control-sm: 2.25rem;
+  --spacing-control-md: 2.75rem;
+  --spacing-control-lg: 3rem;
+
+  /* Icon sizes: badges and metadata, controls, and navigation. */
+  --spacing-icon-sm: 0.875rem;
+  --spacing-icon-md: 1rem;
+  --spacing-icon-lg: 1.25rem;
+
+  --tracking-heading: -0.018em;
+  --tracking-title: -0.026em;
+
+  /* Phones are the base; these are the points where layouts change. */
   --breakpoint-xs: 30rem;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
 }
 
 @layer base {
@@ -114,12 +140,14 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.018em;
+    font-weight: 600;
+    letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
 
   h4 {
     font-family: var(--font-display);
+    font-weight: 600;
     letter-spacing: -0.008em;
   }
 
@@ -219,6 +247,83 @@
   @media (min-width: 80rem) {
     padding-inline: 2.5rem;
   }
+}
+
+/*
+ * Type roles. Headings larger than body text take one of these, so size, weight,
+ * line height and spacing cannot drift between pages. Body-size headings are semibold.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  @media (min-width: 40rem) {
+    font-size: var(--text-4xl);
+    line-height: 1.08;
+  }
+}
+
+/* The title of a page, in the marketplace and in every dashboard. */
+@utility type-page {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+}
+
+/* A section of a marketing page. */
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-title);
+  @media (min-width: 40rem) {
+    font-size: var(--text-3xl);
+    line-height: var(--text-3xl--line-height);
+  }
+}
+
+/* A major block within a page. */
+@utility type-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+}
+
+@utility type-subheading {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: var(--text-lg--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+}
+
+/* Titles of panels, cards and list entries. */
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+/* The sentence under a page or section title. */
+@utility type-lead {
+  font-size: var(--text-md);
+  line-height: var(--text-md--line-height);
+  color: var(--color-grey-500);
+}
+
+/* A raised white area on the canvas. Whitespace separates it; it needs no border. */
+@utility surface {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
 }
 
 @utility scrollbar-none {

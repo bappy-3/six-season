@@ -91,7 +91,7 @@ function InquiryFields({ supplier, product, products = [], buyer }: InquiryFormP
         role="status"
       >
         <CircleCheck className="size-8 text-green-700" aria-hidden="true" />
-        <h3 className="mt-2 text-lg font-bold">Inquiry recorded</h3>
+        <h3 className="mt-2 type-subheading">Inquiry recorded</h3>
         <p className="mt-1 text-grey-700">
           Reference <strong className="tabular">{sentId}</strong>. This is a demonstration, so nothing was sent to{" "}
           {supplier.name}. The inquiry is saved in this browser and appears in the buyer and supplier centers.

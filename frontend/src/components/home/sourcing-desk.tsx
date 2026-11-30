@@ -44,7 +44,7 @@ export function SourcingDesk({ className }: { className?: string }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-3 lg:max-xl:grid lg:max-xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]", className)}>
       <form onSubmit={submit} noValidate className="rounded-lg bg-white p-5 sm:p-6">
-        <h2 className="text-lg font-semibold">Request a quotation</h2>
+        <h2 className="type-subheading">Request a quotation</h2>
         <p className="mt-1 text-sm text-grey-500">Say what you need and let suppliers price it.</p>
         <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-3.5">
           <Field label="Product you are looking for" required error={errors.name} className="col-span-2">

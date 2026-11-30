@@ -14,7 +14,7 @@ export function RfqSteps() {
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="rfq-title" className="text-2xl font-semibold tracking-[-0.026em] sm:text-3xl">
+            <h2 id="rfq-title" className="type-section">
               Tell suppliers what you need
             </h2>
             <p className="mt-3 max-w-xl text-md text-green-100">
@@ -33,7 +33,7 @@ export function RfqSteps() {
                 {i + 1}
               </span>
               <div>
-                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
+                <h3 className="mt-4 type-subheading">{step.title}</h3>
                 <p className="mt-1 text-base text-green-200">{step.detail}</p>
               </div>
             </li>

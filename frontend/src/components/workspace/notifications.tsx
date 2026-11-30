@@ -54,7 +54,7 @@ export function Notifications({ notices, allHref }: { notices: Notice[]; allHref
         {count > 0 ? (
           <span
             aria-hidden="true"
-            className="tabular absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent-500 px-1 text-xs font-bold text-white"
+            className="tabular absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent-500 px-1 text-xs font-semibold text-white"
           >
             {count}
           </span>
@@ -66,7 +66,7 @@ export function Notifications({ notices, allHref }: { notices: Notice[]; allHref
         hidden={!open}
         className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-grey-200 bg-white sm:absolute sm:top-full sm:right-0 sm:bottom-auto sm:left-auto sm:mt-2 sm:w-96 sm:overflow-hidden sm:rounded-lg sm:border-0 sm:shadow-float sm:ring-1 sm:ring-ink/5"
       >
-        <p className="border-b border-grey-200 px-4 py-2.5 font-bold">Needs your attention</p>
+        <p className="border-b border-grey-200 px-4 py-2.5 font-semibold">Needs your attention</p>
         {count === 0 ? (
           <p className="px-4 py-6 text-center text-grey-500">Nothing is waiting for you.</p>
         ) : (

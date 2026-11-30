@@ -29,7 +29,7 @@ const sections = [
 function ProfileSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-grey-200 pt-6 first:border-t-0 first:pt-0">
-      <h2 id={`${id}-title`} className="text-xl font-bold">
+      <h2 id={`${id}-title`} className="type-heading">
         {title}
       </h2>
       <div className="mt-4">{children}</div>
@@ -98,7 +98,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
               <div className="flex items-start gap-4">
                 <SupplierMonogram name={supplier.name} className="size-16 text-lg sm:size-20 sm:text-2xl" />
                 <div className="min-w-0">
-                  <h1 className="text-2xl font-bold sm:text-3xl">{supplier.name}</h1>
+                  <h1 className="type-page">{supplier.name}</h1>
                   <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-grey-600">
                     <span>{supplier.type}</span>
                     <span className="flex items-center gap-1">
@@ -211,7 +211,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
             />
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               <div>
-                <h3 className="font-bold tracking-normal">Capabilities</h3>
+                <h3 className="font-semibold">Capabilities</h3>
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {supplier.capabilities.map((c) => (
                     <li key={c} className="flex items-start gap-2">
@@ -222,11 +222,11 @@ export function SupplierProfile({ slug }: { slug: string }) {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold tracking-normal">Quality steps</h3>
+                <h3 className="font-semibold">Quality steps</h3>
                 <ol className="mt-2 flex flex-col gap-2">
                   {supplier.qualityProcess.map((step, i) => (
                     <li key={step} className="flex items-start gap-2.5">
-                      <span className="tabular grid size-6 shrink-0 place-items-center rounded-full bg-green-700 text-xs font-bold text-white">
+                      <span className="tabular grid size-6 shrink-0 place-items-center rounded-full bg-green-700 text-xs font-semibold text-white">
                         {i + 1}
                       </span>
                       {step}
@@ -241,7 +241,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
             <div className="rounded-md border border-grey-200 p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-semibold">Share of output exported (sample figure)</p>
-                <p className="tabular text-xl font-bold text-green-800">{supplier.exportShare}%</p>
+                <p className="tabular text-xl font-semibold text-green-800">{supplier.exportShare}%</p>
               </div>
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-grey-100" aria-hidden="true">
                 <div className="h-full bg-green-700" style={{ width: `${supplier.exportShare}%` }} />
@@ -276,7 +276,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
         <aside aria-label="Contact" className="max-lg:hidden">
           <div className="sticky top-16 rounded-md border border-grey-200 p-4">
             <p className="text-xs text-grey-500">Contact person (sample)</p>
-            <p className="mt-1 text-md font-bold">{supplier.contact.name}</p>
+            <p className="mt-1 text-md font-semibold">{supplier.contact.name}</p>
             <p className="text-sm text-grey-600">{supplier.contact.role}</p>
             <dl className="mt-3 space-y-2 border-t border-grey-100 pt-3 text-sm">
               <div>
@@ -297,7 +297,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
 
       {related.length ? (
         <section aria-labelledby="related-title" className="container-page mt-12 border-t border-grey-200 pt-6">
-          <h2 id="related-title" className="text-xl font-bold">
+          <h2 id="related-title" className="type-heading">
             Other suppliers in these industries
           </h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

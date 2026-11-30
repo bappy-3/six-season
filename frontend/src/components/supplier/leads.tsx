@@ -65,7 +65,7 @@ export function SupplierLeads() {
                     <article aria-label={rfq.productName} className="rounded-md border border-grey-200 bg-white p-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="min-w-0 flex-1 basis-72">
-                          <h2 className="text-lg font-bold">{rfq.productName}</h2>
+                          <h2 className="type-subheading">{rfq.productName}</h2>
                           <p className="tabular text-sm text-grey-500">
                             {rfq.id}, {categoryName(rfq.category)}, posted {formatDate(rfq.createdAt)}
                           </p>

@@ -61,7 +61,7 @@ export function SupplierVerification() {
           </div>
         </Panel>
         <section aria-label="Checklist">
-          <h2 className="mb-2 text-md font-bold">Checklist</h2>
+          <h2 className="mb-2 type-title">Checklist</h2>
           <div className="rounded-md bg-white">
             <VerificationChecklist status={supplier.status} />
           </div>

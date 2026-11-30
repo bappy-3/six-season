@@ -75,7 +75,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
           <SaveButton productId={product.id} productName={product.name} className="absolute top-1.5 right-1.5" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-md font-bold sm:text-lg">
+          <h3 className="type-title sm:text-lg">
             <Link href={href} className="hover:text-green-700">
               {product.name}
             </Link>

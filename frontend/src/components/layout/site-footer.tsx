@@ -17,7 +17,7 @@ const seasons = [
 function Column({ title, items }: { title: string; items: NavItem[] }) {
   return (
     <nav aria-label={title}>
-      <h2 className="text-base font-bold text-white">{title}</h2>
+      <h2 className="text-base font-semibold text-white">{title}</h2>
       <ul className="mt-2">
         {items.map((item) => (
           <li key={item.href}>

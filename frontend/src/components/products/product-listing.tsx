@@ -91,7 +91,7 @@ export function ProductListing() {
       />
       <div ref={top} className="mt-2 flex scroll-mt-4 flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+          <h1 className="type-page">{title}</h1>
           <p className="mt-1 max-w-2xl text-grey-600">
             {category?.summary ?? "Sample listings from Bangladeshi suppliers. Prices are indicative FOB figures."}
           </p>
@@ -104,7 +104,7 @@ export function ProductListing() {
       <div className="mt-5 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
         <aside aria-label="Filters" className="max-lg:hidden">
           <div className="mb-3 flex items-center justify-between border-b-2 border-ink pb-2">
-            <h2 className="text-md font-bold">Filters</h2>
+            <h2 className="type-title">Filters</h2>
             {chips.length ? (
               <button type="button" onClick={() => update(cleared)} className="text-sm font-semibold text-green-700 hover:underline">
                 Clear all

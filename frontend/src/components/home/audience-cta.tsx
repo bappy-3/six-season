@@ -31,7 +31,7 @@ export function AudienceCta() {
     <section aria-labelledby="company-title" className="bg-grey-50 py-12 sm:py-16 lg:py-24">
       <div className="container-page">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
-          <h2 id="company-title" className="text-2xl leading-tight font-semibold tracking-[-0.028em] sm:text-3xl">
+          <h2 id="company-title" className="type-section">
             Connecting Bangladeshi manufacturers to global markets
           </h2>
           <div>
@@ -54,7 +54,7 @@ export function AudienceCta() {
                 <Image src={panel.image} alt="" fill sizes="(min-width: 48rem) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <h3 id={panel.id} className="text-xl font-semibold">
+                <h3 id={panel.id} className="type-heading">
                   {panel.title}
                 </h3>
                 <p className="mt-1.5 text-md text-grey-500">{panel.lead}</p>

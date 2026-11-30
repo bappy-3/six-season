@@ -97,7 +97,7 @@ export function InquiryWorkspace({ side }: { side: Side }) {
                     <span className="min-w-0 truncate text-sm font-semibold text-grey-600">{counterpart(inquiry)}</span>
                     <span className="tabular shrink-0 text-xs text-grey-500">{formatDate(inquiry.createdAt)}</span>
                   </span>
-                  <span className="mt-0.5 block truncate font-bold">{inquiry.subject}</span>
+                  <span className="mt-0.5 block truncate font-semibold">{inquiry.subject}</span>
                   <span className="mt-1.5 flex items-center justify-between gap-2">
                     <StatusBadge status={inquiryStatuses[inquiry.status]} />
                     <span className="tabular text-xs text-grey-500">{inquiry.id}</span>
@@ -173,7 +173,7 @@ function Conversation({
       <header className="border-b border-grey-200 p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold">{inquiry.subject}</h2>
+            <h2 className="type-subheading">{inquiry.subject}</h2>
             <p className="text-sm text-grey-600">
               {side === "buyer" ? (
                 supplier ? (

@@ -19,7 +19,7 @@ function Account({ identity }: { identity: Identity }) {
     <>
       <SupplierMonogram name={identity.name} className="size-10 text-base" />
       <span className="min-w-0 leading-tight">
-        <span className="block truncate font-bold">{identity.name}</span>
+        <span className="block truncate font-semibold">{identity.name}</span>
         <span className="block truncate text-xs text-grey-500">{identity.detail}</span>
       </span>
     </>
@@ -54,7 +54,7 @@ function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
         <span className="block text-sm font-semibold text-grey-600">{label}</span>
         <span
           className={cn(
-            "tabular block font-bold",
+            "tabular block font-semibold",
             numeric ? "text-2xl leading-8" : "text-md leading-8 text-green-800",
           )}
         >
@@ -90,7 +90,7 @@ export function WorkspaceTopBar({ workspace, onOpenMenu }: { workspace: Workspac
           <Logo className="lg:hidden" />
           <p className="min-w-0 leading-tight max-lg:hidden">
             <span className="block text-xs text-grey-500">{title}</span>
-            <span className="block truncate text-lg font-bold">{page}</span>
+            <span className="block truncate text-lg font-semibold">{page}</span>
           </p>
 
           <div className="ml-auto flex min-w-0 items-center gap-3 sm:gap-5">
@@ -110,7 +110,7 @@ export function WorkspaceTopBar({ workspace, onOpenMenu }: { workspace: Workspac
       </header>
 
       <section aria-label="Account at a glance" className="border-b border-grey-200 bg-white">
-        <p className="border-b border-grey-100 px-4 py-1.5 text-sm font-bold text-green-800 sm:px-6 lg:hidden">{title}</p>
+        <p className="border-b border-grey-100 px-4 py-1.5 text-sm font-semibold text-green-800 sm:px-6 lg:hidden">{title}</p>
         <ul
           aria-label="Account summary"
           // Values come from this browser's storage, so they are hidden until it has been read.

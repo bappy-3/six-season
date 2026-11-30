@@ -56,7 +56,7 @@ function Stepper({
               >
                 <span
                   className={cn(
-                    "tabular grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-bold",
+                    "tabular grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-semibold",
                     active && "border-green-700 bg-green-700 text-white",
                     done && "border-green-700 bg-green-700 text-white",
                     !active && !done && "border-grey-300 bg-white text-grey-500",
@@ -142,7 +142,7 @@ export function Wizard({
       >
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-grey-200 px-4 py-4 sm:px-6">
           <div>
-            <h2 ref={heading} tabIndex={-1} className="scroll-mt-4 text-xl font-bold outline-none">
+            <h2 ref={heading} tabIndex={-1} className="scroll-mt-4 type-heading outline-none">
               {step.title}
             </h2>
             <p className="mt-0.5 text-grey-600">{step.description}</p>
@@ -176,7 +176,7 @@ export function ReviewGroup({
   return (
     <section aria-label={title} className="rounded-md border border-grey-200">
       <div className="flex items-center justify-between gap-3 border-b border-grey-200 bg-grey-50 px-3 py-1.5">
-        <h3 className="font-bold tracking-normal">{title}</h3>
+        <h3 className="font-semibold">{title}</h3>
         <Button variant="ghost" size="sm" onClick={onEdit}>
           Edit<span className="sr-only"> {title.toLowerCase()}</span>
         </Button>

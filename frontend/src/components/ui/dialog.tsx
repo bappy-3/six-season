@@ -74,7 +74,7 @@ export function Dialog({
           {/* Plain divs: a header element here would be announced as a page banner. */}
           <div data-dialog-header className="flex items-start justify-between gap-4 border-b border-grey-200 px-5 py-4">
             <div className="min-w-0">
-              <h2 id={titleId} className="text-lg font-bold">
+              <h2 id={titleId} className="type-subheading">
                 {title}
               </h2>
               {description ? <p className="mt-0.5 text-sm text-grey-500">{description}</p> : null}

@@ -35,14 +35,14 @@ export function WhyChoose() {
       <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {reasons.map(({ title, text }) => (
           <li key={title}>
-            <h3 className="text-lg font-semibold">{title}</h3>
+            <h3 className="type-subheading">{title}</h3>
             <p className="mt-2 max-w-xs text-base text-grey-500">{text}</p>
           </li>
         ))}
       </ul>
 
       <div className="mt-14 rounded-lg bg-grey-50 p-5 sm:p-8 lg:mt-20 lg:p-10">
-        <h3 className="text-xl font-semibold">How supplier verification would work</h3>
+        <h3 className="type-heading">How supplier verification would work</h3>
         <p className="mt-2 max-w-3xl text-base text-grey-500">
           The live platform would check suppliers before marking them verified. In this demonstration no company has
           been checked, and every status is illustrative.

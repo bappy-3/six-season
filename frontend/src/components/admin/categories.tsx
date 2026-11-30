@@ -70,7 +70,7 @@ function CategoryCard({
       <div className="flex items-center gap-3">
         <Image src={category.image} alt="" width={64} height={48} className="h-12 w-16 rounded-xs object-cover" />
         <div className="min-w-0">
-          <h2 className="text-md font-bold">{category.name}</h2>
+          <h2 className="type-title">{category.name}</h2>
           <p className="tabular text-sm text-grey-500">
             <Link href={`/products?category=${category.slug}`} className="hover:text-green-700 hover:underline">
               {listings.length} listings

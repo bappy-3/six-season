@@ -18,7 +18,7 @@ export function Section({ title, description, link, tone = "white", id, children
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <div>
-            <h2 id={id} className="text-2xl font-semibold tracking-[-0.026em] sm:text-3xl">
+            <h2 id={id} className="type-section">
               {title}
             </h2>
             {description ? <p className="mt-3 max-w-xl text-md text-grey-500">{description}</p> : null}

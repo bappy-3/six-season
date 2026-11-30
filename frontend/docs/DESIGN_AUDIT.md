@@ -63,8 +63,8 @@ system pages instead.
 
 | # | Finding | Evidence | Fixed in |
 | - | ------- | -------- | -------- |
-| 1 | No named type roles. Headings use about 30 different class combinations | `h1`–`h4` class survey | 2 |
-| 2 | Headings are bold across the app but semibold on the home page | 78 uses of `font-bold` | 2 |
+| 1 | No named type roles (fixed). Headings use about 30 different class combinations | `h1`–`h4` class survey | 2 |
+| 2 | Headings are bold across the app but semibold on the home page (fixed) | 78 uses of `font-bold` | 2 |
 | 3 | The same bordered white box is rebuilt by hand about 25 times | `rounded-md border border-grey-200 bg-white` | 3 |
 | 4 | Public pages and dashboards each build their own page title block | `PageHeader` is workspace only | 3 |
 | 5 | Control heights vary: 32, 36, 40, 44 and 48 px with no rule | buttons, filters, segmented control | 2, 3 |
