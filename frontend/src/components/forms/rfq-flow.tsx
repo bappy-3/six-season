@@ -267,6 +267,7 @@ function RfqForm({
         onBack={() => setStep(step - 1)}
         onNext={next}
         submitLabel="Send request"
+        submitVariant="accent"
         formRef={formRef}
         aside={aside}
         action={

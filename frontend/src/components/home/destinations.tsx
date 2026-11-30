@@ -26,7 +26,7 @@ function BangladeshMap({ active }: { active: SupplierLocation | null }) {
       aria-label="Map of Bangladesh marking the six supplier districts and the seaports at Chattogram and Mongla"
       className="mx-auto h-auto w-full max-w-sm"
     >
-      <path d={outline} className="fill-green-100 stroke-green-300" strokeWidth="1.25" strokeLinejoin="round" />
+      <path d={outline} className="fill-grey-100 stroke-grey-400" strokeWidth="1.25" strokeLinejoin="round" />
       <PortMark {...points.Mongla} />
       <PortMark {...chattogramPort} />
       <text
@@ -43,8 +43,8 @@ function BangladeshMap({ active }: { active: SupplierLocation | null }) {
         const on = active === name;
         return (
           <g key={name}>
-            {on ? <circle cx={pin.x} cy={pin.y} r="15" className="fill-accent-600/25" /> : null}
-            <circle cx={pin.x} cy={pin.y} r={on ? 8 : 6} className="fill-accent-600 stroke-white" strokeWidth="2" />
+            {on ? <circle cx={pin.x} cy={pin.y} r="15" className="fill-accent-500/25" /> : null}
+            <circle cx={pin.x} cy={pin.y} r={on ? 8 : 6} className="fill-accent-500 stroke-white" strokeWidth="2" />
             <text
               x={pin.x + label.dx}
               y={pin.y + label.dy}
@@ -79,7 +79,7 @@ export function Destinations() {
           <BangladeshMap active={active} />
           <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 border-t border-grey-100 pt-3 text-xs text-grey-600">
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-accent-600" aria-hidden="true" />
+              <span className="size-2.5 rounded-full bg-accent-500" aria-hidden="true" />
               Supplier district
             </span>
             <span className="flex items-center gap-1.5">

@@ -32,12 +32,12 @@ export function BuyerRfqs() {
   return (
     <>
       <PageHeader title="Requests for quotation" description="Compare the quotes suppliers have sent for each request.">
-        <ButtonLink href="/rfq">Post an RFQ</ButtonLink>
+        <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
       </PageHeader>
 
       {mine.length === 0 ? (
         <EmptyState icon={FileText} title="No requests yet" description="Post a request and suppliers can quote on it.">
-          <ButtonLink href="/rfq">Post an RFQ</ButtonLink>
+          <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
         </EmptyState>
       ) : (
         <>

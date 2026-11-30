@@ -67,8 +67,10 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center gap-3 rounded-sm px-3 font-semibold transition-colors lg:min-h-10",
-                    active ? "bg-white text-green-900" : "hover:bg-white/10 hover:text-white",
+                    "relative flex min-h-11 items-center gap-3 rounded-sm px-3 font-semibold transition-colors lg:min-h-10",
+                    active
+                      ? "bg-white text-green-900 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-accent-500"
+                      : "hover:bg-white/10 hover:text-white",
                   )}
                 >
                   <Icon className="size-4.5 shrink-0" aria-hidden="true" />
@@ -77,7 +79,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
                     <span
                       className={cn(
                         "tabular grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs font-bold",
-                        active ? "bg-accent-700 text-white" : "bg-white/15 text-white",
+                        active ? "bg-accent-500 text-white" : "bg-white/15 text-white",
                       )}
                     >
                       {value}

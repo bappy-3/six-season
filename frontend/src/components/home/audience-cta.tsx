@@ -40,7 +40,7 @@ export function AudienceCta() {
               manufacturers and small businesses across the country into one place where international buyers can find
               them.
             </p>
-            <p className="mt-4 font-display text-lg font-semibold text-accent-700">Discover. Source. Connect. Export.</p>
+            <p className="mt-4 font-display text-lg font-semibold text-accent-600">Discover. Source. Connect. Export.</p>
           </div>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:mt-14 lg:gap-7">

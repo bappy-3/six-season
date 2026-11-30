@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonVariant } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 export interface WizardStep {
@@ -85,6 +85,8 @@ interface WizardProps {
   onBack: () => void;
   onNext: () => void;
   submitLabel: string;
+  /** Style of the final button. */
+  submitVariant?: ButtonVariant;
   formRef: React.Ref<HTMLFormElement>;
   /** Extra content under the progress list. */
   aside?: ReactNode;
@@ -102,6 +104,7 @@ export function Wizard({
   onBack,
   onNext,
   submitLabel,
+  submitVariant = "primary",
   formRef,
   aside,
   action,
@@ -151,7 +154,7 @@ export function Wizard({
           <Button variant="outline" size="lg" onClick={onBack} disabled={current === 0}>
             Back
           </Button>
-          <Button type="submit" size="lg">
+          <Button type="submit" size="lg" variant={last ? submitVariant : "primary"}>
             {last ? submitLabel : "Continue"}
           </Button>
         </div>

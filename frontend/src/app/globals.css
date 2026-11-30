@@ -21,24 +21,26 @@
   --color-green-950: #042b23;
 
   /*
-   * Terracotta: the accent, used sparingly. 500 is the brand swatch for marks and
-   * rules; 700 is dark enough to carry text.
+   * Flag red: the secondary brand colour, after the disc of the Bangladesh flag.
+   * It marks the quotation action, the current place, counts and chosen states.
+   * 500 carries white text, and reads as text on white and paper. Forest green
+   * stays the primary colour; large red surfaces are avoided.
    */
-  --color-accent-50: #fbf2ef;
-  --color-accent-100: #f4dfd8;
-  --color-accent-200: #e8c3b7;
-  --color-accent-300: #daa191;
-  --color-accent-500: #b96852;
-  --color-accent-600: #a45843;
-  --color-accent-700: #8e4a38;
+  --color-accent-50: #fdf1f2;
+  --color-accent-100: #fbdfe2;
+  --color-accent-200: #f5bcc2;
+  --color-accent-300: #ec8c96;
+  --color-accent-500: #d62839;
+  --color-accent-600: #bd1f30;
+  --color-accent-700: #9f1a29;
 
-  /* Red: errors and destructive actions only */
-  --color-red-50: #fdf2f2;
-  --color-red-200: #f3c1c5;
-  --color-red-700: #a3141f;
-  --color-red-800: #85101a;
+  /* Errors and destructive actions: the same family, in its darker steps. */
+  --color-danger-50: var(--color-accent-50);
+  --color-danger-200: var(--color-accent-200);
+  --color-danger-700: var(--color-accent-700);
+  --color-danger-800: #85141f;
 
-  /* Warm neutrals: page, surfaces and text */
+  /* Warm white and charcoal: page, surfaces and text */
   --color-grey-25: #fcfcfa;
   --color-grey-50: #f8f8f5;
   --color-grey-100: #f0f2ee;

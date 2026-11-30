@@ -24,7 +24,7 @@ export function Section({ title, description, link, tone = "white", id, children
             {description ? <p className="mt-3 max-w-xl text-md text-grey-500">{description}</p> : null}
           </div>
           {link ? (
-            <Link href={link.href} className="py-1 font-semibold text-green-800 underline decoration-green-200 decoration-2 underline-offset-8 transition-colors hover:decoration-green-700">
+            <Link href={link.href} className="py-1 font-semibold text-green-800 underline decoration-green-200 decoration-2 underline-offset-8 transition-colors hover:decoration-accent-500">
               {link.label}
             </Link>
           ) : null}

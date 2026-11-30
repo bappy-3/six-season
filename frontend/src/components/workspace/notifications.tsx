@@ -54,7 +54,7 @@ export function Notifications({ notices, allHref }: { notices: Notice[]; allHref
         {count > 0 ? (
           <span
             aria-hidden="true"
-            className="tabular absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent-700 px-1 text-xs font-bold text-white"
+            className="tabular absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent-500 px-1 text-xs font-bold text-white"
           >
             {count}
           </span>

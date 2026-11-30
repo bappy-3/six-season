@@ -63,7 +63,7 @@ export function FeaturedProducts() {
         role="tablist"
         aria-label="Product category"
         onKeyDown={onKeyDown}
-        className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0.5"
+        className="scrollbar-none -mx-4 flex gap-6 overflow-x-auto border-b border-grey-200 px-4 sm:mx-0 sm:px-0"
       >
         {tabs.map((t) => (
           <button
@@ -76,8 +76,9 @@ export function FeaturedProducts() {
             tabIndex={tab === t.value ? 0 : -1}
             onClick={() => setTab(t.value)}
             className={cn(
-              "min-h-10 shrink-0 rounded-sm px-4 font-medium whitespace-nowrap transition-colors duration-200",
-              tab === t.value ? "bg-green-900 text-white" : "bg-grey-50 text-grey-700 hover:bg-green-50 hover:text-green-900",
+              // The same current-place rule as the main navigation.
+              "min-h-11 shrink-0 border-b-2 font-medium whitespace-nowrap transition-colors duration-200",
+              tab === t.value ? "border-accent-500 text-ink" : "border-transparent text-grey-500 hover:border-grey-300 hover:text-ink",
             )}
           >
             {t.label}

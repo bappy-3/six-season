@@ -151,7 +151,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
               <SupplierLine supplier={supplier} />
             </div>
           ) : null}
-          <ButtonLink href={quoteHref} variant="secondary" size="sm" className="mt-3 w-full hover:border-green-700 hover:bg-green-700 hover:text-white">
+          <ButtonLink href={quoteHref} variant="secondary" size="sm" className="mt-3 w-full hover:border-accent-500 hover:bg-accent-500 hover:text-white">
             Request quote
             <span className="sr-only"> for {product.name}</span>
           </ButtonLink>

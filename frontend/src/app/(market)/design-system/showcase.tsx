@@ -18,9 +18,9 @@ import { usePublicProducts, usePublicSuppliers } from "@/lib/demo-store";
 const swatches = [
   { name: "Forest green", hex: "#075B46", className: "bg-green-700", use: "Brand and primary actions" },
   { name: "Deep green", hex: "#063B30", className: "bg-green-900", use: "Dark bands and footer" },
-  { name: "Terracotta", hex: "#B96852", className: "bg-accent-500", use: "Accent, used sparingly" },
-  { name: "Ink", hex: "#17251F", className: "bg-ink", use: "Text" },
-  { name: "Paper", hex: "#F8F8F5", className: "bg-grey-50 border border-grey-200", use: "Page background" },
+  { name: "Flag red", hex: "#D62839", className: "bg-accent-500", use: "Quotation action, current place, counts" },
+  { name: "Charcoal", hex: "#17251F", className: "bg-ink", use: "Text" },
+  { name: "Warm white", hex: "#F8F8F5", className: "bg-grey-50 border border-grey-200", use: "Page background" },
   { name: "Jute amber", hex: "#855709", className: "bg-amber-700", use: "Review notices" },
 ];
 
@@ -32,7 +32,7 @@ const typeScale = [
   { token: "xs / 12", className: "text-xs text-grey-500", sample: "Indicative price, FOB Chattogram" },
 ];
 
-const buttonVariants: ButtonVariant[] = ["primary", "secondary", "outline", "ghost", "danger"];
+const buttonVariants: ButtonVariant[] = ["primary", "accent", "secondary", "outline", "ghost", "danger"];
 const spacing = [1, 2, 3, 4, 6, 8, 12, 16];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -111,7 +111,7 @@ export function Showcase() {
             <div key={size} className="flex flex-wrap items-center gap-3">
               {buttonVariants.map((variant) => (
                 <Button key={variant} variant={variant} size={size}>
-                  {variant === "danger" ? "Reject listing" : variant === "primary" ? "Request quote" : "View profile"}
+                  {variant === "danger" ? "Reject listing" : variant === "accent" ? "Request quote" : variant === "primary" ? "Save changes" : "View profile"}
                 </Button>
               ))}
             </div>

@@ -11,7 +11,7 @@ const seasons = [
   { bangla: "শরৎ", name: "Shorot", meaning: "Early autumn", colour: "bg-grey-200" },
   { bangla: "হেমন্ত", name: "Hemonto", meaning: "Late autumn", colour: "bg-amber-200" },
   { bangla: "শীত", name: "Sheet", meaning: "Winter", colour: "bg-green-100" },
-  { bangla: "বসন্ত", name: "Boshonto", meaning: "Spring", colour: "bg-accent-200" },
+  { bangla: "বসন্ত", name: "Boshonto", meaning: "Spring", colour: "bg-accent-300" },
 ];
 
 function Column({ title, items }: { title: string; items: NavItem[] }) {

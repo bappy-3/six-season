@@ -90,7 +90,7 @@ export function InquiryWorkspace({ side }: { side: Side }) {
                   }}
                   className={cn(
                     "block w-full border-l-3 px-3 py-3 text-left hover:bg-grey-50",
-                    inquiry.id === active.id ? "border-l-green-700 lg:bg-grey-50" : "border-l-transparent",
+                    inquiry.id === active.id ? "border-l-accent-500 lg:bg-grey-50" : "border-l-transparent",
                   )}
                 >
                   <span className="flex items-center justify-between gap-2">

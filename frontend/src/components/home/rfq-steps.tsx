@@ -29,7 +29,7 @@ export function RfqSteps() {
         <ol className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {steps.map((step, i) => (
             <li key={step.title} className="border-t border-white/20 pt-6">
-              <span className="tabular grid size-10 place-items-center rounded-full border border-accent-300 font-display text-md font-semibold text-accent-100">
+              <span className="tabular grid size-10 place-items-center rounded-full border border-white/40 font-display text-md font-semibold text-white">
                 {i + 1}
               </span>
               <div>

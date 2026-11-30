@@ -88,7 +88,7 @@ export function SourcingDesk({ className }: { className?: string }) {
             )}
           </Field>
         </div>
-        <Button type="submit" size="lg" className="mt-5 w-full">
+        <Button type="submit" variant="accent" size="lg" className="mt-5 w-full">
           Continue request
         </Button>
       </form>
@@ -105,7 +105,7 @@ export function SourcingDesk({ className }: { className?: string }) {
                 <span className="block text-xs text-grey-500">{detail}</span>
               </span>
               <ChevronRight
-                className="size-4 shrink-0 text-grey-400 transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-green-700"
+                className="size-4 shrink-0 text-grey-400 transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-accent-600"
                 aria-hidden="true"
               />
             </Link>

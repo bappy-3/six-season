@@ -44,7 +44,7 @@ function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
       aria-current={current ? "page" : undefined}
       className={cn(
         "group flex h-full min-w-0 items-start gap-3 border-b-3 px-4 py-3 sm:px-5",
-        current ? "border-green-700 bg-green-50" : "border-transparent hover:bg-grey-50",
+        current ? "border-accent-500 bg-grey-50" : "border-transparent hover:bg-grey-50",
       )}
     >
       <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-sm bg-green-50 text-green-700 max-xl:hidden">

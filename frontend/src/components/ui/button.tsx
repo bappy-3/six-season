@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "danger" | "inverse";
+/** "accent" is reserved for starting or sending a request for quotation. */
+export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "ghost" | "danger" | "inverse";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
@@ -10,10 +11,11 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: "border-green-700 bg-green-700 text-white hover:border-green-900 hover:bg-green-900",
+  accent: "border-accent-500 bg-accent-500 text-white hover:border-accent-700 hover:bg-accent-700",
   secondary: "border-green-100 bg-green-50 text-green-800 hover:border-green-200 hover:bg-green-100",
   outline: "border-grey-300 bg-white text-ink hover:border-grey-400 hover:bg-grey-50",
   ghost: "border-transparent bg-transparent text-grey-700 hover:bg-grey-100 hover:text-ink",
-  danger: "border-red-200 bg-white text-red-700 hover:border-red-700 hover:bg-red-50",
+  danger: "border-danger-200 bg-white text-danger-700 hover:border-danger-700 hover:bg-danger-50",
   inverse: "border-white bg-white text-green-900 hover:bg-green-50",
 };
 

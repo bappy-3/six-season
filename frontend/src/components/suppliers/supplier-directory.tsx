@@ -112,7 +112,7 @@ export function SupplierDirectory() {
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               Filters
               {filterCount > 0 ? (
-                <span className="tabular grid size-5 place-items-center rounded-full bg-green-700 text-xs text-white">
+                <span className="tabular grid size-5 place-items-center rounded-full bg-accent-500 text-xs text-white">
                   {filterCount}
                 </span>
               ) : null}
@@ -152,7 +152,7 @@ export function SupplierDirectory() {
                 <Button variant="outline" onClick={() => update(cleared)}>
                   Clear all filters
                 </Button>
-                <ButtonLink href="/rfq">Post an RFQ</ButtonLink>
+                <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
               </EmptyState>
             </div>
           ) : (

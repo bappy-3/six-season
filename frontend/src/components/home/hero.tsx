@@ -81,7 +81,8 @@ export function Hero() {
               </ul>
             </div>
             {/* The caption closes the panel, as it would under a magazine photograph. */}
-            <p className="mt-4 border-t border-white/15 pt-3 text-xs text-white/75">
+            {/* The rule above the caption opens with a short stroke of flag red. */}
+            <p className="relative mt-4 border-t border-white/15 pt-3 text-xs text-white/75 before:absolute before:-top-0.5 before:left-0 before:h-0.75 before:w-14 before:bg-accent-500">
               Port of Chattogram. Photograph by Ashfaque Faruquee.
             </p>
           </div>

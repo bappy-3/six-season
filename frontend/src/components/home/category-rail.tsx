@@ -103,7 +103,7 @@ export function CategoryRail({ className }: { className?: string }) {
                   clearTimeout(timer.current);
                   setOpenSlug(open ? null : category.slug);
                 }}
-                className="mr-2.5 grid size-7 shrink-0 place-items-center rounded-sm text-grey-400 transition-colors hover:bg-green-50 hover:text-green-800 max-lg:hidden"
+                className="mr-2.5 grid size-7 shrink-0 place-items-center rounded-sm text-grey-400 transition-colors hover:bg-accent-50 hover:text-accent-600 aria-expanded:bg-accent-50 aria-expanded:text-accent-600 max-lg:hidden"
               >
                 <ChevronRight className="size-4" aria-hidden="true" />
               </button>

@@ -23,7 +23,7 @@ export function BuyerOverview() {
   return (
     <>
       <PageHeader title={`Welcome, ${buyer.name.split(" ")[0]}`} description={`Sourcing activity for ${buyer.company}.`}>
-        <ButtonLink href="/rfq">Post an RFQ</ButtonLink>
+        <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
         <ButtonLink href="/products" variant="outline">
           Browse products
         </ButtonLink>

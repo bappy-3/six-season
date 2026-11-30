@@ -144,7 +144,7 @@ function ChoiceGroup({
     <fieldset aria-describedby={error ? errorId : undefined}>
       <legend className="text-sm font-semibold text-grey-700">
         {legend}
-        <span className="ml-0.5 text-red-700" aria-hidden="true">
+        <span className="ml-0.5 text-danger-700" aria-hidden="true">
           *
         </span>
       </legend>
@@ -166,7 +166,7 @@ function ChoiceGroup({
         ))}
       </div>
       {error ? (
-        <p id={errorId} className="mt-1 text-sm font-medium text-red-700">
+        <p id={errorId} className="mt-1 text-sm font-medium text-danger-700">
           {error}
         </p>
       ) : null}
@@ -577,7 +577,7 @@ export function RegistrationWizard() {
               onChange={(e) => form.set("declaration", e.target.checked ? "yes" : "")}
             />
             {form.errors.declaration ? (
-              <p role="alert" className="mt-1 text-sm font-medium text-red-700">
+              <p role="alert" className="mt-1 text-sm font-medium text-danger-700">
                 {form.errors.declaration}
               </p>
             ) : null}

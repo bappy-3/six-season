@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
           <svg width="120" height="120" viewBox="0 0 40 40">
             {[0, 60, 120, 180, 240, 300].map(segment)}
-            <circle cx="20" cy="20" r="9" fill="#b96852" />
+            <circle cx="20" cy="20" r="9" fill="#d62839" />
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 28, letterSpacing: 10, color: "#b8d6c9" }}>MADE IN</div>

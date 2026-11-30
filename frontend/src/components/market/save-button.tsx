@@ -43,7 +43,7 @@ export function SaveButton({
         variant === "icon"
           ? cn(
               "grid size-10 place-items-center rounded-full transition-colors sm:size-9",
-              saved ? "bg-accent-700 text-white hover:bg-accent-600" : "bg-white/95 text-grey-700 hover:text-accent-700",
+              saved ? "bg-accent-500 text-white hover:bg-accent-700" : "bg-white/95 text-grey-700 hover:text-accent-600",
             )
           : cn(
               "inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border bg-white px-4 font-semibold transition-colors",

@@ -54,7 +54,7 @@ export function BuyerResponses() {
       <PageHeader title="Supplier responses" description="Replies to your inquiries and quotes on your requests, newest first." />
       {responses.length === 0 ? (
         <EmptyState icon={Reply} title="No responses yet" description="Send an inquiry or post a request to hear from suppliers.">
-          <ButtonLink href="/rfq">Post an RFQ</ButtonLink>
+          <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
         </EmptyState>
       ) : (
         <>

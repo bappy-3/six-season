@@ -57,7 +57,7 @@ function HeaderAction({
       <Icon className="size-5" aria-hidden="true" />
       {label}
       {count > 0 ? (
-        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-700 px-1 text-[0.6875rem] font-bold text-white">
+        <span className="tabular absolute top-0 right-1.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-accent-500 px-1 text-[0.6875rem] font-bold text-white">
           {count}
           <span className="sr-only"> items</span>
         </span>
@@ -69,8 +69,8 @@ function HeaderAction({
 function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () => void; pathname: string }) {
   const linkClass = (href: string) =>
     cn(
-      "flex min-h-11 items-center rounded-sm px-3 font-semibold",
-      isActivePath(pathname, href) ? "bg-green-50 text-green-800" : "text-ink hover:bg-grey-50",
+      "flex min-h-11 items-center border-l-3 px-3 font-semibold",
+      isActivePath(pathname, href) ? "border-accent-500 bg-grey-50 text-ink" : "border-transparent text-ink hover:bg-grey-50",
     );
   return (
     <Dialog open={open} onClose={onClose} placement="left" title="Menu">
@@ -84,7 +84,7 @@ function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose: () =>
       >
         <ul>
           <li>
-            <Link href="/" className={cn(linkClass("/home"), pathname === "/" && "bg-green-50 text-green-800")}>
+            <Link href="/" className={cn(linkClass("/home"), pathname === "/" && "border-accent-500 bg-grey-50")}>
               Home
             </Link>
           </li>
@@ -165,7 +165,7 @@ export function SiteHeader() {
           <div className="max-sm:hidden">
             <HeaderAction href="/buyer/inquiries" label="Inquiries" icon={MessageSquare} count={openInquiries} />
           </div>
-          <ButtonLink href="/rfq" size="lg" className="ml-1 max-lg:hidden xl:ml-3">
+          <ButtonLink href="/rfq" variant="accent" size="lg" className="ml-1 max-lg:hidden xl:ml-3">
             Post an RFQ
           </ButtonLink>
         </div>
@@ -185,10 +185,10 @@ export function SiteHeader() {
                       className={cn(
                         "relative flex h-12 items-center px-3.5 font-medium transition-colors duration-200",
                         // The rule grows out from the centre on hover and stays for the current section.
-                        "after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:bg-green-700 after:transition-transform after:duration-200",
+                        "after:absolute after:inset-x-3.5 after:bottom-0 after:h-0.5 after:transition-transform after:duration-200",
                         active
-                          ? "text-green-800 after:scale-x-100"
-                          : "text-grey-700 after:scale-x-0 hover:text-green-800 hover:after:scale-x-100",
+                          ? "text-ink after:scale-x-100 after:bg-accent-500"
+                          : "text-grey-700 after:scale-x-0 after:bg-grey-300 hover:text-ink hover:after:scale-x-100",
                       )}
                     >
                       {item.label}

@@ -40,15 +40,25 @@ Everything else stays quiet.
 
 | Token | Hex | Use |
 | ----- | --- | --- |
-| Forest green | `#075B46` | Brand and primary actions |
-| Deep green | `#063B30` | Dark bands and footer |
-| Terracotta | `#B96852` | Accent: brand disc, map pins, highlights. Text uses the darker `#8E4A38` |
-| Ink | `#17251F` | Text |
+| `green-700` Forest green | `#075B46` | Primary brand colour and primary actions |
+| `green-900` Deep green | `#063B30` | Dark bands and footer |
+| `accent-500` Flag red | `#D62839` | Secondary brand colour, after the Bangladesh flag |
+| `ink` Charcoal | `#17251F` | Text |
 | Secondary text | `#5E6C65` | Supporting text, dark enough for 4.5:1 contrast |
-| Paper | `#F8F8F5` | Page and section background |
+| `grey-50` Warm white | `#F8F8F5` | Page and section background |
 | Subtle border | `#E8EBE7` | Dividers |
-| Red | `#A3141F` | Errors and destructive actions only |
+| `danger-700` | `#9F1A29` | Errors and destructive actions, always with an icon or words |
 | Jute amber | `#855709` | Sample-data and review notices only |
+
+Where flag red appears, and nowhere else:
+
+- Starting or sending a request for quotation (`accent` button).
+- The current place: navigation underline, tabs, sidebar marker, current page number.
+- Counts, saved items and map pins.
+- A few hover states: the quote button on a product card, section links, row arrows.
+- Identity: the disc in the logo and the short stroke on the home hero's caption rule.
+
+Red is never a large background and is not set as text on green.
 
 ### Type
 
