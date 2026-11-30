@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Check, FileText, MapPin, Send, ShieldAlert } from "lucide-react";
+import { Check, FileText, MapPin, Send } from "lucide-react";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { InquiryForm } from "@/components/forms/inquiry-form";
@@ -61,7 +61,6 @@ export function SupplierProfile({ slug }: { slug: string }) {
     return (
       <div className="container-page py-12">
         <EmptyState
-          icon={supplier ? ShieldAlert : Building2}
           title={supplier ? "This supplier is currently suspended" : "This supplier is not available"}
           description={
             supplier
@@ -115,11 +114,11 @@ export function SupplierProfile({ slug }: { slug: string }) {
               </div>
               <div className="flex flex-wrap gap-2">
                 <a href="#inquiry" className={buttonStyles("primary", "lg", "max-sm:flex-1")}>
-                  <Send className="size-4.5" aria-hidden="true" />
+                  <Send className="size-4" aria-hidden="true" />
                   Send inquiry
                 </a>
                 <ButtonLink href={`/rfq?supplier=${supplier.slug}`} variant="outline" size="lg" className="max-sm:flex-1">
-                  <FileText className="size-4.5" aria-hidden="true" />
+                  <FileText className="size-4" aria-hidden="true" />
                   Request quotation
                 </ButtonLink>
               </div>
@@ -215,7 +214,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {supplier.capabilities.map((c) => (
                     <li key={c} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4.5 shrink-0 text-green-700" aria-hidden="true" />
+                      <Check className="mt-0.5 size-4 shrink-0 text-green-700" aria-hidden="true" />
                       {c}
                     </li>
                   ))}

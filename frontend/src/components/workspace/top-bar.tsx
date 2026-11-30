@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Store } from "lucide-react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/logo";
@@ -35,7 +35,7 @@ function Account({ identity }: { identity: Identity }) {
 }
 
 function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
-  const { label, value, hint, href, icon: Icon } = figure;
+  const { label, value, hint, href } = figure;
   // Figures are large; a status written in words is set smaller so it fits.
   const numeric = /^[\d,]+$/.test(value);
   return (
@@ -43,25 +43,20 @@ function FigureLink({ figure, current }: { figure: Figure; current: boolean }) {
       href={href}
       aria-current={current ? "page" : undefined}
       className={cn(
-        "group flex h-full min-w-0 items-start gap-3 border-b-3 px-4 py-3 sm:px-5",
-        current ? "border-accent-500 bg-grey-50" : "border-transparent hover:bg-grey-50",
+        "flex h-full min-w-0 flex-col border-b-2 px-4 py-3 transition-colors sm:px-6",
+        current ? "border-accent-500" : "border-transparent hover:bg-canvas",
       )}
     >
-      <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-sm bg-green-50 text-green-700 max-xl:hidden">
-        <Icon className="size-4.5" aria-hidden="true" />
+      <span className="text-xs font-medium text-grey-500">{label}</span>
+      <span
+        className={cn(
+          "tabular block font-display font-semibold",
+          numeric ? "text-xl leading-8 tracking-tight" : "text-md leading-8 text-green-800",
+        )}
+      >
+        {value}
       </span>
-      <span className="min-w-0">
-        <span className="block text-sm font-semibold text-grey-600">{label}</span>
-        <span
-          className={cn(
-            "tabular block font-semibold",
-            numeric ? "text-2xl leading-8" : "text-md leading-8 text-green-800",
-          )}
-        >
-          {value}
-        </span>
-        <span className="block text-xs text-grey-500">{hint}</span>
-      </span>
+      <span className="text-xs text-grey-500">{hint}</span>
     </Link>
   );
 }
@@ -98,7 +93,6 @@ export function WorkspaceTopBar({ workspace, onOpenMenu }: { workspace: Workspac
               <DhakaClock />
             </div>
             <ButtonLink href="/" variant="outline" className="max-md:hidden">
-              <Store className="size-4.5" aria-hidden="true" />
               View marketplace
             </ButtonLink>
             <Notifications key={pathname} notices={notices} allHref={`/${workspace}`} />
@@ -109,12 +103,12 @@ export function WorkspaceTopBar({ workspace, onOpenMenu }: { workspace: Workspac
         </div>
       </header>
 
-      <section aria-label="Account at a glance" className="border-b border-grey-200 bg-white">
+      <section aria-label="Account at a glance" className="border-b border-line bg-surface">
         <p className="border-b border-grey-100 px-4 py-1.5 text-sm font-semibold text-green-800 sm:px-6 lg:hidden">{title}</p>
         <ul
           aria-label="Account summary"
           // Values come from this browser's storage, so they are hidden until it has been read.
-          className={cn("grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-grey-100", !hydrated && "invisible")}
+          className={cn("grid grid-cols-2 lg:grid-cols-4 lg:px-2", !hydrated && "invisible")}
         >
           {figures.map((figure) => (
             <li key={figure.label} className="min-w-0">
@@ -126,13 +120,13 @@ export function WorkspaceTopBar({ workspace, onOpenMenu }: { workspace: Workspac
 
       <section
         aria-label="Demo notice"
-        className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-1 text-xs text-amber-800 sm:px-6"
+        className="flex flex-wrap items-center justify-between gap-2 px-4 pt-2 text-xs text-grey-600 sm:px-6 lg:px-8"
       >
         <p className="min-w-0 flex-1">
-          <strong>Demo workspace.</strong> Sample data; changes stay in this browser.
+          <strong className="font-semibold text-amber-800">Demo workspace.</strong> Sample data; changes stay in this browser.
           <span className="max-md:hidden"> No sign-in is needed.</span>
         </p>
-        <ResetDemoButton className="flex min-h-10 shrink-0 items-center gap-1.5 font-semibold hover:underline sm:min-h-8" />
+        <ResetDemoButton className="flex min-h-10 shrink-0 items-center gap-1.5 font-semibold text-green-800 hover:underline sm:min-h-control-sm" />
       </section>
     </>
   );

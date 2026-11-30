@@ -1,6 +1,5 @@
 "use client";
 
-import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { ProductCard } from "@/components/market/product-card";
@@ -35,7 +34,7 @@ export function SavedProducts() {
           Loading your shortlist
         </p>
       ) : saved.length === 0 ? (
-        <EmptyState icon={Heart} title="Nothing saved yet" description="Use the heart on any product to add it to your shortlist.">
+        <EmptyState title="Nothing saved yet" description="Use the heart on any product to add it to your shortlist.">
           <ButtonLink href="/products">Browse products</ButtonLink>
         </EmptyState>
       ) : (

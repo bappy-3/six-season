@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { verificationLabels } from "@/components/market/status-badge";
 import { SupplierCard } from "@/components/market/supplier-card";
@@ -145,7 +145,6 @@ export function SupplierDirectory() {
           {visible.length === 0 ? (
             <div className="mt-4">
               <EmptyState
-                icon={Building2}
                 title="No suppliers match these filters"
                 description="Remove a filter, or post a request for quotation so suppliers can come to you."
               >

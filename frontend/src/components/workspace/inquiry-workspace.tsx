@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, MessageSquare, Send } from "lucide-react";
+import { ArrowLeft, Send } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -63,7 +63,6 @@ export function InquiryWorkspace({ side }: { side: Side }) {
 
       {!active ? (
         <EmptyState
-          icon={MessageSquare}
           title={mine.length ? "No inquiries with this status" : "No inquiries yet"}
           description={
             side === "buyer"

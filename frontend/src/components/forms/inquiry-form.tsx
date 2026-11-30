@@ -176,7 +176,7 @@ function InquiryFields({ supplier, product, products = [], buyer }: InquiryFormP
       </Field>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-2">
         <Button type="submit" size="lg" className="max-sm:w-full">
-          <Send className="size-4.5" aria-hidden="true" />
+          <Send className="size-4" aria-hidden="true" />
           Send inquiry
         </Button>
         <p className="text-xs text-grey-500">Demonstration form. Nothing is sent to any company.</p>

@@ -65,15 +65,15 @@ system pages instead.
 | - | ------- | -------- | -------- |
 | 1 | No named type roles (fixed). Headings use about 30 different class combinations | `h1`–`h4` class survey | 2 |
 | 2 | Headings are bold across the app but semibold on the home page (fixed) | 78 uses of `font-bold` | 2 |
-| 3 | The same bordered white box is rebuilt by hand about 25 times | `rounded-md border border-grey-200 bg-white` | 3 |
+| 3 | The same bordered white box is rebuilt by hand about 25 times (shared `surface` added) | `rounded-md border border-grey-200 bg-white` | 3 |
 | 4 | Public pages and dashboards each build their own page title block | `PageHeader` is workspace only | 3 |
-| 5 | Control heights vary: 32, 36, 40, 44 and 48 px with no rule | buttons, filters, segmented control | 2, 3 |
-| 6 | Segmented control and view toggle use a black selected state found nowhere else | `workspace/ui`, listing toolbar | 3 |
-| 7 | Icons drawn at an off-scale 18 px in 17 places | `size-4.5` | 3 |
+| 5 | Control heights vary: 32, 36, 40, 44 and 48 px with no rule (fixed) | buttons, filters, segmented control | 2, 3 |
+| 6 | Segmented control and view toggle use a black selected state found nowhere else (fixed) | `workspace/ui`, listing toolbar | 3 |
+| 7 | Icons drawn at an off-scale 18 px in 17 places (fixed) | `size-4.5` | 3 |
 | 8 | Decorative icons remain: dashboard figures, empty states, response list, location lines | visual audit | 3–7 |
-| 9 | Bug: the reset confirmation title turns amber, inheriting from the notice it opens from | `ui/dialog` | 3 |
-| 10 | No route loading state | no `loading.tsx` | 3 |
-| 11 | Dashboards stack three bars (title, figures, demo notice) before content | `workspace/top-bar` | 3 |
+| 9 | Bug: the reset confirmation title turns amber, inheriting from the notice it opens from (fixed) | `ui/dialog` | 3 |
+| 10 | No route loading state (fixed) | no `loading.tsx` | 3 |
+| 11 | Dashboards stack three bars (title, figures, demo notice) before content (fixed) | `workspace/top-bar` | 3 |
 | 12 | Filter panels are headed by a heavy black rule; toolbars sit in grey boxes | listing and directory | 4 |
 | 13 | Product and supplier detail pages use boxed grids and coloured side bars | detail pages | 4 |
 | 14 | Dashboard pages are walls of bordered panels with ruled headers | buyer, supplier, admin | 5–7 |

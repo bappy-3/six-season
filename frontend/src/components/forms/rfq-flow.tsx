@@ -227,7 +227,7 @@ function RfqForm({
   const aside = (
     <div className="rounded-md border border-grey-200 bg-grey-50 p-4">
       <h2 className="flex items-center gap-2 font-semibold">
-        <Factory className="size-4.5 text-green-700" aria-hidden="true" />
+        <Factory className="size-4 text-green-700" aria-hidden="true" />
         Matching suppliers
       </h2>
       {v.category ? (

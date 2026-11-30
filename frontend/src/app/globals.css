@@ -213,7 +213,7 @@
   }
 
   dialog {
-    color: inherit;
+    color: var(--color-ink);
   }
 
   /* Leave room for a fixed action bar so it never covers the end of the page. */

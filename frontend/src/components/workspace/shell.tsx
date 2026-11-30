@@ -73,7 +73,7 @@ function Sidebar({ workspace, onNavigate }: { workspace: WorkspaceId; onNavigate
                       : "hover:bg-white/10 hover:text-white",
                   )}
                 >
-                  <Icon className="size-4.5 shrink-0" aria-hidden="true" />
+                  <Icon className="size-4 shrink-0" aria-hidden="true" />
                   <span className="min-w-0 flex-1 truncate">{label}</span>
                   {value > 0 ? (
                     <span
@@ -137,7 +137,7 @@ export function WorkspaceShell({ workspace, children }: { workspace: WorkspaceId
       <div className="flex min-w-0 flex-col">
         <WorkspaceTopBar workspace={workspace} onOpenMenu={() => setMenuOpen(true)} />
 
-        <main id="main" tabIndex={-1} className="w-full max-w-6xl flex-1 px-4 py-5 outline-none sm:px-6 lg:py-6">
+        <main id="main" tabIndex={-1} className="w-full max-w-6xl flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8">
           {children}
         </main>
       </div>

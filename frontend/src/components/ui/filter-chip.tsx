@@ -6,10 +6,10 @@ export function FilterChip({ label, onRemove }: { label: string; onRemove: () =>
     <button
       type="button"
       onClick={onRemove}
-      className="inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-green-200 bg-green-50 pr-2 pl-3 text-sm font-semibold text-green-900 hover:border-green-700 sm:min-h-8"
+      className="group inline-flex min-h-10 items-center gap-1.5 rounded-sm bg-green-50 pr-2 pl-3 text-sm font-medium text-green-900 transition-colors hover:bg-green-100 sm:min-h-control-sm"
     >
       {label}
-      <X className="size-3.5" aria-hidden="true" />
+      <X className="size-icon-sm text-green-700 group-hover:text-accent-600" aria-hidden="true" />
       <span className="sr-only">Remove filter</span>
     </button>
   );

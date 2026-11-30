@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, FileText } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -36,7 +36,7 @@ export function BuyerRfqs() {
       </PageHeader>
 
       {mine.length === 0 ? (
-        <EmptyState icon={FileText} title="No requests yet" description="Post a request and suppliers can quote on it.">
+        <EmptyState title="No requests yet" description="Post a request and suppliers can quote on it.">
           <ButtonLink href="/rfq" variant="accent">Post an RFQ</ButtonLink>
         </EmptyState>
       ) : (

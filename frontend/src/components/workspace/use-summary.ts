@@ -1,18 +1,5 @@
 "use client";
 
-import {
-  BadgeCheck,
-  CircleCheck,
-  FileText,
-  Heart,
-  Inbox,
-  MessageSquare,
-  Package,
-  Reply,
-  Target,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
 import { verificationLabels } from "@/components/market/status-badge";
 import { demoSupplierId } from "@/data/activity";
 import { useAllProducts, useAllSuppliers, useDemoState, usePublicProducts } from "@/lib/demo-store";
@@ -26,7 +13,6 @@ export interface Figure {
   value: string;
   hint: string;
   href: string;
-  icon: LucideIcon;
 }
 
 export interface Notice {
@@ -77,16 +63,15 @@ export function useWorkspaceSummary(workspace: WorkspaceId): Summary {
     return {
       identity: { name: buyer.company, detail: `${buyer.name}, ${buyer.city}`, href: "/buyer/profile" },
       figures: [
-        { label: "Open inquiries", value: String(open.length), hint: `${unanswered.length} awaiting your reply`, href: "/buyer/inquiries", icon: MessageSquare },
-        { label: "Active RFQs", value: String(activeRfqs.length), hint: `${plural(quotes, "quote")} to compare`, href: "/buyer/rfqs", icon: FileText },
+        { label: "Open inquiries", value: String(open.length), hint: `${unanswered.length} awaiting your reply`, href: "/buyer/inquiries" },
+        { label: "Active RFQs", value: String(activeRfqs.length), hint: `${plural(quotes, "quote")} to compare`, href: "/buyer/rfqs" },
         {
           label: "Supplier responses",
           value: String(responses.length),
           hint: responses[0] ? `Latest ${formatDate(responses[0].receivedAt)}` : "None yet",
           href: "/buyer/responses",
-          icon: Reply,
         },
-        { label: "Saved products", value: String(saved), hint: "On your shortlist", href: "/buyer/saved-products", icon: Heart },
+        { label: "Saved products", value: String(saved), hint: "On your shortlist", href: "/buyer/saved-products" },
       ],
       notices: [
         ...unanswered.map((i) => ({
@@ -120,10 +105,10 @@ export function useWorkspaceSummary(workspace: WorkspaceId): Summary {
     return {
       identity: { name: me.name, detail: `${me.contact.name}, ${me.location}`, href: "/supplier/company" },
       figures: [
-        { label: "Verification", value: verificationLabels[me.status], hint: "Illustrative status", href: "/supplier/verification", icon: BadgeCheck },
-        { label: "New inquiries", value: String(fresh.length), hint: `${mine.length} in total`, href: "/supplier/inquiries", icon: Inbox },
-        { label: "Leads to quote", value: String(unquoted.length), hint: plural(leads.length, "matching request"), href: "/supplier/leads", icon: Target },
-        { label: "Live listings", value: String(live), hint: `${listings.length - live} not yet public`, href: "/supplier/products", icon: Package },
+        { label: "Verification", value: verificationLabels[me.status], hint: "Illustrative status", href: "/supplier/verification" },
+        { label: "New inquiries", value: String(fresh.length), hint: `${mine.length} in total`, href: "/supplier/inquiries" },
+        { label: "Leads to quote", value: String(unquoted.length), hint: plural(leads.length, "matching request"), href: "/supplier/leads" },
+        { label: "Live listings", value: String(live), hint: `${listings.length - live} not yet public`, href: "/supplier/products" },
       ],
       notices: [
         ...fresh.map((i) => ({
@@ -157,16 +142,14 @@ export function useWorkspaceSummary(workspace: WorkspaceId): Summary {
         value: String(pendingApplications.length + underReview.length),
         hint: plural(pendingApplications.length, "new application"),
         href: "/admin/suppliers",
-        icon: Users,
       },
-      { label: "Products to review", value: String(pendingProducts.length), hint: "Awaiting publication", href: "/admin/products", icon: Package },
-      { label: "Open RFQs", value: String(openRfqs.length), hint: `${plural(rfqs.length, "request")} in total`, href: "/admin/rfqs", icon: FileText },
+      { label: "Products to review", value: String(pendingProducts.length), hint: "Awaiting publication", href: "/admin/products" },
+      { label: "Open RFQs", value: String(openRfqs.length), hint: `${plural(rfqs.length, "request")} in total`, href: "/admin/rfqs" },
       {
         label: "Published listings",
         value: String(products.filter((p) => p.status === "published").length),
         hint: plural(suppliers.filter((s) => s.status !== "suspended").length, "active supplier"),
         href: "/admin/products?status=published",
-        icon: CircleCheck,
       },
     ],
     notices: [

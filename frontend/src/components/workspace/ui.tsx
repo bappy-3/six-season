@@ -1,30 +1,10 @@
-import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge, type BadgeTone } from "@/components/ui/badge";
 import type { ApplicationStatus, InquiryStatus, ProductStatus, RfqStatus } from "@/data/types";
 import { cn } from "@/lib/cn";
 
-export function PageHeader({
-  title,
-  description,
-  children,
-}: {
-  title: string;
-  description?: string;
-  /** Actions for the page. */
-  children?: ReactNode;
-}) {
-  return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        <h1 className="type-page">{title}</h1>
-        {description ? <p className="mt-1 max-w-2xl text-grey-600">{description}</p> : null}
-      </div>
-      {children ? <div className="flex flex-wrap gap-2">{children}</div> : null}
-    </div>
-  );
-}
+export { PageHeader } from "@/components/ui/page-header";
 
 export function Panel({
   title,
@@ -41,44 +21,29 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section aria-label={title} className={cn("min-w-0 rounded-md border border-grey-200 bg-white", className)}>
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-grey-200 px-4 py-2">
+    <section aria-label={title} className={cn("surface min-w-0 overflow-hidden", className)}>
+      <div className="flex items-baseline justify-between gap-3 px-5 pt-5 pb-3">
         <h2 className="type-title">{title}</h2>
         {action ? (
-          <Link href={action.href} className="py-1 text-sm font-semibold whitespace-nowrap text-green-700 hover:underline">
+          <Link
+            href={action.href}
+            className="py-1 text-sm font-semibold whitespace-nowrap text-green-800 underline decoration-green-200 decoration-2 underline-offset-6 transition-colors hover:decoration-accent-500"
+          >
             {action.label}
           </Link>
         ) : null}
       </div>
-      <div className={flush ? undefined : "p-4"}>{children}</div>
+      <div className={flush ? "pb-1" : "px-5 pb-5"}>{children}</div>
     </section>
   );
 }
 
-export function StatTile({
-  label,
-  value,
-  hint,
-  href,
-  icon: Icon,
-}: {
-  label: string;
-  value: number | string;
-  hint?: string;
-  href: string;
-  icon: LucideIcon;
-}) {
+export function StatTile({ label, value, hint, href }: { label: string; value: number | string; hint?: string; href: string }) {
   return (
-    <Link
-      href={href}
-      className="group flex h-full min-w-0 flex-col rounded-md border border-grey-200 bg-white p-4 transition-colors hover:border-green-700"
-    >
-      <span className="flex items-start justify-between gap-2">
-        <span className="font-semibold text-grey-600">{label}</span>
-        <Icon className="size-5 shrink-0 text-grey-400 group-hover:text-green-700" aria-hidden="true" />
-      </span>
-      <span className="tabular mt-2 text-2xl font-semibold sm:text-3xl">{value}</span>
-      {hint ? <span className="mt-1 text-sm text-grey-500">{hint}</span> : null}
+    <Link href={href} className="surface group flex h-full min-w-0 flex-col p-5 transition-colors hover:bg-green-50">
+      <span className="text-sm font-medium text-grey-600 group-hover:text-green-900">{label}</span>
+      <span className="tabular mt-2 font-display text-3xl font-semibold tracking-tight">{value}</span>
+      {hint ? <span className="mt-1 text-xs text-grey-500">{hint}</span> : null}
     </Link>
   );
 }
@@ -118,7 +83,7 @@ export function StatusBadge({ status }: { status: { label: string; tone: BadgeTo
   return <Badge tone={status.tone}>{status.label}</Badge>;
 }
 
-/** A segmented control for filtering a list by status. */
+/** A row of choices that filters a list. The chosen one carries the current-place rule. */
 export function Segmented<T extends string>({
   label,
   options,
@@ -131,7 +96,7 @@ export function Segmented<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="scrollbar-none flex max-w-full gap-1 overflow-x-auto">
+    <div role="group" aria-label={label} className="scrollbar-none flex max-w-full gap-5 overflow-x-auto border-b border-line">
       {options.map((o) => (
         <button
           key={o.value}
@@ -139,12 +104,14 @@ export function Segmented<T extends string>({
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm font-semibold sm:min-h-8",
-            value === o.value ? "border-ink bg-ink text-white" : "border-grey-300 bg-white hover:bg-grey-50",
+            "flex min-h-control-md shrink-0 items-center gap-1.5 border-b-2 text-base font-medium whitespace-nowrap transition-colors",
+            value === o.value ? "border-accent-500 text-ink" : "border-transparent text-grey-500 hover:border-line-strong hover:text-ink",
           )}
         >
           {o.label}
-          {o.count !== undefined ? <span className="tabular opacity-70">{o.count}</span> : null}
+          {o.count !== undefined ? (
+            <span className="tabular rounded-xs bg-grey-100 px-1.5 text-xs text-grey-700">{o.count}</span>
+          ) : null}
         </button>
       ))}
     </div>

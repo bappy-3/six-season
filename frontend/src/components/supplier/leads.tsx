@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, Target } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -35,7 +35,7 @@ export function SupplierLeads() {
     <>
       <PageHeader title="Leads" description="Open requests for quotation in your industries." />
       {leads.length === 0 ? (
-        <EmptyState icon={Target} title="No matching requests" description="Requests in your industries will appear here.">
+        <EmptyState title="No matching requests" description="Requests in your industries will appear here.">
           <ButtonLink href="/supplier/company">Review your company profile</ButtonLink>
         </EmptyState>
       ) : (

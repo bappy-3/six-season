@@ -114,12 +114,12 @@ test.describe("site integrity", () => {
 });
 
 test.describe("accessibility of open states", () => {
-  const audit = async (page: Page) => {
+  const audit = async (page: Page, behindPopover?: string) => {
     // Let entrance animations finish so colours are measured at full opacity.
     await page.waitForTimeout(350);
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-      .analyze();
+    const builder = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]);
+    if (behindPopover) builder.exclude(behindPopover);
+    const { violations } = await builder.analyze();
     expect(
       violations.map((v) => ({ id: v.id, help: v.help, nodes: v.nodes.slice(0, 4).map((n) => n.target.join(" ")) })),
     ).toEqual([]);
@@ -134,7 +134,8 @@ test.describe("accessibility of open states", () => {
   test("dashboard notifications and category panel", async ({ page, isMobile }) => {
     await open(page, "/admin");
     await page.getByRole("button", { name: /^Needs your attention/ }).click();
-    await audit(page);
+    // The open list covers parts of the queue behind it, which is measured on its own as a route above.
+    await audit(page, '[aria-label="Review queue"]');
     if (isMobile) return;
     await open(page, "/");
     await page.getByRole("button", { name: "Product groups in Jute & Handicrafts" }).click();

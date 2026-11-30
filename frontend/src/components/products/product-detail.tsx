@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, EyeOff, FileText, PackageX, Send } from "lucide-react";
+import { Check, EyeOff, FileText, Send } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { InquiryForm } from "@/components/forms/inquiry-form";
@@ -79,7 +79,6 @@ export function ProductDetail({ slug }: { slug: string }) {
     return (
       <div className="container-page py-12">
         <EmptyState
-          icon={PackageX}
           title="This listing is not available"
           description="It may have been removed, or the address may be mistyped."
         >
@@ -116,7 +115,7 @@ export function ProductDetail({ slug }: { slug: string }) {
 
       {!isPublic ? (
         <p role="status" className="mt-3 flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-amber-800">
-          <EyeOff className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
+          <EyeOff className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           Preview only. This listing is not visible in the marketplace
           {product.status === "pending" ? " while it waits for review." : "."}
         </p>
@@ -170,11 +169,11 @@ export function ProductDetail({ slug }: { slug: string }) {
 
           <div className="mt-5 flex flex-wrap gap-2">
             <a href="#inquiry" className={buttonStyles("primary", "lg", "flex-1")}>
-              <Send className="size-4.5" aria-hidden="true" />
+              <Send className="size-4" aria-hidden="true" />
               Send inquiry
             </a>
             <ButtonLink href={`/rfq?product=${product.slug}`} variant="outline" size="lg" className="flex-1">
-              <FileText className="size-4.5" aria-hidden="true" />
+              <FileText className="size-4" aria-hidden="true" />
               Request quotation
             </ButtonLink>
             <SaveButton productId={product.id} productName={product.name} variant="labelled" className="w-full" />
@@ -229,7 +228,7 @@ export function ProductDetail({ slug }: { slug: string }) {
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {block.items.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4.5 shrink-0 text-green-700" aria-hidden="true" />
+                      <Check className="mt-0.5 size-4 shrink-0 text-green-700" aria-hidden="true" />
                       {item}
                     </li>
                   ))}

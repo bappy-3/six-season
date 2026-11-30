@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGrid, List, PackageSearch, Search, SlidersHorizontal } from "lucide-react";
+import { LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/market/product-card";
 import { verificationLabels } from "@/components/market/status-badge";
@@ -168,7 +168,7 @@ export function ProductListing() {
                     filters.view === view ? "bg-ink text-white" : "text-grey-600 hover:bg-grey-100",
                   )}
                 >
-                  <Icon className="size-4.5" aria-hidden="true" />
+                  <Icon className="size-4" aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -188,7 +188,6 @@ export function ProductListing() {
           {visible.length === 0 ? (
             <div className="mt-4">
               <EmptyState
-                icon={PackageSearch}
                 title="No products match these filters"
                 description="Remove a filter, raise the minimum order limit, or tell suppliers what you need with a request for quotation."
               >
