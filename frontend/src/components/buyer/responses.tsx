@@ -1,6 +1,5 @@
 "use client";
 
-import { FileText, MessageSquare } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -12,30 +11,24 @@ import { formatDate } from "@/lib/format";
 import { supplierResponses, type SupplierResponse } from "@/lib/responses";
 
 export function ResponseList({ responses }: { responses: SupplierResponse[] }) {
-  if (responses.length === 0) return <p className="px-4 py-8 text-center text-grey-500">No responses yet.</p>;
+  if (responses.length === 0) return <p className="px-5 py-10 text-center text-grey-500">No responses yet.</p>;
   return (
     <ul aria-label="Supplier responses">
-      {responses.map((r) => {
-        const Icon = r.kind === "quote" ? FileText : MessageSquare;
-        return (
-          <li key={r.key} className="border-b border-grey-100 last:border-0">
-            <Link href={r.href} className="flex gap-3 px-4 py-3 hover:bg-grey-50">
-              <Icon className="mt-0.5 size-5 shrink-0 text-green-700" aria-hidden="true" />
-              <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center justify-between gap-x-3">
-                  <span className="font-semibold">{r.supplierName}</span>
-                  <span className="tabular text-xs text-grey-500">{formatDate(r.receivedAt)}</span>
-                </span>
-                <span className="mt-0.5 flex min-w-0 items-center gap-2">
-                  <Badge tone={r.kind === "quote" ? "green" : "neutral"}>{r.kind === "quote" ? "Quote" : "Reply"}</Badge>
-                  <span className="truncate text-sm font-semibold text-grey-600">{r.subject}</span>
-                </span>
-                <span className="mt-1 line-clamp-2 text-sm text-grey-600">{r.summary}</span>
-              </span>
-            </Link>
-          </li>
-        );
-      })}
+      {responses.map((r) => (
+        <li key={r.key} className="border-b border-line last:border-0">
+          <Link href={r.href} className="block px-5 py-4 transition-colors hover:bg-canvas">
+            <span className="flex flex-wrap items-center justify-between gap-x-3">
+              <span className="font-semibold">{r.supplierName}</span>
+              <span className="tabular text-xs text-grey-500">{formatDate(r.receivedAt)}</span>
+            </span>
+            <span className="mt-1 flex min-w-0 items-center gap-2">
+              <Badge tone={r.kind === "quote" ? "green" : "neutral"}>{r.kind === "quote" ? "Quote" : "Reply"}</Badge>
+              <span className="truncate text-sm font-medium text-grey-700">{r.subject}</span>
+            </span>
+            <span className="mt-1.5 line-clamp-2 text-sm text-grey-500">{r.summary}</span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -58,7 +51,7 @@ export function BuyerResponses() {
         </EmptyState>
       ) : (
         <>
-          <div className="mb-3">
+          <div className="mb-5">
             <Segmented<Kind>
               label="Filter by response type"
               value={kind}
@@ -70,7 +63,7 @@ export function BuyerResponses() {
               ]}
             />
           </div>
-          <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+          <div className="surface overflow-hidden">
             <ResponseList responses={shown} />
           </div>
         </>

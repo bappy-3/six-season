@@ -41,7 +41,7 @@ export function BuyerRfqs() {
         </EmptyState>
       ) : (
         <>
-          <div className="mb-3">
+          <div className="mb-5">
             <Segmented<Filter>
               label="Filter by status"
               value={filter}
@@ -60,11 +60,11 @@ export function BuyerRfqs() {
             />
           </div>
           {shown.length === 0 ? (
-            <p className="rounded-md border border-dashed border-grey-300 bg-white p-8 text-center text-grey-500">
+            <p className="surface p-10 text-center text-grey-500">
               No requests with this status.
             </p>
           ) : (
-            <ul aria-label="Your requests" className="flex flex-col gap-3">
+            <ul aria-label="Your requests" className="flex flex-col gap-4">
               {shown.map((rfq) => (
                 <li key={rfq.id}>
                   <RfqRow
@@ -120,32 +120,32 @@ function RfqRow({
   }
 
   return (
-    <article aria-label={rfq.productName} className="rounded-md border border-grey-200 bg-white">
+    <article aria-label={rfq.productName} className="surface overflow-hidden">
       <h2>
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={panelId}
-          className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 p-4 text-left hover:bg-grey-25"
+          className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 p-5 text-left transition-colors hover:bg-grey-25"
         >
           <span className="min-w-0 flex-1 basis-60">
-            <span className="block text-md font-semibold">{rfq.productName}</span>
+            <span className="block type-title">{rfq.productName}</span>
             <span className="tabular block text-sm font-normal text-grey-500">
               {rfq.id}, posted {formatDate(rfq.createdAt)}
             </span>
           </span>
-          <span className="tabular text-sm font-semibold text-grey-600">
+          <span className="tabular text-sm text-grey-500">
             {rfq.quotes.length} {rfq.quotes.length === 1 ? "quote" : "quotes"}
           </span>
           <StatusBadge status={rfqStatuses[rfq.status]} />
-          <ChevronDown className={cn("size-5 shrink-0 text-grey-500 transition-transform", open && "rotate-180")} aria-hidden="true" />
+          <ChevronDown className={cn("size-icon-lg shrink-0 text-grey-500 transition-transform", open && "rotate-180")} aria-hidden="true" />
         </button>
       </h2>
-      <div id={panelId} hidden={!open} className="border-t border-grey-200">
-        <div className="p-4">
+      <div id={panelId} hidden={!open} className="border-t border-line">
+        <div className="p-5">
           <p className="max-w-3xl">{rfq.specifications}</p>
-          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {details.map(([label, value]) => (
               <div key={label}>
                 <dt className="text-xs text-grey-500">{label}</dt>
@@ -154,8 +154,8 @@ function RfqRow({
             ))}
           </dl>
         </div>
-        <div className="border-t border-grey-200">
-          <h3 className="px-4 pt-3 pb-1 font-semibold">Quotes</h3>
+        <div className="border-t border-line">
+          <h3 className="px-5 pt-5 pb-1 type-title">Quotes</h3>
           <DataTable
             caption={`Quotes for ${rfq.productName}`}
             rows={rfq.quotes}
@@ -208,7 +208,7 @@ function RfqRow({
             ]}
           />
         </div>
-        <div className="flex justify-end border-t border-grey-200 px-4 py-3">
+        <div className="flex justify-end border-t border-line px-5 py-4">
           <Button variant="outline" size="sm" onClick={() => setStatus(closed ? (rfq.quotes.length ? "quoted" : "open") : "closed")}>
             {closed ? "Reopen request" : "Close request"}
           </Button>
