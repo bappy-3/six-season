@@ -1,6 +1,5 @@
 "use client";
 
-import { Info } from "lucide-react";
 import { VerificationBadge } from "@/components/market/status-badge";
 import { VerificationChecklist } from "@/components/market/verification-checklist";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -25,17 +24,16 @@ export function SupplierVerification() {
   return (
     <>
       <PageHeader title="Verification" description="Where your company stands in the review process." />
-      <div className="flex max-w-3xl flex-col gap-4">
-        <div className="flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50 p-4 text-amber-800">
-          <Info className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+      <div className="flex max-w-3xl flex-col gap-5">
+        <div className="rounded-md bg-amber-50 px-5 py-4 text-amber-800">
           <p>
             Statuses and checks here are illustrative. This demonstration verifies nothing and accepts no documents.
           </p>
         </div>
         <Panel title="Current status">
           <VerificationBadge status={supplier.status} />
-          <p className="mt-2 text-grey-700">{explanation[supplier.status]}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <p className="mt-3 text-grey-700">{explanation[supplier.status]}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
             {supplier.status === "demo-verified" || supplier.status === "unverified" ? (
               <Button
                 onClick={() => {
@@ -60,11 +58,9 @@ export function SupplierVerification() {
             </ButtonLink>
           </div>
         </Panel>
-        <section aria-label="Checklist">
-          <h2 className="mb-2 type-title">Checklist</h2>
-          <div className="rounded-md bg-white">
-            <VerificationChecklist status={supplier.status} />
-          </div>
+        <section aria-label="Checklist" className="surface px-5 pt-5 pb-1">
+          <h2 className="mb-3 type-title">Checklist</h2>
+          <VerificationChecklist status={supplier.status} />
         </section>
       </div>
     </>

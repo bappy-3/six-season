@@ -58,7 +58,7 @@ export function SupplierProducts() {
         </Button>
       </PageHeader>
 
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Segmented<Filter>
           label="Filter by status"
           value={filter}
@@ -78,7 +78,7 @@ export function SupplierProducts() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+      <div className="surface overflow-hidden py-1">
         <DataTable
           caption="Your product listings"
           rows={shown}
@@ -90,7 +90,7 @@ export function SupplierProducts() {
               primary: true,
               cell: (p) => (
                 <span className="flex items-center gap-3">
-                  <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-xs object-cover" />
+                  <Image src={p.images[0] ?? ""} alt="" width={64} height={48} className="h-12 w-16 shrink-0 rounded-sm object-cover" />
                   <span className="min-w-0">
                     <Link href={`/products/${p.slug}`} className="font-semibold hover:text-green-700 hover:underline">
                       {p.name}

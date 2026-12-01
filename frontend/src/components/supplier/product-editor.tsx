@@ -265,7 +265,7 @@ function EditorForm({
           {(c) => <Textarea {...c} {...form.bind("packaging")} rows={3} />}
         </Field>
         <fieldset className="sm:col-span-6" aria-describedby={form.errors.images ? `${formId}-photos` : undefined}>
-          <legend className="text-sm font-semibold text-grey-700">
+          <legend className="text-sm font-medium text-grey-600">
             Photos from the sample library (up to {MAX_PHOTOS})<span className="ml-0.5 text-danger-700" aria-hidden="true">*</span>
           </legend>
           <ul className="mt-1.5 grid max-h-56 grid-cols-3 gap-2 overflow-y-auto p-0.5 sm:grid-cols-6">
@@ -287,7 +287,7 @@ function EditorForm({
                       )
                     }
                     className={cn(
-                      "relative block aspect-4/3 w-full overflow-hidden rounded-sm border-2 disabled:opacity-40",
+                      "relative block aspect-4/3 w-full overflow-hidden rounded-md border-2 disabled:opacity-40",
                       selected ? "border-green-700" : "border-transparent",
                     )}
                   >
