@@ -4,12 +4,12 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { verificationLabels } from "@/components/market/status-badge";
 import { SupplierCard } from "@/components/market/supplier-card";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FilterChip } from "@/components/ui/filter-chip";
 import { Input, Select } from "@/components/ui/form";
+import { PageHeader } from "@/components/ui/page-header";
 import { Pagination } from "@/components/ui/pagination";
 import { getCategory } from "@/data/categories";
 import { usePublicProducts, usePublicSuppliers } from "@/lib/demo-store";
@@ -67,26 +67,25 @@ export function SupplierDirectory() {
   );
 
   return (
-    <div className="container-page py-5 lg:py-6">
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Suppliers" }]} />
-      <div ref={top} className="mt-2 flex scroll-mt-4 flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="type-page">Suppliers</h1>
-          <p className="mt-1 max-w-2xl text-grey-600">
-            Fictional sample manufacturers and trading companies across Bangladesh.
-          </p>
-        </div>
-        <ButtonLink href="/supplier/register" variant="outline">
-          Register your company
-        </ButtonLink>
+    <div className="container-page py-6 pb-16 lg:py-8 lg:pb-20">
+      <div ref={top} className="scroll-mt-4">
+        <PageHeader
+          crumbs={[{ label: "Home", href: "/" }, { label: "Suppliers" }]}
+          title="Suppliers"
+          description="Fictional sample manufacturers and trading companies across Bangladesh."
+        >
+          <ButtonLink href="/supplier/register" variant="outline">
+            Register your company
+          </ButtonLink>
+        </PageHeader>
       </div>
 
-      <div className="mt-5 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
         <aside aria-label="Filters" className="max-lg:hidden">
-          <div className="mb-3 flex items-center justify-between border-b-2 border-ink pb-2">
-            <h2 className="type-title">Filters</h2>
+          <div className="mb-3 flex h-control-md items-center justify-between">
+            <h2 className="type-subheading">Filters</h2>
             {chips.length ? (
-              <button type="button" onClick={() => update(cleared)} className="text-sm font-semibold text-green-700 hover:underline">
+              <button type="button" onClick={() => update(cleared)} className="py-1 text-sm font-semibold text-green-800 underline decoration-green-200 decoration-2 underline-offset-6 transition-colors hover:decoration-accent-500">
                 Clear all
               </button>
             ) : null}
@@ -96,7 +95,7 @@ export function SupplierDirectory() {
 
         <div className="min-w-0">
           <h2 className="sr-only">Results</h2>
-          <div className="flex flex-wrap items-center gap-2 rounded-md border border-grey-200 bg-grey-50 p-2">
+          <div className="flex flex-wrap items-center gap-2">
             <div className="relative min-w-0 basis-full sm:basis-auto sm:flex-1">
               <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-grey-500" aria-hidden="true" />
               <Input
@@ -108,7 +107,7 @@ export function SupplierDirectory() {
                 className="pl-9"
               />
             </div>
-            <Button variant="outline" onClick={() => setDrawerOpen(true)} className="h-11 max-sm:w-full sm:h-10 lg:hidden" aria-haspopup="dialog">
+            <Button variant="outline" onClick={() => setDrawerOpen(true)} className="max-sm:w-full lg:hidden" aria-haspopup="dialog">
               <SlidersHorizontal className="size-4" aria-hidden="true" />
               Filters
               {filterCount > 0 ? (
@@ -131,8 +130,8 @@ export function SupplierDirectory() {
             </Select>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <p role="status" className="tabular mr-1 text-grey-600">
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <p role="status" className="tabular mr-1 text-grey-500">
               {results.length === 0
                 ? "No suppliers found"
                 : `Showing ${start + 1}–${start + visible.length} of ${results.length} ${results.length === 1 ? "supplier" : "suppliers"}`}

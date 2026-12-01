@@ -11,13 +11,13 @@ source was searched for repeated and conflicting styles.
 | Area | Route | Main component | Phase | Done |
 | ---- | ----- | -------------- | ----- | ---- |
 | Public | `/` | `components/home/*` | reference | [x] |
-| Public | `/products` | `products/product-listing` | 4 | [ ] |
-| Public | `/products/[slug]` | `products/product-detail` | 4 | [ ] |
-| Public | `/suppliers` | `suppliers/supplier-directory` | 4 | [ ] |
-| Public | `/suppliers/[slug]` | `suppliers/supplier-profile` | 4 | [ ] |
-| Public | `/about` | `app/(market)/about` | 4 | [ ] |
-| Public | `/rfq` | `forms/rfq-flow`, `forms/wizard` | 4 | [ ] |
-| Reference | `/design-system` | `app/(market)/design-system` | 4 | [ ] |
+| Public | `/products` | `products/product-listing` | 4 | [x] |
+| Public | `/products/[slug]` | `products/product-detail` | 4 | [x] |
+| Public | `/suppliers` | `suppliers/supplier-directory` | 4 | [x] |
+| Public | `/suppliers/[slug]` | `suppliers/supplier-profile` | 4 | [x] |
+| Public | `/about` | `app/(market)/about` | 4 | [x] |
+| Public | `/rfq` | `forms/rfq-flow`, `forms/wizard` | 4 | [x] |
+| Reference | `/design-system` | `app/(market)/design-system` | 4 | [x] |
 | Buyer | `/buyer` | `buyer/overview` | 5 | [ ] |
 | Buyer | `/buyer/saved-products` | `buyer/saved-products` | 5 | [ ] |
 | Buyer | `/buyer/inquiries` | `workspace/inquiry-workspace` | 5 | [ ] |
@@ -74,8 +74,8 @@ system pages instead.
 | 9 | Bug: the reset confirmation title turns amber, inheriting from the notice it opens from (fixed) | `ui/dialog` | 3 |
 | 10 | No route loading state (fixed) | no `loading.tsx` | 3 |
 | 11 | Dashboards stack three bars (title, figures, demo notice) before content (fixed) | `workspace/top-bar` | 3 |
-| 12 | Filter panels are headed by a heavy black rule; toolbars sit in grey boxes | listing and directory | 4 |
-| 13 | Product and supplier detail pages use boxed grids and coloured side bars | detail pages | 4 |
+| 12 | Filter panels are headed by a heavy black rule; toolbars sit in grey boxes (fixed) | listing and directory | 4 |
+| 13 | Product and supplier detail pages use boxed grids and coloured side bars (fixed) | detail pages | 4 |
 | 14 | Dashboard pages are walls of bordered panels with ruled headers | buyer, supplier, admin | 5–7 |
 | 15 | Error and not-found pages carry none of the identity | system pages | 8 |
 

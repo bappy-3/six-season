@@ -87,7 +87,7 @@ function InquiryFields({ supplier, product, products = [], buyer }: InquiryFormP
       <div
         ref={confirmation}
         tabIndex={-1}
-        className="rounded-md border border-green-200 bg-green-50 p-5 outline-none"
+        className="rounded-lg bg-green-50 p-6 outline-none"
         role="status"
       >
         <CircleCheck className="size-8 text-green-700" aria-hidden="true" />

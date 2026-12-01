@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleCheck, Factory, WandSparkles } from "lucide-react";
+import { CircleCheck, WandSparkles } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -180,8 +180,8 @@ function RfqForm({
 
   if (sentId) {
     return (
-      <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg border border-grey-200 p-6 outline-none sm:p-8">
-        <CircleCheck className="size-12 text-green-700" aria-hidden="true" />
+      <div ref={confirmation} tabIndex={-1} className="mx-auto max-w-2xl rounded-lg bg-canvas p-6 outline-none sm:p-10">
+        <CircleCheck className="size-10 text-green-700" aria-hidden="true" />
         <h2 className="mt-3 type-page">Request recorded</h2>
         <p className="mt-2 text-grey-700">
           Your reference is <strong className="tabular">{sentId}</strong>. This is a demonstration: no supplier has
@@ -225,11 +225,8 @@ function RfqForm({
   }
 
   const aside = (
-    <div className="rounded-md border border-grey-200 bg-grey-50 p-4">
-      <h2 className="flex items-center gap-2 font-semibold">
-        <Factory className="size-4 text-green-700" aria-hidden="true" />
-        Matching suppliers
-      </h2>
+    <div className="rounded-lg bg-canvas p-5">
+      <h2 className="type-title">Matching suppliers</h2>
       {v.category ? (
         <>
           <p className="mt-1 text-sm text-grey-600" aria-live="polite">
@@ -255,7 +252,7 @@ function RfqForm({
   return (
     <>
       {preferred ? (
-        <p className="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-2.5 text-green-900">
+        <p className="mb-5 rounded-md bg-green-50 px-4 py-3 text-green-900">
           You started this request from <strong>{preferred.name}</strong>’s profile.
         </p>
       ) : null}

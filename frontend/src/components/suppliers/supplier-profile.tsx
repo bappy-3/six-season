@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, FileText, MapPin, Send } from "lucide-react";
+import { FileText, Send } from "lucide-react";
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { InquiryForm } from "@/components/forms/inquiry-form";
@@ -12,9 +12,9 @@ import { VerificationChecklist } from "@/components/market/verification-checklis
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ButtonLink, buttonStyles } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Segmented } from "@/components/workspace/ui";
 import { categoryName } from "@/data/categories";
 import type { CategorySlug } from "@/data/types";
-import { cn } from "@/lib/cn";
 import { useAllSuppliers, usePublicProducts, usePublicSuppliers } from "@/lib/demo-store";
 
 const sections = [
@@ -28,7 +28,7 @@ const sections = [
 
 function ProfileSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-grey-200 pt-6 first:border-t-0 first:pt-0">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-line pt-10 first:border-t-0 first:pt-0">
       <h2 id={`${id}-title`} className="type-heading">
         {title}
       </h2>
@@ -39,11 +39,11 @@ function ProfileSection({ id, title, children }: { id: string; title: string; ch
 
 function Facts({ rows }: { rows: [string, string][] }) {
   return (
-    <dl className="grid border-t border-l border-grey-200 sm:grid-cols-2">
+    <dl className="grid gap-x-10 sm:grid-cols-2">
       {rows.map(([label, value]) => (
-        <div key={label} className="border-r border-b border-grey-200 px-3 py-2.5 sm:last:odd:col-span-2">
+        <div key={label} className="border-t border-line py-3 sm:last:odd:col-span-2">
           <dt className="text-xs text-grey-500">{label}</dt>
-          <dd className="font-semibold">{value}</dd>
+          <dd className="mt-0.5 font-semibold">{value}</dd>
         </div>
       ))}
     </dl>
@@ -84,26 +84,23 @@ export function SupplierProfile({ slug }: { slug: string }) {
 
   return (
     <div className="pb-10">
-      <div className="border-b border-grey-200 bg-grey-50">
-        <div className="container-page py-4">
+      <div>
+        <div className="container-page py-6 lg:py-8">
           <Breadcrumbs
             items={[{ label: "Home", href: "/" }, { label: "Suppliers", href: "/suppliers" }, { label: supplier.name }]}
           />
-          <div className="mt-3 overflow-hidden rounded-lg border border-grey-200 bg-white">
-            <div className="relative h-36 bg-green-900 sm:h-52 lg:h-60">
+          <div className="mt-5">
+            <div className="relative h-40 overflow-hidden rounded-lg bg-green-900 sm:h-60 lg:h-72">
               <Image src={supplier.cover} alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 80rem) 78rem, 100vw" className="object-cover" />
             </div>
-            <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-5 pt-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex items-start gap-4">
                 <SupplierMonogram name={supplier.name} className="size-16 text-lg sm:size-20 sm:text-2xl" />
                 <div className="min-w-0">
                   <h1 className="type-page">{supplier.name}</h1>
                   <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-grey-600">
                     <span>{supplier.type}</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="size-4" aria-hidden="true" />
-                      {supplier.area}
-                    </span>
+                    <span>{supplier.area}</span>
                     <span>Established {supplier.established}</span>
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -127,11 +124,11 @@ export function SupplierProfile({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <nav aria-label="On this page" className="sticky top-0 z-20 border-b border-grey-200 bg-white">
-        <ul className="container-page scrollbar-none flex gap-1 overflow-x-auto">
+      <nav aria-label="On this page" className="sticky top-0 z-20 border-y border-line bg-white">
+        <ul className="container-page scrollbar-none flex gap-6 overflow-x-auto">
           {sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="flex min-h-11 items-center px-3 font-semibold whitespace-nowrap text-grey-700 hover:text-green-700">
+              <a href={`#${s.id}`} className="flex min-h-control-lg items-center border-b-2 border-transparent font-medium whitespace-nowrap text-grey-500 transition-colors hover:border-line-strong hover:text-ink">
                 {s.label}
               </a>
             </li>
@@ -139,8 +136,8 @@ export function SupplierProfile({ slug }: { slug: string }) {
         </ul>
       </nav>
 
-      <div className="container-page mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="flex min-w-0 flex-col gap-10">
+      <div className="container-page mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="flex min-w-0 flex-col gap-12">
           <ProfileSection id="overview" title="Company overview">
             <p className="max-w-3xl text-md font-semibold">{supplier.tagline}</p>
             <p className="mt-2 max-w-3xl text-grey-700">{supplier.about}</p>
@@ -158,7 +155,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
             </div>
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Illustrative photos">
               {supplier.gallery.map((image) => (
-                <li key={image} className="relative aspect-4/3 overflow-hidden rounded-sm bg-grey-100">
+                <li key={image} className="relative aspect-4/3 overflow-hidden rounded-md bg-grey-100">
                   <Image src={image} alt="" fill sizes="(min-width: 40rem) 14rem, 50vw" className="object-cover" />
                 </li>
               ))}
@@ -168,25 +165,20 @@ export function SupplierProfile({ slug }: { slug: string }) {
 
           <ProfileSection id="products" title="Product catalogue">
             {listingCategories.length > 1 ? (
-              <div role="group" aria-label="Catalogue category" className="mb-4 flex flex-wrap gap-2">
-                {(["all", ...listingCategories] as const).map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-pressed={activeCategory === c}
-                    onClick={() => setCategory(c)}
-                    className={cn(
-                      "min-h-10 rounded-sm border px-3 text-sm font-semibold sm:min-h-8",
-                      activeCategory === c ? "border-ink bg-ink text-white" : "border-grey-300 bg-white hover:bg-grey-50",
-                    )}
-                  >
-                    {c === "all" ? `All (${listings.length})` : categoryName(c)}
-                  </button>
-                ))}
+              <div className="mb-6">
+                <Segmented
+                  label="Catalogue category"
+                  value={activeCategory}
+                  onChange={setCategory}
+                  options={(["all", ...listingCategories] as const).map((c) => ({
+                    value: c,
+                    label: c === "all" ? `All (${listings.length})` : categoryName(c),
+                  }))}
+                />
               </div>
             ) : null}
             {shownListings.length ? (
-              <ul aria-label="Catalogue" className="grid grid-cols-2 gap-3 md:grid-cols-3">
+              <ul aria-label="Catalogue" className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3">
                 {shownListings.map((p) => (
                   <li key={p.id}>
                     <ProductCard product={p} />
@@ -194,7 +186,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
                 ))}
               </ul>
             ) : (
-              <p className="rounded-md border border-dashed border-grey-300 p-6 text-center text-grey-500">
+              <p className="rounded-lg bg-canvas p-8 text-center text-grey-500">
                 This supplier has no published listings yet.
               </p>
             )}
@@ -208,24 +200,23 @@ export function SupplierProfile({ slug }: { slug: string }) {
                 ["Production lines", supplier.productionLines],
               ]}
             />
-            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-8 sm:grid-cols-2">
               <div>
-                <h3 className="font-semibold">Capabilities</h3>
-                <ul className="mt-2 flex flex-col gap-1.5">
+                <h3 className="type-title">Capabilities</h3>
+                <ul className="mt-3 divide-y divide-line border-y border-line">
                   {supplier.capabilities.map((c) => (
-                    <li key={c} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4 shrink-0 text-green-700" aria-hidden="true" />
+                    <li key={c} className="py-2.5">
                       {c}
                     </li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold">Quality steps</h3>
-                <ol className="mt-2 flex flex-col gap-2">
+                <h3 className="type-title">Quality steps</h3>
+                <ol className="mt-3 flex flex-col gap-3">
                   {supplier.qualityProcess.map((step, i) => (
                     <li key={step} className="flex items-start gap-2.5">
-                      <span className="tabular grid size-6 shrink-0 place-items-center rounded-full bg-green-700 text-xs font-semibold text-white">
+                      <span className="tabular grid size-6 shrink-0 place-items-center rounded-full bg-green-100 text-xs font-semibold text-green-900">
                         {i + 1}
                       </span>
                       {step}
@@ -237,7 +228,7 @@ export function SupplierProfile({ slug }: { slug: string }) {
           </ProfileSection>
 
           <ProfileSection id="export" title="Export">
-            <div className="rounded-md border border-grey-200 p-4">
+            <div className="mb-6 rounded-lg bg-canvas p-5">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-semibold">Share of output exported (sample figure)</p>
                 <p className="tabular text-xl font-semibold text-green-800">{supplier.exportShare}%</p>
@@ -273,11 +264,11 @@ export function SupplierProfile({ slug }: { slug: string }) {
         </div>
 
         <aside aria-label="Contact" className="max-lg:hidden">
-          <div className="sticky top-16 rounded-md border border-grey-200 p-4">
+          <div className="sticky top-16 rounded-lg bg-canvas p-5">
             <p className="text-xs text-grey-500">Contact person (sample)</p>
             <p className="mt-1 text-md font-semibold">{supplier.contact.name}</p>
             <p className="text-sm text-grey-600">{supplier.contact.role}</p>
-            <dl className="mt-3 space-y-2 border-t border-grey-100 pt-3 text-sm">
+            <dl className="mt-4 space-y-3 border-t border-line pt-4 text-sm">
               <div>
                 <dt className="text-xs text-grey-500">Usual reply time</dt>
                 <dd className="font-semibold">{supplier.responseTime}</dd>
@@ -295,11 +286,11 @@ export function SupplierProfile({ slug }: { slug: string }) {
       </div>
 
       {related.length ? (
-        <section aria-labelledby="related-title" className="container-page mt-12 border-t border-grey-200 pt-6">
+        <section aria-labelledby="related-title" className="container-page mt-16 border-t border-line pt-10">
           <h2 id="related-title" className="type-heading">
             Other suppliers in these industries
           </h2>
-          <ul className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {related.map((s) => (
               <li key={s.id}>
                 <SupplierCard supplier={s} products={published.filter((p) => p.supplierId === s.id)} />

@@ -28,7 +28,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
 
   return (
     <section aria-label="Product photos" onKeyDown={onKeyDown} className="min-w-0">
-      <div className="relative aspect-4/3 overflow-hidden rounded-md border border-grey-200 bg-grey-50">
+      <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-canvas">
         <Image
           key={current}
           src={current}
@@ -74,7 +74,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
                 aria-label={`Show photo ${i + 1}`}
                 aria-current={i === active}
                 className={cn(
-                  "relative block aspect-square w-full overflow-hidden rounded-sm border-2 bg-grey-50",
+                  "relative block aspect-square w-full overflow-hidden rounded-md border-2 bg-grey-50",
                   i === active ? "border-green-700" : "border-transparent opacity-75 hover:opacity-100",
                 )}
               >
@@ -96,14 +96,14 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
               <button
                 type="button"
                 onClick={() => step(-1)}
-                className="min-h-11 rounded-sm border border-grey-300 px-4 font-semibold hover:bg-grey-50"
+                className="min-h-control-md rounded-sm border border-line-strong px-4 font-semibold hover:bg-grey-50"
               >
                 Previous
               </button>
               <button
                 type="button"
                 onClick={() => step(1)}
-                className="min-h-11 rounded-sm border border-grey-300 px-4 font-semibold hover:bg-grey-50"
+                className="min-h-control-md rounded-sm border border-line-strong px-4 font-semibold hover:bg-grey-50"
               >
                 Next
               </button>

@@ -1,4 +1,3 @@
-import { Anchor, Factory, Ship } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { img } from "@/data/categories";
@@ -29,9 +28,9 @@ const strengths = [
 ];
 
 const route = [
-  { icon: Factory, title: "Factory", text: "Production in Dhaka, Gazipur, Narayanganj, Khulna, Chattogram and Sylhet." },
-  { icon: Anchor, title: "Port of loading", text: "Sea freight leaves through Chattogram or Mongla; urgent cargo flies from Dhaka." },
-  { icon: Ship, title: "Your market", text: "Terms such as FOB, CFR or CIF set where the supplier's responsibility ends." },
+  { title: "Factory", text: "Production in Dhaka, Gazipur, Narayanganj, Khulna, Chattogram and Sylhet." },
+  { title: "Port of loading", text: "Sea freight leaves through Chattogram or Mongla; urgent cargo flies from Dhaka." },
+  { title: "Your market", text: "Terms such as FOB, CFR or CIF set where the supplier's responsibility ends." },
 ];
 
 export function WhyBangladesh() {
@@ -61,13 +60,12 @@ export function WhyBangladesh() {
         className="mt-10 ml-1.5 grid gap-6 border-l-2 border-green-700 md:ml-0 md:grid-cols-3 md:gap-5 md:border-t-2 md:border-l-0"
         aria-label="How goods reach the buyer"
       >
-        {route.map(({ icon: Icon, title, text }) => (
+        {route.map(({ title, text }) => (
           <li key={title} className="relative flex gap-3 pl-5 md:pt-5 md:pl-0">
             <span
               className="absolute top-1 -left-2 size-3.5 rounded-full border-2 border-green-700 bg-white md:-top-2 md:left-0"
               aria-hidden="true"
             />
-            <Icon className="mt-0.5 size-6 shrink-0 text-accent-600" aria-hidden="true" />
             <div>
               <h3 className="font-semibold">{title}</h3>
               <p className="text-sm text-grey-600">{text}</p>

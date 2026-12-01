@@ -39,7 +39,7 @@ const demoScope = [
 export default function AboutPage() {
   return (
     <>
-      <div className="border-b border-grey-200 bg-grey-50">
+      <div className="bg-canvas">
         <div className="container-page grid gap-8 py-8 lg:grid-cols-2 lg:items-center lg:py-12">
           <div>
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
@@ -74,7 +74,7 @@ export default function AboutPage() {
       <Section id="audiences-title" title="Who the platform serves">
         <ul className="grid gap-6 md:grid-cols-3">
           {audiences.map((a) => (
-            <li key={a.title} className="border-t-2 border-green-700 pt-4">
+            <li key={a.title} className="border-t border-line-strong pt-5">
               <h3 className="type-subheading">{a.title}</h3>
               <p className="mt-1.5 text-grey-600">{a.text}</p>
             </li>
@@ -96,7 +96,7 @@ export default function AboutPage() {
       </Section>
 
       <Section id="scope-title" title="What this demonstration does">
-        <dl className="max-w-3xl divide-y divide-grey-200 border-y border-grey-200">
+        <dl className="max-w-3xl divide-y divide-line border-y border-line">
           {demoScope.map(([feature, state]) => (
             <div key={feature} className="grid gap-1 py-3 sm:grid-cols-2 sm:gap-6">
               <dt className="font-semibold">{feature}</dt>
@@ -112,7 +112,7 @@ export default function AboutPage() {
         description="Photographs of Bangladesh from Wikimedia Commons, cropped and resized. They illustrate places and do not show the sample companies."
         tone="mist"
       >
-        <ul className="max-w-3xl divide-y divide-grey-200 border-y border-grey-200 text-sm">
+        <ul className="max-w-3xl divide-y divide-line border-y border-line text-sm">
           {photoCredits.map((credit) => (
             <li key={credit.file} className="py-2">
               <a href={credit.source} className="font-semibold underline underline-offset-2 hover:text-green-700">

@@ -59,14 +59,14 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
     return (
       <article
         className={cn(
-          "grid grid-cols-[6.5rem_1fr] gap-x-3 gap-y-3 rounded-lg border border-grey-200 bg-white p-3 transition-[border-color,box-shadow] duration-200 hover:border-grey-300 hover:shadow-soft sm:grid-cols-[13rem_1fr] sm:gap-x-5 xl:grid-cols-[13rem_1fr_15rem]",
+          "grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 py-5 sm:grid-cols-[13rem_1fr] sm:gap-x-6 xl:grid-cols-[13rem_1fr_15rem]",
           className,
         )}
       >
         <div className="relative self-start">
           <Link
             href={href}
-            className="relative block aspect-square overflow-hidden rounded-sm bg-grey-100 sm:aspect-4/3"
+            className="relative block aspect-square overflow-hidden rounded-md bg-grey-100 sm:aspect-4/3"
             tabIndex={-1}
             aria-hidden="true"
           >
@@ -93,7 +93,7 @@ export function ProductCard({ product, supplier, layout = "grid", eager, classNa
             </div>
           </dl>
         </div>
-        <div className="col-span-full flex flex-wrap items-end justify-between gap-3 border-t border-grey-100 pt-3 xl:col-span-1 xl:flex-col xl:flex-nowrap xl:items-stretch xl:border-t-0 xl:border-l xl:pt-0 xl:pl-5">
+        <div className="col-span-full flex flex-wrap items-end justify-between gap-3 xl:col-span-1 xl:flex-col xl:flex-nowrap xl:items-stretch">
           {supplier ? <SupplierLine supplier={supplier} /> : <span />}
           <div className="flex gap-2 xl:flex-col">
             <ButtonLink href={quoteHref} size="sm">

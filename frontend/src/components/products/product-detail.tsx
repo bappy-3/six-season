@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, EyeOff, FileText, Send } from "lucide-react";
+import { EyeOff, FileText, Send } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { InquiryForm } from "@/components/forms/inquiry-form";
@@ -38,7 +38,7 @@ function priceBreaks(product: Product) {
 
 function DetailSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-grey-200 pt-6">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-16 border-t border-line pt-10">
       <h2 id={`${id}-title`} className="type-heading">
         {title}
       </h2>
@@ -49,15 +49,15 @@ function DetailSection({ id, title, children }: { id: string; title: string; chi
 
 function Table({ rows, caption }: { rows: { label: string; value: string }[]; caption: string }) {
   return (
-    <table className="w-full border-collapse border border-grey-200 text-left">
+    <table className="w-full border-collapse text-left">
       <caption className="sr-only">{caption}</caption>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.label} className="border-b border-grey-200">
-            <th scope="row" className="w-2/5 bg-grey-50 px-3 py-2.5 align-top font-medium text-grey-600 sm:w-1/3">
+          <tr key={row.label} className="border-b border-line first:border-t">
+            <th scope="row" className="w-2/5 py-3 pr-4 align-top font-normal text-grey-500 sm:w-1/3">
               {row.label}
             </th>
-            <td className="px-3 py-2.5 align-top">{row.value}</td>
+            <td className="py-3 align-top font-medium">{row.value}</td>
           </tr>
         ))}
       </tbody>
@@ -103,7 +103,7 @@ export function ProductDetail({ slug }: { slug: string }) {
   ];
 
   return (
-    <div className="container-page py-5 pb-10 lg:py-6">
+    <div className="container-page py-6 pb-16 lg:py-8">
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
@@ -121,15 +121,15 @@ export function ProductDetail({ slug }: { slug: string }) {
         </p>
       ) : null}
 
-      <div className="mt-4 grid gap-6 lg:grid-cols-2 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_17rem]">
+      <div className="mt-5 grid gap-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)_18rem]">
         <ProductGallery key={product.id} images={product.images} name={product.name} />
 
         <div className="min-w-0">
           <h1 className="type-page">{product.name}</h1>
-          <p className="mt-2 text-md text-grey-600">{product.summary}</p>
+          <p className="mt-3 type-lead">{product.summary}</p>
 
-          <div className="mt-4 rounded-md border border-grey-200">
-            <div className="bg-grey-50 px-4 py-3">
+          <div className="mt-6 rounded-lg bg-canvas pb-2">
+            <div className="px-5 pt-4 pb-3">
               <p className="tabular">
                 <span className="text-2xl font-semibold text-ink">{formatPriceRange(product)}</span>{" "}
                 <span className="text-grey-600">per {product.unit}, indicative FOB</span>
@@ -138,36 +138,36 @@ export function ProductDetail({ slug }: { slug: string }) {
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Indicative price by order quantity</caption>
               <thead>
-                <tr className="border-y border-grey-200 text-grey-500">
-                  <th scope="col" className="px-4 py-1.5 font-medium">
+                <tr className="border-y border-line text-grey-500">
+                  <th scope="col" className="px-5 py-2 font-medium">
                     Order quantity ({pluralUnit(product.unit, 2)})
                   </th>
-                  <th scope="col" className="px-4 py-1.5 text-right font-medium">
+                  <th scope="col" className="px-5 py-2 text-right font-medium">
                     Unit price
                   </th>
                 </tr>
               </thead>
               <tbody className="tabular">
                 {priceBreaks(product).map((tier) => (
-                  <tr key={tier.range} className="border-b border-grey-100 last:border-0">
-                    <td className="px-4 py-1.5">{tier.range}</td>
-                    <td className="px-4 py-1.5 text-right font-semibold">{formatPrice(tier.price)}</td>
+                  <tr key={tier.range} className="border-b border-line last:border-0">
+                    <td className="px-5 py-2">{tier.range}</td>
+                    <td className="px-5 py-2 text-right font-semibold">{formatPrice(tier.price)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+          <dl className="mt-6 grid grid-cols-2 gap-x-6">
             {keyFacts.map((fact) => (
-              <div key={fact.label} className="border-l-2 border-green-700 pl-3">
+              <div key={fact.label} className="border-t border-line py-3">
                 <dt className="text-xs text-grey-500">{fact.label}</dt>
                 <dd className="tabular font-semibold">{fact.value}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-2">
             <a href="#inquiry" className={buttonStyles("primary", "lg", "flex-1")}>
               <Send className="size-4" aria-hidden="true" />
               Send inquiry
@@ -183,13 +183,13 @@ export function ProductDetail({ slug }: { slug: string }) {
         <SupplierPanel supplier={supplier} className="self-start lg:col-span-2 xl:col-span-1" />
       </div>
 
-      <nav aria-label="On this page" className="sticky top-0 z-20 mt-8 border-b border-grey-200 bg-white">
-        <ul className="scrollbar-none flex gap-1 overflow-x-auto">
+      <nav aria-label="On this page" className="sticky top-0 z-20 mt-12 border-b border-line bg-white">
+        <ul className="scrollbar-none flex gap-6 overflow-x-auto">
           {sections.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="flex min-h-11 items-center px-3.5 font-semibold whitespace-nowrap text-grey-700 hover:text-green-700"
+                className="flex min-h-control-lg items-center border-b-2 border-transparent font-medium whitespace-nowrap text-grey-500 transition-colors hover:border-line-strong hover:text-ink"
               >
                 {s.label}
               </a>
@@ -198,8 +198,8 @@ export function ProductDetail({ slug }: { slug: string }) {
         </ul>
       </nav>
 
-      <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_17rem]">
-      <div className="flex max-w-4xl min-w-0 flex-col gap-10">
+      <div className="mt-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_18rem]">
+      <div className="flex max-w-4xl min-w-0 flex-col gap-12">
         <section id="specifications" aria-labelledby="specifications-title" className="scroll-mt-16">
           <h2 id="specifications-title" className="type-heading">
             Specifications
@@ -224,11 +224,10 @@ export function ProductDetail({ slug }: { slug: string }) {
               { title: "Customisation available", items: product.customization },
             ].map((block) => (
               <div key={block.title}>
-                <h3 className="font-semibold">{block.title}</h3>
-                <ul className="mt-2 flex flex-col gap-1.5">
+                <h3 className="type-title">{block.title}</h3>
+                <ul className="mt-3 divide-y divide-line border-y border-line">
                   {block.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 size-4 shrink-0 text-green-700" aria-hidden="true" />
+                    <li key={item} className="py-2.5">
                       {item}
                     </li>
                   ))}
@@ -264,11 +263,11 @@ export function ProductDetail({ slug }: { slug: string }) {
       </div>
 
         <aside aria-label="Order summary" className="max-xl:hidden">
-          <div className="sticky top-16 rounded-md border border-t-4 border-grey-200 border-t-green-700 p-4">
+          <div className="sticky top-16 rounded-lg bg-canvas p-5">
             <p className="font-semibold">{product.name}</p>
             <p className="tabular mt-1 text-lg font-semibold text-ink">{formatPriceRange(product)}</p>
             <p className="text-xs text-grey-500">per {product.unit}, indicative FOB</p>
-            <dl className="mt-3 space-y-1 border-t border-grey-100 pt-3 text-sm">
+            <dl className="mt-4 space-y-1.5 border-t border-line pt-4 text-sm">
               {keyFacts.slice(0, 3).map((fact) => (
                 <div key={fact.label} className="flex justify-between gap-3">
                   <dt className="text-grey-500">{fact.label}</dt>
@@ -288,19 +287,19 @@ export function ProductDetail({ slug }: { slug: string }) {
         </aside>
       </div>
 
-      <section aria-labelledby="similar-title" className="mt-12 border-t border-grey-200 pt-6">
+      <section aria-labelledby="similar-title" className="mt-16 border-t border-line pt-10">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <h2 id="similar-title" className="type-heading">
             Similar products
           </h2>
           <Link
             href={`/products?category=${product.category}`}
-            className="py-1 font-semibold text-green-700 hover:underline"
+            className="py-1 text-sm font-semibold text-green-800 underline decoration-green-200 decoration-2 underline-offset-6 transition-colors hover:decoration-accent-500"
           >
             More in {categoryName(product.category)}
           </Link>
         </div>
-        <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-4">
           {similar.map((p) => (
             <li key={p.id}>
               <ProductCard product={p} supplier={suppliers.find((s) => s.id === p.supplierId)} />
