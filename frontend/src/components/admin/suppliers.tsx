@@ -69,7 +69,7 @@ export function AdminSuppliers() {
       </div>
 
       {view === "applications" ? (
-        <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+        <div className="surface overflow-hidden py-1">
           <DataTable
             caption="Supplier applications"
             rows={applications}
@@ -136,7 +136,7 @@ export function AdminSuppliers() {
               <Input type="search" aria-label="Search suppliers" placeholder="Search suppliers" value={query} onChange={(e) => setQuery(e.target.value)} className="pl-9" />
             </div>
           </div>
-          <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+          <div className="surface overflow-hidden py-1">
             <DataTable
               caption="Supplier profiles"
               rows={shown}
@@ -212,7 +212,7 @@ export function AdminSuppliers() {
             )
           }
         >
-          <dl className="divide-y divide-grey-100">
+          <dl className="divide-y divide-line">
             {[
               ["Business type", application.businessType],
               ["City", application.location],

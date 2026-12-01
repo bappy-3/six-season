@@ -40,7 +40,7 @@ export function BarList({ data, unit, title, format = (v) => v.toLocaleString("e
         <table className="w-full text-left text-sm">
           <caption className="sr-only">{title}</caption>
           <thead>
-            <tr className="border-b border-grey-200 text-grey-500">
+            <tr className="border-b border-line text-grey-500">
               <th scope="col" className="py-1.5 font-medium">
                 Name
               </th>
@@ -51,7 +51,7 @@ export function BarList({ data, unit, title, format = (v) => v.toLocaleString("e
           </thead>
           <tbody className="tabular">
             {data.map((d) => (
-              <tr key={d.label} className="border-b border-grey-100">
+              <tr key={d.label} className="border-b border-line">
                 <th scope="row" className="py-1.5 font-normal">
                   {d.label}
                 </th>
@@ -92,7 +92,7 @@ export function BarList({ data, unit, title, format = (v) => v.toLocaleString("e
           ))}
         </ul>
       )}
-      <div className="mt-3 flex min-h-8 items-center justify-between gap-3 border-t border-grey-100 pt-2 text-xs text-grey-500">
+      <div className="mt-3 flex min-h-8 items-center justify-between gap-3 border-t border-line pt-3 text-xs text-grey-500">
         <p className="tabular">
           {current && total > 0
             ? `${current.label}: ${format(current.value)} ${unit}, ${Math.round((current.value / total) * 100)}% of those shown`

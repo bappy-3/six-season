@@ -56,7 +56,7 @@ export function AdminRfqs() {
           ]}
         />
       </div>
-      <div className="overflow-hidden rounded-md border border-grey-200 bg-white">
+      <div className="surface overflow-hidden py-1">
         <DataTable
           caption="Requests for quotation"
           rows={shown}
@@ -109,7 +109,7 @@ export function AdminRfqs() {
         <Dialog open onClose={() => setOpened(undefined)} title={rfq.productName} description={`${rfq.id}, posted ${formatDate(rfq.createdAt)}`} placement="right">
           <StatusBadge status={rfqStatuses[rfq.status]} />
           <p className="mt-3">{rfq.specifications}</p>
-          <dl className="mt-3 divide-y divide-grey-100 border-y border-grey-200">
+          <dl className="mt-3 divide-y divide-line border-y border-line">
             {[
               ["Category", categoryName(rfq.category)],
               ["Quantity", formatQuantity(rfq.quantity, rfq.unit)],
@@ -126,11 +126,11 @@ export function AdminRfqs() {
               </div>
             ))}
           </dl>
-          <h3 className="mt-4 font-semibold">Quotes ({rfq.quotes.length})</h3>
+          <h3 className="mt-6 type-title">Quotes ({rfq.quotes.length})</h3>
           {rfq.quotes.length ? (
             <ul className="mt-1">
               {rfq.quotes.map((q) => (
-                <li key={q.supplierId} className="flex justify-between gap-3 border-b border-grey-100 py-2">
+                <li key={q.supplierId} className="flex justify-between gap-3 border-b border-line py-2">
                   <span>{suppliers.find((s) => s.id === q.supplierId)?.name}</span>
                   <span className="tabular shrink-0 font-semibold">
                     {formatPrice(q.unitPrice)}, {q.leadTimeDays} days
@@ -141,7 +141,7 @@ export function AdminRfqs() {
           ) : (
             <p className="mt-1 text-grey-500">No quotes yet.</p>
           )}
-          <h3 className="mt-4 font-semibold">Matching suppliers</h3>
+          <h3 className="mt-6 type-title">Matching suppliers</h3>
           <ul className="mt-1">
             {suppliers
               .filter((s) => s.status !== "suspended" && s.categories.includes(rfq.category))
@@ -153,8 +153,8 @@ export function AdminRfqs() {
                 </li>
               ))}
           </ul>
-          <div className="mt-4 border-t border-grey-200 pt-3">
-            <p className="mb-1 text-sm font-semibold text-grey-700">Change status</p>
+          <div className="mt-4 border-t border-line pt-3">
+            <p className="mb-1.5 text-sm font-medium text-grey-600">Change status</p>
             {statusSelect(rfq, "Request status")}
           </div>
         </Dialog>

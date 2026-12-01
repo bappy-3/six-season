@@ -48,7 +48,7 @@ export function AdminAnalytics() {
         <StatTile label="RFQs with a quote" value={`${quoteRate}%`} hint="Share of all requests" href="/admin/rfqs" />
       </StatGrid>
 
-      <h2 className="mt-6 mb-3 type-subheading">Six-month trend (invented sample history)</h2>
+      <h2 className="mt-10 mb-4 type-subheading">Six-month trend (invented sample history)</h2>
       <div className="grid gap-4 lg:grid-cols-3">
         {(
           [
@@ -63,7 +63,7 @@ export function AdminAnalytics() {
         ))}
       </div>
 
-      <h2 className="mt-6 mb-3 type-subheading">Current sample records</h2>
+      <h2 className="mt-10 mb-4 type-subheading">Current sample records</h2>
       <div className="grid items-start gap-4 md:grid-cols-2">
         <Panel title="Published listings by category">
           <BarList title="Published listings by category" unit="listings" data={byCategory} />
